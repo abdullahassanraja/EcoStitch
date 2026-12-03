@@ -18,3 +18,16 @@ Report styling in the same update includes accessible reason radio cards, a
 character counter, submission feedback, review cards, review notes and an empty
 state. The live admin review empty state was inspected visually. No real reports
 or moderation decisions were created during these checks.
+
+## Complete landing redesign
+
+Extended the campaign direction into a lime marquee, dark impact section,
+interactive process studio, marketplace editorial feature, closing statement and
+footer. Public process tabs support click, arrow keys, Home/End and ARIA tab
+selection. Illustrations are explicitly an example walkthrough. Marquee animation
+respects prefers-reduced-motion. Existing registration/sign-in hooks are retained.
+
+Browser verification: desktop impact/process/closing sections inspected visually;
+390 px mobile process inspected visually; 390/320 px page and section overflow
+checks pass. Preview tabs switch the displayed visual and title correctly.
+No browser errors recorded. JavaScript syntax and git diff checks pass.
