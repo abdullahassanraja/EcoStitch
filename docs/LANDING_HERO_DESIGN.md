@@ -1,0 +1,20 @@
+# EcoStitch editorial hero
+
+Original full-bleed fashion campaign direction inspired by the visual brief at
+https://www.evrnu.com/. No reference photography or branding was copied.
+
+Asset: web/assets/ecostitch-editorial-hero-v1.webp (126 KB).
+Generated with the built-in image generation tool; optimized to WebP for delivery.
+The generated original remains in the Codex generated_images directory.
+
+Generation prompt:
+Generate a photorealistic premium sustainable-fashion campaign photograph for an EcoStitch website hero, landscape 16:9. An adult female South Asian fashion model with dark slicked-back hair, natural realistic face, confident editorial expression, wearing an exquisitely constructed oversized ivory recycled-cotton jacket with visible patchwork seams and wide-leg washed charcoal denim trousers. Three-quarter body portrait, model positioned in the RIGHT half of frame, turned slightly toward camera, asymmetric relaxed sculptural pose, fabric moving subtly in wind. Expansive warm gray concrete architectural backdrop with a soft olive-gray shadow and understated sunlit texture. LEFT HALF mostly empty darker muted olive-gray concrete for white website headline overlay. Warm side sunlight, nuanced shadows, restrained high fashion art direction, tactile cotton weave and seam detail, realistic skin pores, film grain, 85mm editorial photography, elegant slightly desaturated color grade. Full bleed image, no typography, no logos, no watermark, no graphics, no collage. Scene should feel striking and minimal, like a luxury circular fashion magazine campaign.
+
+Responsive layout verified visually at desktop and 390 px, with overflow checks
+also passing at 320 px. Public hero preview used an isolated static copy without
+signing out or changing the user's account. Existing data-auth hooks are retained.
+
+Report styling in the same update includes accessible reason radio cards, a
+character counter, submission feedback, review cards, review notes and an empty
+state. The live admin review empty state was inspected visually. No real reports
+or moderation decisions were created during these checks.

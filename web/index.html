@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#CCFF00">
   <title>EcoStitch — Sustainable Garment Transformation</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans & Outfit (Exact modern typography from reference) -->
+  <!-- EcoStitch typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -19,15 +19,20 @@
 
   <!-- Persistence and PDF export are provided by the local API. -->
 
-  <link rel="stylesheet" href="style.css?v=20261203_market_phase2_02">
+  <link rel="preload" as="image" href="assets/ecostitch-editorial-hero-v1.webp">
+  <link rel="stylesheet" href="style.css?v=20261203_editorial_hero_01">
 </head>
 <body class="auth-pending">
   <div id="public-site">
-    <nav class="landing-nav"><a class="landing-wordmark" href="#"><img src="assets/ecostitch_logo_neon.png" alt="EcoStitch" class="site-brand-logo"></a><div class="landing-nav-links"><a href="#how-it-works">How it works</a><a href="#our-impact">Why it matters</a></div><button class="landing-login" data-auth="login">Sign in <span>↗</span></button></nav>
-    <section class="landing-hero">
-      <div class="landing-hero-copy"><div class="landing-eyebrow"><span></span> SMALL STITCHES. BIG CHANGE.</div><h1>Your clothes.<br>A second<br><em>chance.</em><svg viewBox="0 0 320 26" aria-hidden="true"><path d="M4 19 Q150 -5 315 13 M25 25 Q170 6 295 20"/></svg></h1><p>The most sustainable thing in your wardrobe?<br>What’s already there. Turn the clothes you love into something you’ll love again.</p><button class="landing-cta" data-auth="register">Make something meaningful <span>↗</span></button><div class="landing-caption"><span>✳</span> Less waste. More possibility. Your next project starts here.</div></div>
-      <div class="landing-art" aria-label="An old garment transformed into a new handmade bag"><span class="art-orbit"></span><span class="art-spark">✳</span><div class="art-label">NOT THE END.<br>JUST A NEW BEGINNING.</div><div class="garment-polaroid"><span class="polaroid-top">01 / SOMETHING OLD</span><img src="shirt.webp" alt="A garment ready for its next chapter"><span class="polaroid-caption">Still full of potential.</span></div><svg class="art-arrow" viewBox="0 0 180 100" aria-hidden="true"><path d="M5 15 C85 110 100 5 164 68 M143 63 L166 70 L162 46"/></svg><div class="product-polaroid"><span class="polaroid-top">02 / SOMETHING YOU</span><svg viewBox="0 0 240 230" role="img" aria-label="An upcycled denim tote bag"><defs><pattern id="denim-hatch" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#355674"/><path d="M0 5L5 0" stroke="#56758d" stroke-width=".6"/></pattern></defs><path d="M75 89V58C75 7 165 7 165 58V89" fill="none" stroke="#355674" stroke-width="15"/><path d="M45 73H195L210 213Q120 229 30 213Z" fill="url(#denim-hatch)"/><path d="M52 85H187L199 202Q120 215 41 202Z" fill="none" stroke="#dbc28c" stroke-dasharray="4 3"/><rect x="86" y="126" width="68" height="57" rx="4" fill="#2b4964" stroke="#dbc28c" stroke-dasharray="4 3"/><rect x="93" y="105" width="54" height="17" rx="2" fill="#e9dfc8"/><text x="120" y="117" text-anchor="middle" font-size="9" fill="#294936">made again.</text></svg><span class="polaroid-caption">A little creativity. A new favourite.</span></div><div class="art-sticker">GOOD FOR<br>YOUR CLOSET.<br><b>Better for<br>the planet.</b></div></div>
-    </section>
+    <div class="landing-hero-stage">
+      <img class="hero-campaign-image" src="assets/ecostitch-editorial-hero-v1.webp" alt="Fashion model wearing a sculptural ivory patchwork jacket and charcoal denim" fetchpriority="high" width="1672" height="941">
+      <nav class="landing-nav" aria-label="Main navigation"><a class="landing-wordmark" href="#" aria-label="EcoStitch home"><img src="assets/ecostitch_logo_neon.png" alt="EcoStitch" class="site-brand-logo"></a><div class="landing-nav-links"><a href="#how-it-works">The process</a><a href="#our-impact">Our purpose</a></div><button class="landing-login" data-auth="login">Sign in <span aria-hidden="true">↗</span></button></nav>
+      <section class="landing-hero" aria-labelledby="hero-title">
+        <div class="landing-hero-copy"><div class="landing-eyebrow"><span></span> A NEW WAY TO WEAR THE WORLD.</div><h1 id="hero-title">Nothing wasted.<br>Everything<br><em>reimagined.</em></h1><p>Good clothes deserve another chapter.<br>Turn what you already own into what comes next.</p><div class="hero-actions"><button class="landing-cta" data-auth="register">Reimagine your wardrobe <span aria-hidden="true">↗</span></button><a class="hero-process-link" href="#how-it-works">Explore the process <span aria-hidden="true">↗</span></a></div></div>
+        <div class="hero-editorial-note"><span>THE NEXT CHAPTER</span><p>Less waste.<br>More possibility.</p></div>
+      </section>
+      <div class="hero-bottom-line"><span>REWEAR. REWORK. REIMAGINE.</span><a href="#our-impact">A better future starts in your wardrobe <span aria-hidden="true">↓</span></a><span class="hero-edition">01 / MADE AGAIN</span></div>
+    </div>
     <div class="landing-ticker" aria-hidden="true"><span>REIMAGINE WHAT YOU ALREADY OWN</span><b>✳</b><span>LESS LANDFILL. MORE LIFE.</span><b>✳</b><span>MADE AGAIN, WITH PURPOSE.</span><b>✳</b></div>
     <section class="landing-impact" id="our-impact"><div class="landing-section-label">THE BIGGER PICTURE</div><h2>Our planet doesn’t need<br>more clothes. <em>It needs a rethink.</em></h2><div class="landing-facts"><article><strong>92<span>m</span></strong><p>tonnes of textile waste<br>generated globally each year.</p></article><article><strong>252<span>k</span></strong><p>tonnes per day, on average.<br>Let’s give some of it a second life.</p></article><article><strong>1<span> second</span></strong><p>A truckload of clothing is landfilled<br>or burned in that time.</p></article></div><p class="landing-source">Source: <a href="https://www.unep.org/en/news-and-stories/story/zero-waste-day-shines-light-fashion-and-textiles" target="_blank" rel="noopener noreferrer">UN Environment Programme, 2025</a>. Daily figure calculated as 92 million ÷ 365, rounded. Textile waste includes more than clothing.</p></section>
     <section class="landing-how" id="how-it-works"><div><div class="landing-section-label">A LITTLE INSPIRATION. A SIMPLE PLAN.</div><h2>From forgotten<br>to <em>favourite.</em></h2><p>You bring the garment.<br>We help you see the possibilities.</p><button class="landing-cta" data-auth="register">Find your next project <span>↗</span></button></div><ol><li><span>01</span><div><h3>Snap it. Save it.</h3><p>Upload your garment and choose its type and size. Your personal workspace keeps it all together.</p></div></li><li><span>02</span><div><h3>Find its next chapter.</h3><p>Explore product ideas checked against estimated fabric from our size templates.</p></div></li><li><span>03</span><div><h3>Make it yours.</h3><p>Get cutting panels and a printable pattern. Finish your project and record the clothing you’ve kept in use.</p></div></li></ol></section>
@@ -846,6 +851,6 @@
   <script src="auth.js?v=20261203_accounts_01"></script>
   <script src="app.js?v=20261203_market_02"></script>
   <script src="impact.js?v=20261203_auth_01"></script>
-  <script src="marketplace.js?v=20261203_reports_01"></script>
+  <script src="marketplace.js?v=20261203_reports_02"></script>
 </body>
 </html>
