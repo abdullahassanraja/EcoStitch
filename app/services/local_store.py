@@ -33,10 +33,12 @@ def connection():
         db.execute('CREATE TABLE IF NOT EXISTS green_events (garment_id TEXT PRIMARY KEY REFERENCES garments(id), weight_kg REAL NOT NULL CHECK(weight_kg>0), weight_basis TEXT NOT NULL, document TEXT NOT NULL, created_at TEXT NOT NULL, quantity INTEGER NOT NULL CHECK(quantity=1))')
         from app.services.auth_service import schema
         schema(db)
+        from app.services.marketplace import schema as marketplace_schema
+        marketplace_schema(db)
         from app.services.green_meter import DEFAULT_WEIGHTS
         db.executemany('INSERT OR IGNORE INTO garment_weights VALUES (?,?)', DEFAULT_WEIGHTS.items())
         db.commit()
-        db.execute('PRAGMA user_version=5')
+        db.execute('PRAGMA user_version=6')
         yield db
         db.commit()
     except Exception:

@@ -17,6 +17,8 @@ a local FastAPI backend and Flutter application source for garment upcycling.
 - Selected-product cutting panels, dimensions, quantities and seam allowances.
 - A4/Letter PDFs with source layouts and full-size tiled rectangular masters.
 - Completed-upcycle weight tracking, history and undo.
+- Marketplace Phase 1: private drafts, published product listings, seller
+  collections, search/filter/sort and owner editing/archive/restore.
 
 The web flow is verified. Flutter source is updated, but mobile compilation,
 platform Google OAuth configuration and device verification remain pending.
@@ -69,7 +71,7 @@ node --check web/app.js
 node --check web/impact.js
 ```
 
-56 automated checks cover geometry, image previews, local persistence,
+68 automated checks cover geometry, image previews, local persistence,
 recommendations, product PDFs, authentication and account isolation. Tests use
 temporary databases. Browser checks cover sign-up/sign-in/logout, session restore,
 authenticated photo upload through PDF download and 320/390/768/1440 px layouts.
@@ -101,3 +103,7 @@ fabric condition, grain/stretch and PDF print calibration before cutting.
 Product templates are prototypes; step-by-step sewing instructions are deferred.
 
 See [photo-to-product phase](docs/PHOTO_TO_PRODUCT_PHASE.md) for details.
+
+
+Marketplace work is phased: see [Marketplace roadmap](docs/MARKETPLACE_PHASES.md).
+Orders, cash on delivery and moderation are next phases.

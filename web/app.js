@@ -1332,5 +1332,7 @@ document.addEventListener('eco:authenticated', () => {
     if(activeGarmentId&&currentCanonicalPanels.length)document.dispatchEvent(new CustomEvent('eco:show-recommendations',{detail:{garmentId:activeGarmentId}}));
   });
   document.addEventListener('eco:impact-changed',loadLocalProjects);
+  document.addEventListener('eco:marketplace-close',showHomeScreen);
+  document.addEventListener('eco:marketplace-open',stopCameraStream);
 
 });

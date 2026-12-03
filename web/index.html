@@ -16,7 +16,7 @@
 
   <!-- Persistence and PDF export are provided by the local API. -->
 
-  <link rel="stylesheet" href="style.css?v=20261203_accounts_01">
+  <link rel="stylesheet" href="style.css?v=20261203_market_01">
 </head>
 <body class="auth-pending">
   <div id="public-site">
@@ -165,8 +165,10 @@
               </div>
             </button>
 
+            <button type="button" id="btn-open-marketplace" class="market-home-cta"><span>✳</span><div><strong>The second-life marketplace</strong><small>Discover what someone made from something old.</small></div><b>↗</b></button>
+
             <section class="module-progress-card" aria-labelledby="module-progress-title">
-              <p class="module-progress-eyebrow">CURRENT PHASE</p>
+              <p class="module-progress-eyebrow">GARMENT WORKFLOW</p>
               <h3 id="module-progress-title">Photo to product panels</h3>
               <div class="module-progress-heading"><span>6 of 6 web milestones complete</span><strong>100%</strong></div>
               <progress class="module-progress-bar" value="6" max="6" aria-label="Photo to product panels: 6 of 6 web milestones complete">6 of 6</progress>
@@ -220,7 +222,7 @@
                 <circle cx="8.5" cy="8.5" r="1.5"></circle>
                 <polyline points="21 15 16 10 5 21"></polyline>
               </svg>
-              <span>Gallery</span>
+              <span>Marketplace</span>
             </button>
             <button class="nav-item" data-tab="profile">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -726,6 +728,16 @@
           </div>
         </div>
 
+
+        <div class="screen" id="marketplace-screen"><div class="screen-content scrollable">
+          <header class="market-header"><button id="market-back" class="market-back" type="button" aria-label="Back to dashboard">‹</button><span class="landing-wordmark">Ec<span>✳</span>Stitch</span><button id="market-create" class="market-button" type="button">+ Create listing</button></header>
+          <section class="market-hero"><p class="landing-section-label">GOOD THINGS DESERVE ANOTHER LIFE</p><h1>Made again.<br><em>Loved again.</em></h1><p>One-of-a-kind pieces. Thoughtfully reimagined.<br>Discover what a little creativity can become.</p><span class="market-hero-flower" aria-hidden="true">✳</span></section>
+          <div class="market-tabs" role="group" aria-label="Marketplace view"><button id="market-browse-tab" class="active" type="button">Explore pieces</button><button id="market-mine-tab" type="button">My listings</button></div>
+          <div id="market-seller-filter" hidden><span id="market-seller-label"></span><button id="market-clear-seller" class="account-text-button" type="button">Show all sellers</button></div>
+          <form id="market-search-form" class="market-filters"><label class="market-search"><span class="sr-only">Search products</span><input id="market-query" maxlength="100" placeholder="Find your next favourite…" type="search"></label><label><span class="sr-only">Product category</span><select id="market-category"><option value="">All categories</option><option>Bag</option><option>Accessory</option><option>Home</option><option>Clothing</option></select></label><label><span class="sr-only">Sort products</span><select id="market-sort"><option value="newest">Newest first</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option></select></label><label id="market-status-filter" hidden><span class="sr-only">Listing status</span><select id="market-status"><option value="">All statuses</option><option value="draft">Drafts</option><option value="published">Published</option><option value="archived">Archived</option></select></label><button type="submit" class="market-button">Search</button></form>
+          <div class="market-results-heading"><p id="market-count" role="status"></p><span>Prices in PKR</span></div><p id="market-error" role="alert"></p><div id="market-grid" class="market-grid"></div><div class="market-pagination"><button id="market-prev" class="market-button secondary" type="button">← Previous</button><span id="market-page"></span><button id="market-next" class="market-button secondary" type="button">Next →</button></div>
+        </div></div>
+
         <!-- AI PREPROCESSING LOADING OVERLAY                               -->
         <!-- ============================================================== -->
         <div class="ai-loading-overlay" id="ai-loading-modal" role="dialog" aria-modal="true" aria-label="EcoStitch AI Processing Engine" style="display: none;">
@@ -819,8 +831,13 @@
 
   <dialog id="green-dialog" class="eco-dialog"><div class="eco-dialog-heading"><h2>Your Green Meter</h2><button type="button" data-close-dialog="green-dialog" aria-label="Close Green Meter">×</button></div><div id="green-dialog-content"></div></dialog>
   <dialog id="completion-dialog" class="eco-dialog"><div class="eco-dialog-heading"><h2>One more garment, a new life.</h2><button type="button" data-close-dialog="completion-dialog" aria-label="Close completion">×</button></div><p>Confirm you’ve finished making this product. This records one completed upcycle in your Green Meter.</p><label for="completion-weight">Garment weight in kg (optional)</label><input id="completion-weight" type="number" min="0.01" max="20" step="0.01" placeholder="Use default estimate"><p id="completion-weight-help" class="ideas-note"></p><div id="completion-error" role="alert"></div><button type="button" class="recommend-primary" id="btn-confirm-completion">Confirm completed upcycle <span>✓</span></button></dialog>
+
+  <dialog id="listing-editor" class="market-dialog"><button type="button" id="listing-editor-close" class="auth-close" aria-label="Close listing editor">×</button><p class="landing-section-label">A NEW HOME FOR SOMETHING HANDMADE</p><h2 id="listing-editor-title">Create a listing</h2><p class="market-note">Show the finished product you’re offering. Publishing shares these photos and your seller name with other signed-in users. Your garment projects stay private.</p><form id="listing-form"><label>Title<input id="listing-title" required minlength="3" maxlength="100" placeholder="A denim tote with a second story"></label><label>Description<textarea id="listing-description" required minlength="10" maxlength="2000" rows="4" placeholder="Tell its story, dimensions, materials and condition…"></textarea></label><div class="market-form-row"><label>Category<select id="listing-category"><option>Bag</option><option>Accessory</option><option>Home</option><option>Clothing</option></select></label><label>Price (PKR)<input id="listing-price" type="number" required min="0.01" max="1000000" step="0.01" placeholder="1500.00"></label></div><label>Product photos<input id="listing-images" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><p class="market-note">Up to 4 JPEG, PNG or WebP photos, 6 MB each. Add at least one to publish. Choosing new photos replaces this listing’s existing photo set.</p><div id="listing-image-previews" class="market-image-previews"></div><p id="listing-form-error" role="alert"></p><div class="market-form-actions"><button id="listing-save-draft" class="market-button secondary" type="submit" value="draft">Save draft</button><button id="listing-publish" class="market-button" type="submit" value="published">Publish listing ↗</button></div></form></dialog>
+  <dialog id="listing-detail" class="market-dialog market-detail-dialog"><button type="button" id="listing-detail-close" class="auth-close" aria-label="Close product details">×</button><div id="listing-detail-content"></div></dialog>
+
   <script src="auth.js?v=20261203_accounts_01"></script>
-  <script src="app.js?v=20261203_auth_01"></script>
+  <script src="app.js?v=20261203_market_02"></script>
   <script src="impact.js?v=20261203_auth_01"></script>
+  <script src="marketplace.js?v=20261203_02"></script>
 </body>
 </html>

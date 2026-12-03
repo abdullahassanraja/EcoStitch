@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'screens/home_screen.dart';
 import 'screens/auth_screen.dart';
 import 'screens/account_screen.dart';
+import 'screens/marketplace_screen.dart';
 import 'services/auth_service.dart';
 import 'screens/capture_screen.dart';
 import 'screens/garment_type_screen.dart';
@@ -46,6 +47,7 @@ final GoRouter _router = GoRouter(
     GoRoute(path:'/sign-in',builder:(context,state)=>const AuthScreen()),
     GoRoute(path:'/complete-profile',builder:(context,state)=>const AccountScreen(onboarding:true)),
     GoRoute(path:'/profile',builder:(context,state)=>const AccountScreen()),
+    GoRoute(path:'/marketplace',builder:(context,state)=>const MarketplaceScreen()),
     GoRoute(
       path: '/',
       builder: (BuildContext context, GoRouterState state) {

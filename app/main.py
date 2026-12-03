@@ -9,7 +9,7 @@ import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
-from app.routers import garments, local_data, auth
+from app.routers import garments, local_data, auth, marketplace
 from app.services import local_store
 
 # Configure logging
@@ -32,6 +32,7 @@ app = FastAPI(
 
 # Include API Routers
 app.include_router(auth.router)
+app.include_router(marketplace.router)
 app.include_router(local_data.router)
 app.include_router(garments.router)
 
@@ -47,7 +48,7 @@ async def authentication_boundary(request, call_next):
     allowed={auth.frontend(),'http://localhost:8080','http://127.0.0.1:8080','http://localhost:8000','http://127.0.0.1:8000'}
     if request.method not in ('GET','HEAD','OPTIONS') and origin and origin not in allowed:
         return JSONResponse({'detail':'Request origin is not allowed'},status_code=403)
-    protected=request.url.path.startswith(('/local/','/garments/')) or request.url.path in ('/generate-panels','/generate-ai-mockup','/export-pdf')
+    protected=request.url.path.startswith(('/local/','/garments/','/marketplace/')) or request.url.path in ('/generate-panels','/generate-ai-mockup','/export-pdf')
     if not protected:
         response=await call_next(request)
         if request.url.path.startswith('/auth/'):

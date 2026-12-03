@@ -76,6 +76,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
                       // Primary CTA Button: "Start a transformation"
                       _buildPrimaryCTA(context),
+                      const SizedBox(height:16),
+                      OutlinedButton.icon(onPressed:()=>context.push('/marketplace'),icon:const Icon(Icons.storefront_outlined),label:const Text('Explore the second-life marketplace')),
 
                       const SizedBox(height: 32),
 
@@ -326,7 +328,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final navItems = [
       {'icon': Icons.home_outlined, 'activeIcon': Icons.home_rounded, 'label': 'Home'},
       {'icon': Icons.content_cut_outlined, 'activeIcon': Icons.content_cut_rounded, 'label': 'Projects'},
-      {'icon': Icons.photo_library_outlined, 'activeIcon': Icons.photo_library_rounded, 'label': 'Gallery'},
+      {'icon': Icons.storefront_outlined, 'activeIcon': Icons.storefront_rounded, 'label': 'Marketplace'},
       {'icon': Icons.person_outline_rounded, 'activeIcon': Icons.person_rounded, 'label': 'Profile'},
     ];
 
@@ -359,6 +361,7 @@ class _HomeScreenState extends State<HomeScreen> {
               return InkWell(
                 onTap: () {
                   if(index==3){context.push('/profile');return;}
+                  if(index==2){context.push('/marketplace');return;}
                   setState(() {
                     _selectedNavIndex = index;
                   });

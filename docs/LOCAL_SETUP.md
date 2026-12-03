@@ -7,7 +7,7 @@ Startup logs are under `docs/runtime/`.
 
 ## Local storage
 
-- Database: `data/ecostitch.sqlite3` (SQLite, schema version 5, WAL transactions).
+- Database: `data/ecostitch.sqlite3` (SQLite, schema version 6, WAL transactions).
 - Garment originals, processed cutouts, overlays and previews: `data/files/`.
 - SQLite initializes and seeds template size charts automatically. No database server, cloud account or API key is required.
 - Existing cloud records are untouched and are not automatically imported.
