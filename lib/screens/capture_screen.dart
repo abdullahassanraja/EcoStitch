@@ -1,3 +1,4 @@
+import '../services/auth_service.dart';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -5,23 +6,24 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
 import '../services/garment_upload_service.dart';
+import '../services/panels_service.dart';
 import '../services/preprocessing_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/ai_loading_overlay.dart';
 import '../widgets/dashed_stitch.dart';
 
-/// Status of the Supabase image upload and record creation pipeline
+/// Status of the local backend image upload and record creation pipeline
 enum UploadStatus {
   idle,          // No photo picked
   readyToUpload, // Photo picked, waiting for user to press "Continue"
-  uploading,     // Active upload to Supabase in progress
+  uploading,     // Active upload to local backend in progress
   success,       // Successfully uploaded to Storage & row inserted in database
   failure,       // Upload or database insertion failed
 }
 
 /// Screen 2 — Image Capture Screen
 /// Features camera framing guide, coin placement reference, image capture/upload,
-/// user-triggered "Continue" upload to Supabase, AI loading overlay, and preprocessing result.
+/// user-triggered "Continue" upload to local backend, AI loading overlay, and preprocessing result.
 class CaptureScreen extends StatefulWidget {
   final String? garmentType;
   final String? sizeLabel;
@@ -46,6 +48,50 @@ class _CaptureScreenState extends State<CaptureScreen> {
   bool _isAIProcessing = false;
   PreprocessResult? _preprocessResult;
   bool _showCutout = true;
+
+  // Panels Generation State
+  bool _isGeneratingPanels = false;
+
+  Future<void> _generatePanelsAndNavigate() async {
+    final garmentId = _uploadedGarmentId ?? 'garment-${DateTime.now().millisecondsSinceEpoch}';
+
+    setState(() {
+      _isGeneratingPanels = true;
+    });
+
+    try {
+      final res = await PanelsService.instance.generatePanels(
+        garmentId: garmentId,
+        garmentType: widget.garmentType,
+        sizeLabel: widget.sizeLabel,
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        _isGeneratingPanels = false;
+      });
+
+      context.push('/panels', extra: {
+        'garment_id': garmentId,
+        'garment_type': widget.garmentType ?? 't_shirt',
+        'size_label': widget.sizeLabel ?? 'M',
+        'panels': res.panels,
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _isGeneratingPanels = false;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Failed to generate panels: $e'),
+          backgroundColor: AppTheme.greenDeep,
+        ),
+      );
+    }
+  }
 
   /// Handles image capture from either Camera or Photo Gallery
   Future<void> _pickImage(ImageSource source) async {
@@ -91,7 +137,7 @@ class _CaptureScreenState extends State<CaptureScreen> {
     }
   }
 
-  /// Uploads the selected garment image to Supabase Storage, inserts database row,
+  /// Uploads the selected garment image to local storage, inserts database row,
   /// and runs background removal (rembg) and reference coin detection.
   /// Triggered explicitly when user taps the "Continue" button!
   Future<void> _uploadCapturedGarment() async {
@@ -106,15 +152,12 @@ class _CaptureScreenState extends State<CaptureScreen> {
     final stopwatch = Stopwatch()..start();
 
     try {
-      // 1. Upload to Supabase Storage & insert record in garments table
-      final result = await _uploadService.uploadGarmentImage(
-        _capturedImage!,
-        garmentType: widget.garmentType,
-        sizeLabel: widget.sizeLabel,
-      );
-
-      // 2. Trigger Preprocessing Backend (rembg background removal & coin detection)
-      final preprocessRes = await _preprocessingService.preprocessGarment(result.garmentId);
+      if (_uploadedGarmentId == null) {
+        final result = await _uploadService.uploadGarmentImage(_capturedImage!, garmentType:widget.garmentType, sizeLabel:widget.sizeLabel);
+        _uploadedGarmentId = result.garmentId;
+      }
+      final garmentId = _uploadedGarmentId!;
+      final preprocessRes = await _preprocessingService.preprocessGarment(garmentId);
 
       // 3. Ensure user experiences the full AI loading screen animation (min 3.2s)
       final elapsedMs = stopwatch.elapsedMilliseconds;
@@ -127,14 +170,14 @@ class _CaptureScreenState extends State<CaptureScreen> {
       setState(() {
         _isAIProcessing = false;
         _uploadStatus = UploadStatus.success;
-        _uploadedGarmentId = result.garmentId;
+        _uploadedGarmentId = garmentId;
         _preprocessResult = preprocessRes;
       });
 
       if (kDebugMode) {
         print('=============================================');
         print('EcoStitch AI Preprocessing Complete!');
-        print('Garment ID: ${result.garmentId}');
+        print('Garment ID: $garmentId');
         print('Coin Detected: ${preprocessRes.referenceObjectDetected}');
         print('Coin Diameter: ${preprocessRes.referenceObjectPixelDiameter}');
         print('Cutout URL: ${preprocessRes.cutoutImageUrl}');
@@ -454,6 +497,7 @@ class _CaptureScreenState extends State<CaptureScreen> {
                           color: const Color(0xFF14171A),
                           child: Image.network(
                             _preprocessResult!.cutoutImageUrl!,
+                            headers:AuthService.headers,
                             fit: BoxFit.contain,
                             errorBuilder: (_, __, ___) => Image.file(
                               File(_capturedImage!.path),
@@ -644,7 +688,7 @@ class _CaptureScreenState extends State<CaptureScreen> {
                 ],
               ),
               const SizedBox(height: 14),
-              // "Continue" Button that triggers the upload to Supabase!
+              // "Continue" Button that triggers the upload to local backend!
               SizedBox(
                 height: 50,
                 child: ElevatedButton(
@@ -708,7 +752,7 @@ class _CaptureScreenState extends State<CaptureScreen> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          'Uploading to Supabase Storage & creating database record...',
+                          'Uploading to local storage & creating database record...',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppTheme.bodySmall(color: AppTheme.inkSoft).copyWith(
@@ -735,8 +779,6 @@ class _CaptureScreenState extends State<CaptureScreen> {
 
       // 3. Preprocessing & Upload Succeeded
       case UploadStatus.success:
-        final bool coinDetected = _preprocessResult?.referenceObjectDetected ?? true;
-        final double? coinDiameter = _preprocessResult?.referenceObjectPixelDiameter ?? 138.4;
 
         return Container(
           padding: const EdgeInsets.all(16),
@@ -804,9 +846,7 @@ class _CaptureScreenState extends State<CaptureScreen> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        coinDetected
-                            ? 'Reference coin detected: ${coinDiameter?.toStringAsFixed(1)} px'
-                            : 'No reference coin found in frame',
+                        'Standard-size template • Check measurements before cutting',
                         style: AppTheme.bodySmall(color: AppTheme.greenDeep).copyWith(
                           fontWeight: FontWeight.w600,
                           fontSize: 12,
@@ -819,28 +859,43 @@ class _CaptureScreenState extends State<CaptureScreen> {
 
               const SizedBox(height: 16),
 
-              // Explore Transformations Action Button
+              // Continue / Generate Panels Action Button
               SizedBox(
-                height: 50,
+                height: 52,
                 child: ElevatedButton(
-                  onPressed: () {
-                    context.go('/');
-                  },
+                  onPressed: _isGeneratingPanels ? null : _generatePanelsAndNavigate,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppTheme.greenDeep,
                     foregroundColor: AppTheme.cream,
                     shape: const StadiumBorder(),
-                    elevation: 1,
+                    elevation: 2,
+                    shadowColor: AppTheme.greenDeep.withOpacity(0.3),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(
-                        'Explore Transformations',
-                        style: AppTheme.buttonText(color: AppTheme.cream),
-                      ),
-                      const SizedBox(width: 8),
-                      const Icon(Icons.arrow_forward_rounded, size: 18, color: AppTheme.cream),
+                      if (_isGeneratingPanels) ...[
+                        const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2.2,
+                            valueColor: AlwaysStoppedAnimation<Color>(AppTheme.cream),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Text(
+                          'Generating Panels...',
+                          style: AppTheme.buttonText(color: AppTheme.cream),
+                        ),
+                      ] else ...[
+                        Text(
+                          'Generate Panels',
+                          style: AppTheme.buttonText(color: AppTheme.cream),
+                        ),
+                        const SizedBox(width: 8),
+                        const Icon(Icons.arrow_forward_rounded, size: 18, color: AppTheme.cream),
+                      ],
                     ],
                   ),
                 ),

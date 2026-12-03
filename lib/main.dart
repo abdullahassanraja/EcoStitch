@@ -2,12 +2,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
-import 'config/supabase_config.dart';
 import 'screens/home_screen.dart';
+import 'screens/auth_screen.dart';
+import 'services/auth_service.dart';
 import 'screens/capture_screen.dart';
 import 'screens/garment_type_screen.dart';
+import 'screens/panels_screen.dart';
 import 'screens/size_selector_screen.dart';
+import 'models/panel_item.dart';
 import 'theme/app_theme.dart';
 
 Future<void> main() async {
@@ -22,39 +24,22 @@ Future<void> main() async {
     ),
   );
 
-  // Initialize Supabase with project URL and public anon key
-  await Supabase.initialize(
-    url: SupabaseConfig.supabaseUrl,
-    anonKey: SupabaseConfig.supabaseAnonKey,
-  );
-
-  // Sign in anonymously on app start if there is no active session
-  // This provides every user with a real auth.uid() without requiring a login screen yet.
-  final session = Supabase.instance.client.auth.currentSession;
-  if (session == null) {
-    try {
-      final authResponse = await Supabase.instance.client.auth.signInAnonymously();
-      if (kDebugMode) {
-        print('[EcoStitch] Anonymous session established for user: ${authResponse.user?.id}');
-      }
-    } catch (e) {
-      if (kDebugMode) {
-        print('[EcoStitch] Anonymous sign-in warning: $e');
-      }
-    }
-  } else {
-    if (kDebugMode) {
-      print('[EcoStitch] Active session found for user: ${session.user.id}');
-    }
-  }
-
+  // SQLite and file persistence are provided by the local FastAPI backend.
+  await AuthService.instance.initialize();
   runApp(const EcoStitchApp());
 }
 
 /// GoRouter configuration for simple, robust navigation
 final GoRouter _router = GoRouter(
   initialLocation: '/',
+  refreshListenable:AuthService.instance,
+  redirect:(context,state){
+    if(!AuthService.instance.signedIn&&state.uri.path!='/sign-in')return '/sign-in';
+    if(AuthService.instance.signedIn&&state.uri.path=='/sign-in')return '/';
+    return null;
+  },
   routes: [
+    GoRoute(path:'/sign-in',builder:(context,state)=>const AuthScreen()),
     GoRoute(
       path: '/',
       builder: (BuildContext context, GoRouterState state) {
@@ -81,6 +66,18 @@ final GoRouter _router = GoRouter(
         return CaptureScreen(
           garmentType: extras?['garment_type'] as String?,
           sizeLabel: extras?['size_label'] as String?,
+        );
+      },
+    ),
+    GoRoute(
+      path: '/panels',
+      builder: (BuildContext context, GoRouterState state) {
+        final extras = state.extra as Map<String, dynamic>?;
+        return PanelsScreen(
+          garmentId: extras?['garment_id'] as String? ?? 'sample-garment-id',
+          garmentType: extras?['garment_type'] as String? ?? 't_shirt',
+          sizeLabel: extras?['size_label'] as String? ?? 'M',
+          initialPanels: extras?['panels'] as List<PanelItem>?,
         );
       },
     ),

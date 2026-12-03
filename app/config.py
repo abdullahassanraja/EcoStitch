@@ -17,10 +17,10 @@ else:
 class Settings:
     """Application settings loaded from environment variables."""
 
-    SUPABASE_URL: str = os.getenv("SUPABASE_URL", "https://pxwzpklkpbiycslxytqm.supabase.co")
+    SUPABASE_URL: str = os.getenv("SUPABASE_URL", "")
     SUPABASE_ANON_KEY: str = os.getenv(
         "SUPABASE_ANON_KEY",
-        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4d3pwa2xrcGJpeWNzbHh5dHFtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg4ODkzNjQsImV4cCI6MjEwNDQ2NTM2NH0.waPaLKcslvzc6SyTIHDHE2TQaIZ1DcjoERVZ3Om2CLI"
+        ""
     )
     SUPABASE_SERVICE_ROLE_KEY: str = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "")
 
@@ -30,7 +30,16 @@ class Settings:
 
     # Server Settings
     PORT: int = int(os.getenv("PORT", "8000"))
-    HOST: str = os.getenv("HOST", "0.0.0.0")
+    HOST: str = os.getenv("HOST", "127.0.0.1")
+
+    # Gemini AI Settings
+    GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
+    GEMINI_IMAGE_MODEL: str = os.getenv("GEMINI_IMAGE_MODEL", "gemini-2.5-flash-image")
+
+    ENABLE_REMOTE_PREVIEW_ANALYSIS: bool = os.getenv("ENABLE_REMOTE_PREVIEW_ANALYSIS", "false").lower() == "true"
+
+    # MockupProvider selection: "gemini" (default) | "qwen" (stub)
+    MOCKUP_PROVIDER: str = os.getenv("MOCKUP_PROVIDER", "template")
 
     def validate_keys(self) -> None:
         """Validates that critical Supabase credentials are configured."""
@@ -44,7 +53,12 @@ class Settings:
                 "[WARNING] SUPABASE_SERVICE_ROLE_KEY is not set or using placeholder in .env! "
                 "Supabase operations requiring service_role bypass will fail until you provide your secret key in .env."
             )
+        if not self.GEMINI_API_KEY:
+            print(
+                "[WARNING] GEMINI_API_KEY is not set. "
+                "AI mockup generation will return {status: 'unavailable'} until configured."
+            )
 
 
 settings = Settings()
-settings.validate_keys()
+# Supabase settings are retained only for reference; local mode requires no cloud keys.

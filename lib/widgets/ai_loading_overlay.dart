@@ -56,7 +56,7 @@ class _AILoadingOverlayState extends State<AILoadingOverlay>
     AILoadingStage(
       text: "making the world",
       dynamicWord: "thrive",
-      detail: 'Saving image to Supabase cloud storage...',
+      detail: 'Saving image to local storage...',
       step: 'Stage 1 of 4: Cloud Ingestion',
       progress: 0.24,
       subsystem: 'Storage Sync',

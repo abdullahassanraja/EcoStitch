@@ -1,10 +1,9 @@
-import 'package:flutter/foundation.dart';
+import 'auth_service.dart';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:uuid/uuid.dart';
-import '../config/supabase_config.dart';
+import '../config/api_config.dart';
 
-/// Result object containing details of an uploaded garment.
 class GarmentUploadResult {
   final String garmentId;
   final String storagePath;
@@ -17,116 +16,22 @@ class GarmentUploadResult {
   });
 }
 
-/// Service dedicated to handling Supabase image uploads and database record creation.
-/// Keeps backend & data access logic strictly decoupled from the UI widgets.
+/// Uploads to the local API, which stores images and garments in SQLite/files.
 class GarmentUploadService {
   GarmentUploadService._();
   static final GarmentUploadService instance = GarmentUploadService._();
 
-  final SupabaseClient _client = Supabase.instance.client;
-  final Uuid _uuid = const Uuid();
+  Future<String> ensureAuthenticatedUserId() async => AuthService.instance.user?['id'] as String? ?? (throw Exception('Sign in to continue'));
 
-  /// Ensures an authenticated user session exists.
-  /// If the current user is null, triggers anonymous sign-in so every user
-  /// receives a valid auth.uid().
-  Future<String> ensureAuthenticatedUserId() async {
-    final currentUser = _client.auth.currentUser;
-    if (currentUser != null) {
-      return currentUser.id;
-    }
-
-    // Sign in anonymously to establish a session with auth.uid()
-    final AuthResponse response = await _client.auth.signInAnonymously();
-    if (response.user == null) {
-      throw const AuthException('Unable to establish anonymous session with Supabase.');
-    }
-    return response.user!.id;
-  }
-
-  /// Uploads a captured or picked image file to Supabase Storage at:
-  /// `garment-images/{userId}/{uuid}.jpg`
-  /// and creates a corresponding record in the `garments` database table.
-  ///
-  /// Returns a [GarmentUploadResult] containing the generated garment ID.
-  Future<GarmentUploadResult> uploadGarmentImage(
-    XFile imageFile, {
-    String? garmentType,
-    String? sizeLabel,
-  }) async {
-    try {
-      // 1. Ensure user authentication
-      final String userId = await ensureAuthenticatedUserId();
-
-      // 2. Read raw image bytes (cross-platform compatible: mobile, desktop, web)
-      final Uint8List fileBytes = await imageFile.readAsBytes();
-
-      if (fileBytes.isEmpty) {
-        throw Exception('Selected image file is empty.');
-      }
-
-      // 3. Generate a unique filename using UUID v4
-      final String fileUuid = _uuid.v4();
-      final String storagePath = '$userId/$fileUuid.jpg';
-
-      if (kDebugMode) {
-        print('[GarmentUploadService] Uploading image (${fileBytes.length} bytes) to: $storagePath');
-      }
-
-      // 4. Upload binary to Supabase Storage bucket 'garment-images'
-      await _client.storage.from(SupabaseConfig.garmentImagesBucket).uploadBinary(
-            storagePath,
-            fileBytes,
-            fileOptions: const FileOptions(
-              contentType: 'image/jpeg',
-              upsert: false,
-            ),
-          );
-
-      if (kDebugMode) {
-        print('[GarmentUploadService] Storage upload successful. Creating database record...');
-      }
-
-      // 5. Insert row into 'garments' table
-      final Map<String, dynamic> insertPayload = {
-        'user_id': userId,
-        'image_url': storagePath,
-        'status': 'uploaded',
-        if (garmentType != null) 'garment_type': garmentType,
-        if (sizeLabel != null) 'size_label': sizeLabel,
-      };
-
-      final response = await _client
-          .from(SupabaseConfig.garmentsTable)
-          .insert(insertPayload)
-          .select('id')
-          .single();
-
-      final String garmentId = response['id'].toString();
-
-      if (kDebugMode) {
-        print('[GarmentUploadService] Garment record created with ID: $garmentId');
-      }
-
-      return GarmentUploadResult(
-        garmentId: garmentId,
-        storagePath: storagePath,
-        userId: userId,
-      );
-    } on StorageException catch (e) {
-      if (kDebugMode) {
-        print('[GarmentUploadService] Storage error: ${e.message} (status: ${e.statusCode})');
-      }
-      throw Exception('Storage upload error: ${e.message}');
-    } on PostgrestException catch (e) {
-      if (kDebugMode) {
-        print('[GarmentUploadService] Database error: ${e.message} (code: ${e.code})');
-      }
-      throw Exception('Database record error: ${e.message}');
-    } catch (e) {
-      if (kDebugMode) {
-        print('[GarmentUploadService] Unexpected upload error: $e');
-      }
-      rethrow;
-    }
+  Future<GarmentUploadResult> uploadGarmentImage(XFile imageFile, {String? garmentType, String? sizeLabel}) async {
+    final bytes = await imageFile.readAsBytes();
+    if (bytes.isEmpty) throw Exception('Selected image is empty');
+    final response = await AuthService.client.post(Uri.parse('${ApiConfig.baseUrl}/local/garments'),
+      headers: {'Content-Type':'application/json'},
+      body: jsonEncode({'image_data':base64Encode(bytes), 'garment_type':garmentType ?? 't_shirt', 'size_label':sizeLabel ?? 'M'}),
+    ).timeout(const Duration(seconds: 30));
+    if (response.statusCode != 201) throw Exception('Local upload failed (${response.statusCode}). Please retry.');
+    final data = jsonDecode(response.body) as Map<String,dynamic>;
+    return GarmentUploadResult(garmentId:data['id'] as String, storagePath:data['storage_path'] as String, userId:data['user_id'] as String);
   }
 }

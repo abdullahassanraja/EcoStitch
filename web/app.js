@@ -4,7 +4,7 @@
  * and Photo Upload with Zero Overlap.
  */
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('eco:authenticated', () => {
   // DOM Elements: Flash Screen
   const flashScreen = document.getElementById('flash-screen');
   const flashSkipBtn = document.getElementById('flash-skip-btn');
@@ -53,11 +53,11 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const GARMENT_SIZES = {
-    't_shirt': ['S', 'M', 'L', 'XL', 'XXL'],
-    'sweater': ['S', 'M', 'L', 'XL', 'XXL'],
-    'pants': ['S', 'M', 'L', 'XL', 'XXL'],
-    'jeans': ['S', 'M', 'L', 'XL', 'XXL'],
-    'maxi_dress': ['XS', 'S', 'M', 'L', 'XL']
+    't_shirt': ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    'sweater': ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    'pants': ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    'jeans': ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    'maxi_dress': ['XS', 'S', 'M', 'L', 'XL', 'XXL']
   };
 
   // DOM Elements: Capture Screen
@@ -67,7 +67,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const videoStream = document.getElementById('camera-video-stream');
   const previewImg = document.getElementById('captured-preview-img');
   const diagonalBg = document.getElementById('diagonal-bg');
-  const coinGuide = document.getElementById('coin-guide');
   const btnRetake = document.getElementById('btn-retake');
   const confirmationCard = document.getElementById('confirmation-card');
   const confirmFilename = document.getElementById('confirm-filename');
@@ -137,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 2. SCREEN NAVIGATION (Home -> Garment Type -> Size Selector -> Capture)
   // =========================================================================
   function hideAllScreens() {
-    [homeScreen, garmentTypeScreen, sizeSelectorScreen, captureScreen].forEach(scr => {
+    document.querySelectorAll('.screen').forEach(scr => {
       if (scr) scr.classList.remove('active-screen');
     });
   }
@@ -146,6 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
     stopCameraStream();
     hideAllScreens();
     if (homeScreen) homeScreen.classList.add('active-screen');
+    loadLocalProjects();
   }
 
   function showGarmentTypeScreen() {
@@ -166,9 +166,25 @@ document.addEventListener('DOMContentLoaded', () => {
     if (captureScreen) captureScreen.classList.add('active-screen');
   }
 
+  function beginNewProject() {
+    resetCaptureScreen();
+    selectedGarmentType = null;
+    selectedSizeLabel = null;
+    garmentTypeCards.forEach(card => card.classList.remove('selected'));
+    if (btnGarmentTypeNext) btnGarmentTypeNext.style.display = 'none';
+    if (btnSizeContinue) btnSizeContinue.style.display = 'none';
+    ++panelsRequestVersion;
+    currentCanonicalPanels = [];
+    currentPanelsData = [];
+    currentPhotoRegions = [];
+    highlightedPanel = null;
+    panelsMockupImg.removeAttribute('src');
+    showGarmentTypeScreen();
+  }
+
   // Home CTA -> Garment Type Screen
   if (btnStartTransformation) {
-    btnStartTransformation.addEventListener('click', showGarmentTypeScreen);
+    btnStartTransformation.addEventListener('click', beginNewProject);
   }
 
   // Garment Type Back -> Home Screen
@@ -243,7 +259,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (ctrlToggleScreen) {
     ctrlToggleScreen.addEventListener('click', () => {
       if (homeScreen && homeScreen.classList.contains('active-screen')) {
-        showGarmentTypeScreen();
+        beginNewProject();
       } else if (garmentTypeScreen && garmentTypeScreen.classList.contains('active-screen')) {
         showSizeSelectorScreen();
       } else if (sizeSelectorScreen && sizeSelectorScreen.classList.contains('active-screen')) {
@@ -289,21 +305,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     try {
-      const client = window.supabaseClient || (typeof supabase !== 'undefined' ? supabase : null);
-      if (client) {
-        const { data, error } = await client
-          .from('size_standards')
-          .select('*')
-          .eq('garment_type', garmentType);
-        if (!error && data && data.length > 0) {
-          renderSizeChartTable(data);
-          return;
-        }
-      }
-    } catch (e) {
-      console.warn('[EcoStitch] Supabase size chart fetch note:', e);
+      const response = await fetch(`http://127.0.0.1:8000/local/sizes/${garmentType}`, {signal:AbortSignal.timeout(10000)});
+      if (!response.ok) throw new Error('Size chart unavailable');
+      renderSizeChartTable(await response.json());
+    } catch (error) {
+      sizeChartTableWrap.textContent='Could not load the local size chart. Check the backend and reopen this chart.';
     }
-    renderFallbackSizeChartTable(garmentType);
   }
 
   function closeSizeChartModal() {
@@ -354,11 +361,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const dimList = Array.from(dimKeys);
-    const headers = ['Size', ...dimList.map(k => k.charAt(0).toUpperCase() + k.slice(1))];
+    const headers = ['Size', ...dimList.map(k => k.replaceAll('_', ' '))];
     const rows = data.map(row => {
       const sizeVal = row.size_label || '';
       const dims = row.dimensions || {};
-      const rowVals = dimList.map(k => dims[k] ? `${dims[k]}"` : '-');
+      const rowVals = dimList.map(k => dims[k] ? `${dims[k]}` : '-');
       return [sizeVal, ...rowVals];
     });
 
@@ -395,12 +402,17 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnTakePhoto) {
     btnTakePhoto.addEventListener('click', async () => {
       if (!isCameraStreaming) {
+        const revision = captureRevision;
         try {
           const stream = await navigator.mediaDevices.getUserMedia({
             video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1440 } },
             audio: false
           });
 
+          if (revision !== captureRevision) {
+            stream.getTracks().forEach(track => track.stop());
+            return;
+          }
           activeMediaStream = stream;
           videoStream.srcObject = stream;
           videoStream.style.display = 'block';
@@ -408,11 +420,11 @@ document.addEventListener('DOMContentLoaded', () => {
           diagonalBg.style.display = 'none';
           isCameraStreaming = true;
           btnTakePhoto.querySelector('span').textContent = 'Snap picture';
-          coinGuide.style.display = 'flex';
           btnRetake.style.display = 'none';
           if (confirmationCard) confirmationCard.style.display = 'none';
 
         } catch (err) {
+          if (revision !== captureRevision) return;
           console.warn('Camera access unavailable or declined, generating sample garment snapshot:', err);
           createMockCapture('eco_denim_jacket.jpg', '2.4 MB');
         }
@@ -462,16 +474,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (btnUploadPhoto && filePickerInput) {
     btnUploadPhoto.addEventListener('click', () => {
+      filePickerInput.value = '';
       filePickerInput.click();
     });
 
     filePickerInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (file) {
+        const revision = ++captureRevision;
         const reader = new FileReader();
         reader.onload = async (event) => {
           const rawData = event.target.result;
           const optimizedData = await optimizeImageResolution(rawData, 1280);
+          if (revision !== captureRevision) return;
           const sizeMb = (optimizedData.length * 0.75 / (1024 * 1024)).toFixed(1);
           displayCapturedImage(optimizedData, file.name, `${sizeMb} MB`);
         };
@@ -480,11 +495,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Supabase Client Initialization
-  const SUPABASE_URL = 'https://pxwzpklkpbiycslxytqm.supabase.co';
-  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4d3pwa2xrcGJpeWNzbHh5dHFtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg4ODkzNjQsImV4cCI6MjEwNDQ2NTM2NH0.waPaLKcslvzc6SyTIHDHE2TQaIZ1DcjoERVZ3Om2CLI';
-  const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-
+  // Local persistence is provided by the API
   const uploadStateCard = document.getElementById('upload-state-card');
   const stateReady = document.getElementById('state-ready');
   const readyFilename = document.getElementById('ready-filename');
@@ -516,8 +527,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const cutoutDisplayImg = document.getElementById('cutout-display-img');
   const btnShowCutout = document.getElementById('btn-show-cutout');
   const btnShowOriginal = document.getElementById('btn-show-original');
-  const coinDetectedText = document.getElementById('coin-detected-text');
-  const coinDetectedBadge = document.getElementById('coin-detected-badge');
   const resultGarmentIdText = document.getElementById('result-garment-id-text');
   const resultScaleStatus = document.getElementById('result-scale-status');
   const btnNextStep = document.getElementById('btn-next-step');
@@ -525,6 +534,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const viewfinder = document.getElementById('viewfinder');
   const captureActionsBar = document.getElementById('capture-actions-bar');
 
+  let captureRevision = 0;
   let currentCapturedData = null;
   let activeGarmentId = null;
   let processedCutoutUrl = null;
@@ -533,13 +543,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 1. Image captured/selected -> Show preview & "Continue" button (DO NOT upload yet!)
   function displayCapturedImage(srcUrl, filename, fileSize) {
-    stopCameraStream();
+    resetCaptureScreen();
+    activeGarmentId = null; processedCutoutUrl = null;
     currentCapturedData = { srcUrl, filename, fileSize };
     originalCapturedUrl = srcUrl;
     previewImg.src = srcUrl;
     previewImg.style.display = 'block';
     diagonalBg.style.display = 'none';
-    coinGuide.style.display = 'none';
     btnRetake.style.display = 'flex';
 
     if (viewfinder) viewfinder.style.display = 'block';
@@ -661,7 +671,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Set initial technical status
-    setPipelineStage('Saving image to Supabase cloud...', 'Stage 1 of 4: Cloud Ingestion', '22%', 'storage');
+    setPipelineStage('Saving image to local storage...', 'Stage 1 of 4: Local Storage', '22%', 'storage');
 
     // Start rolling dynamic word ticker: smoothly cycles words every 1300ms
     if (rollingInterval) clearInterval(rollingInterval);
@@ -677,311 +687,52 @@ document.addEventListener('DOMContentLoaded', () => {
     executeFullPipeline();
   }
 
+  let pipelineRunning = false;
   async function executeFullPipeline() {
-    const startTime = Date.now();
-    let coinDetected = true;
-    let coinDiameter = 138.4;
-    let cutoutUrl = null;
-
+    if (pipelineRunning) return;
+    pipelineRunning = true;
+    const revision = captureRevision;
     try {
+      setPipelineStage('Saving garment locally…', 'Stage 1 of 3: Save image', '25%', 'storage');
       if (!activeGarmentId) {
-        activeGarmentId = 'gmt_' + Math.random().toString(36).substring(2, 9);
-      }
-
-      // STEP 1: Cloud Ingestion & Storage
-      setPipelineStage('Saving image to Supabase cloud...', 'Stage 1 of 4: Cloud Ingestion', '25%', 'storage');
-
-      // Start Supabase cloud ingestion task
-      const supabaseTask = (async () => {
-        if (!supabaseClient) return null;
-        try {
-          let session = null;
-          try {
-            const sessionRes = await supabaseClient.auth.getSession();
-            session = sessionRes?.data?.session;
-          } catch (e) {
-            console.warn('Session check:', e);
-          }
-
-          let userId = session?.user?.id;
-          if (!userId) {
-            try {
-              const { data: authData } = await supabaseClient.auth.signInAnonymously();
-              userId = authData?.user?.id;
-            } catch (authErr) {
-              console.warn('Anonymous sign-in unavailable, using local session id:', authErr);
-              userId = 'anon_' + Math.random().toString(36).substring(2, 10);
-            }
-          }
-          if (!userId) userId = 'guest_user';
-
-          const imageBlob = dataURItoBlob(currentCapturedData.srcUrl);
-          const fileUuid = crypto.randomUUID ? crypto.randomUUID() : (Date.now() + '-' + Math.random().toString(36).substring(2, 9));
-          const storagePath = `${userId}/${fileUuid}.jpg`;
-
-          console.info(`[EcoStitch] Uploading image to Supabase Storage: ${storagePath}`);
-          const { error: storageError } = await supabaseClient.storage
-            .from('garment-images')
-            .upload(storagePath, imageBlob, { contentType: 'image/jpeg', upsert: true });
-
-          if (!storageError) {
-            const insertPayload = {
-              user_id: userId,
-              image_url: storagePath,
-              status: 'uploaded'
-            };
-            if (selectedGarmentType) insertPayload.garment_type = selectedGarmentType;
-            if (selectedSizeLabel) insertPayload.size_label = selectedSizeLabel;
-
-            const { data: dbData } = await supabaseClient
-              .from('garments')
-              .insert([insertPayload])
-              .select('id')
-              .single();
-
-            if (dbData) {
-              activeGarmentId = dbData.id;
-              console.info(`[EcoStitch] Garment created in database with ID: ${activeGarmentId}`);
-            }
-          }
-          return storagePath;
-        } catch (supabaseErr) {
-          console.warn('[EcoStitch] Supabase direct client note:', supabaseErr);
-          return null;
-        }
-      })();
-
-      // STEP 2: Light adjustment, brightness adjustment & neural background removal
-      const preprocessTask = (async () => {
-        try {
-          console.info(`[EcoStitch] Invoking FastAPI Preprocessing for garment ${activeGarmentId}...`);
-          let preprocessResp = null;
-          try {
-            preprocessResp = await fetch('http://localhost:8000/garments/preprocess-image', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                image_data: currentCapturedData.srcUrl,
-                garment_id: activeGarmentId
-              })
-            });
-          } catch (directErr) {
-            console.warn('[EcoStitch] Direct preprocess endpoint fetch error:', directErr);
-          }
-
-          if (preprocessResp && preprocessResp.ok) {
-            return await preprocessResp.json();
-          }
-          return null;
-        } catch (err) {
-          console.warn('[EcoStitch] Preprocessing task error:', err);
-          return null;
-        }
-      })();
-
-      // Advance stage indicator to show preprocessing in flight
-      setTimeout(() => {
-        setPipelineStage('Adjusting lighting, brightness & preprocessing...', 'Stage 2 of 4: Neural Preprocessing', '55%', 'rembg');
-      }, 250);
-
-      // Await preprocessing result
-      const preprocessData = await preprocessTask;
-      if (preprocessData) {
-        console.info('[EcoStitch Preprocessing Success]:', preprocessData);
-        coinDetected = preprocessData.reference_object_detected;
-        coinDiameter = preprocessData.reference_object_pixel_diameter || 138.4;
-        cutoutUrl = preprocessData.cutout_data_url;
-      }
-
-      // STEP 3: Object Framing & Coin Scale Calibration
-      setPipelineStage('Isolating main object & zoom framing...', 'Stage 3 of 4: Object Framing', '85%', 'opencv');
-
-      // Fallback: If no remote cutout was loaded, generate client-side transparent cutout
-      if (!cutoutUrl) {
-        cutoutUrl = await generateClientSideCutout(currentCapturedData.srcUrl);
-      }
-
-      processedCutoutUrl = cutoutUrl;
-
-      // STEP 4: Ready
-      setPipelineStage('Garment preprocessed & cutout synthesized ✨', 'Stage 4 of 4: Complete', '100%', 'complete');
-
-      // Snappy smooth transition (min 600ms total elapsed time for visual feedback)
-      const elapsed = Date.now() - startTime;
-      const minDuration = 600;
-      if (elapsed < minDuration) {
-        await new Promise(r => setTimeout(r, minDuration - elapsed));
-      } else {
-        await new Promise(r => setTimeout(r, 150));
-      }
-
-      // Transition to Result View!
-      showPreprocessedResultView(coinDetected, coinDiameter);
-
-      // Ensure Supabase ingestion task resolves cleanly
-      supabaseTask.then((path) => {
-        if (path) console.info('[EcoStitch] Supabase cloud record verified:', path);
+      const upload = await fetch('http://127.0.0.1:8000/local/garments', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({image_data:currentCapturedData.srcUrl,garment_type:selectedGarmentType || 't_shirt',size_label:selectedSizeLabel || 'M'}),
+        signal:AbortSignal.timeout(30000)
       });
-
+      if (!upload.ok) throw new Error('Could not save the garment locally. Check the backend and image file.');
+      const garment = await upload.json();
+      if (revision !== captureRevision) return;
+      activeGarmentId = garment.id;
+      }
+      setPipelineStage('Removing background…', 'Stage 2 of 3: Process garment', '60%', 'rembg');
+      const processed = await fetch(`http://127.0.0.1:8000/garments/${activeGarmentId}/preprocess`, {
+        method:'POST', signal:AbortSignal.timeout(60000)
+      });
+      if (!processed.ok) throw new Error('Garment was saved, but processing failed. Please retry.');
+      const data = await processed.json();
+      if (revision !== captureRevision) return;
+      if (!data.cutout_image_url) throw new Error('No processed image returned');
+      processedCutoutUrl = new URL(data.cutout_image_url,'http://127.0.0.1:8000').href;
+      setPipelineStage('Garment saved and processed', 'Stage 3 of 3: Ready', '100%', 'complete');
+      showPreprocessedResultView();
+      resultGarmentIdText.textContent = `Saved locally • ${activeGarmentId.slice(0,8)}`;
     } catch (err) {
-      console.error('[Pipeline Error]:', err);
+      if (revision !== captureRevision) return;
       if (rollingInterval) clearInterval(rollingInterval);
-      if (aiLoadingModal) aiLoadingModal.style.display = 'none';
-
-      // Show friendly fallback result
-      processedCutoutUrl = await generateClientSideCutout(currentCapturedData.srcUrl);
-      showPreprocessedResultView(true, 138.4);
+      if (aiLoadingModal) aiLoadingModal.style.display='none';
+      processedCutoutUrl = null;
+      uploadStateCard.style.display='block';
+      stateReady.style.display=stateUploading.style.display=stateSuccess.style.display='none';
+      stateFailure.style.display='block';
+      failureReasonText.textContent=err.message || 'Local processing failed. Please retry.';
+    } finally {
+      if (revision === captureRevision) pipelineRunning = false;
     }
   }
 
-  // Client-side Transparent Cutout Generator (Border Flood-Fill & Color Clustering Fallback)
-  function generateClientSideCutout(dataUrl) {
-    return new Promise((resolve) => {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        const maxDim = 800;
-        let w = img.width;
-        let h = img.height;
-        if (w > maxDim || h > maxDim) {
-          if (w > h) {
-            h = Math.round((h * maxDim) / w);
-            w = maxDim;
-          } else {
-            w = Math.round((w * maxDim) / h);
-            h = maxDim;
-          }
-        }
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d');
-
-        // Light & contrast pre-adjustment
-        ctx.filter = 'brightness(1.04) contrast(1.06)';
-        ctx.drawImage(img, 0, 0, w, h);
-        ctx.filter = 'none';
-
-        // Extract image data
-        const imgData = ctx.getImageData(0, 0, w, h);
-        const data = imgData.data;
-
-        // Collect background seed colors from all 4 borders (perimeter)
-        const bgColors = [];
-        const step = 6;
-        for (let x = 0; x < w; x += step) {
-          let iTop = (0 * w + x) * 4;
-          bgColors.push([data[iTop], data[iTop + 1], data[iTop + 2]]);
-          let iBot = ((h - 1) * w + x) * 4;
-          bgColors.push([data[iBot], data[iBot + 1], data[iBot + 2]]);
-        }
-        for (let y = 0; y < h; y += step) {
-          let iLeft = (y * w + 0) * 4;
-          bgColors.push([data[iLeft], data[iLeft + 1], data[iLeft + 2]]);
-          let iRight = (y * w + (w - 1)) * 4;
-          bgColors.push([data[iRight], data[iRight + 1], data[iRight + 2]]);
-        }
-
-        // Check if a pixel matches any background seed color within threshold
-        const threshold = 48;
-        function isBgColor(r, g, b) {
-          for (let k = 0; k < bgColors.length; k += 2) {
-            const bg = bgColors[k];
-            const dist = Math.sqrt(
-              Math.pow(r - bg[0], 2) + Math.pow(g - bg[1], 2) + Math.pow(b - bg[2], 2)
-            );
-            if (dist < threshold) return true;
-          }
-          return false;
-        }
-
-        // Flood fill from all 4 borders inwards using a visited map
-        const visited = new Uint8Array(w * h);
-        const queue = [];
-
-        for (let x = 0; x < w; x++) {
-          queue.push(0 * w + x);
-          queue.push((h - 1) * w + x);
-          visited[0 * w + x] = 1;
-          visited[(h - 1) * w + x] = 1;
-        }
-        for (let y = 0; y < h; y++) {
-          queue.push(y * w + 0);
-          queue.push(y * w + (w - 1));
-          visited[y * w + 0] = 1;
-          visited[y * w + (w - 1)] = 1;
-        }
-
-        let head = 0;
-        while (head < queue.length) {
-          const idx = queue[head++];
-          const px = idx % w;
-          const py = Math.floor(idx / w);
-          const i4 = idx * 4;
-          const r = data[i4], g = data[i4 + 1], b = data[i4 + 2];
-
-          if (isBgColor(r, g, b)) {
-            data[i4 + 3] = 0; // Make background transparent
-
-            const neighbors = [
-              px > 0 ? idx - 1 : -1,
-              px < w - 1 ? idx + 1 : -1,
-              py > 0 ? idx - w : -1,
-              py < h - 1 ? idx + w : -1
-            ];
-
-            for (let n = 0; n < neighbors.length; n++) {
-              const nIdx = neighbors[n];
-              if (nIdx >= 0 && !visited[nIdx]) {
-                visited[nIdx] = 1;
-                queue.push(nIdx);
-              }
-            }
-          }
-        }
-
-        ctx.putImageData(imgData, 0, 0);
-
-        // Zoom to fit frame: tightly crop around bounding box
-        let minX = w, minY = h, maxX = 0, maxY = 0;
-        let hasOpaque = false;
-        for (let y = 0; y < h; y++) {
-          for (let x = 0; x < w; x++) {
-            const a = data[(y * w + x) * 4 + 3];
-            if (a > 30) {
-              hasOpaque = true;
-              if (x < minX) minX = x;
-              if (x > maxX) maxX = x;
-              if (y < minY) minY = y;
-              if (y > maxY) maxY = y;
-            }
-          }
-        }
-
-        if (hasOpaque && maxX > minX && maxY > minY) {
-          const padX = Math.max(6, Math.round((maxX - minX) * 0.04));
-          const padY = Math.max(6, Math.round((maxY - minY) * 0.04));
-          const cropX = Math.max(0, minX - padX);
-          const cropY = Math.max(0, minY - padY);
-          const cropW = Math.min(w - cropX, (maxX - minX) + padX * 2);
-          const cropH = Math.min(h - cropY, (maxY - minY) + padY * 2);
-
-          const cropCanvas = document.createElement('canvas');
-          cropCanvas.width = cropW;
-          cropCanvas.height = cropH;
-          const cropCtx = cropCanvas.getContext('2d');
-          cropCtx.drawImage(canvas, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
-          resolve(cropCanvas.toDataURL('image/png'));
-        } else {
-          resolve(canvas.toDataURL('image/png'));
-        }
-      };
-      img.onerror = () => resolve(dataUrl);
-      img.src = dataUrl;
-    });
-  }
-
   // Display the Preprocessed Result (Sized perfectly to fit the screen)
-  function showPreprocessedResultView(coinDetected, coinDiameter) {
+  function showPreprocessedResultView() {
     if (rollingInterval) clearInterval(rollingInterval);
     if (aiLoadingModal) aiLoadingModal.style.display = 'none';
 
@@ -1016,16 +767,8 @@ document.addEventListener('DOMContentLoaded', () => {
         resultGarmentIdText.textContent = `#${activeGarmentId}`;
       }
 
-      const coinValEl = document.getElementById('coin-detected-val');
-      if (coinDetectedBadge) {
-        if (coinDetected && coinDiameter) {
-          coinDetectedBadge.style.display = 'inline-flex';
-          if (coinValEl) coinValEl.textContent = `${coinDiameter} px`;
-          if (resultScaleStatus) resultScaleStatus.textContent = 'Calibrated';
-        } else {
-          coinDetectedBadge.style.display = 'none';
-          if (resultScaleStatus) resultScaleStatus.textContent = 'No coin';
-        }
+      if (resultScaleStatus) {
+        resultScaleStatus.textContent = 'Template estimate';
       }
     }
   }
@@ -1056,19 +799,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Next Step CTA
+  // Next Step CTA -> Navigate to Panels Flow
   if (btnNextStep) {
     btnNextStep.addEventListener('click', () => {
-      showHomeScreen();
+      showPanelsScreen();
     });
   }
 
+
   function resetCaptureScreen() {
+    ++captureRevision;
+    pipelineRunning = false;
+    if (rollingInterval) clearInterval(rollingInterval);
+    rollingInterval = null;
+    if (aiLoadingModal) aiLoadingModal.style.display = 'none';
     stopCameraStream();
+    cutoutDisplayImg.removeAttribute('src');
+    aiScanThumb.removeAttribute('src');
     previewImg.style.display = 'none';
     previewImg.src = '';
     diagonalBg.style.display = 'block';
-    coinGuide.style.display = 'flex';
     btnRetake.style.display = 'none';
 
     if (viewfinder) viewfinder.style.display = 'block';
@@ -1136,20 +886,6 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Reference coin
-    ctx.beginPath();
-    ctx.arc(430, 270, 28, 0, Math.PI * 2);
-    ctx.fillStyle = '#CCFF00';
-    ctx.fill();
-    ctx.strokeStyle = '#0C0D0E';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    ctx.fillStyle = '#0C0D0E';
-    ctx.font = 'bold 12px Plus Jakarta Sans, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('COIN', 430, 274);
-
     const mockDataUrl = canvas.toDataURL('image/jpeg');
     displayCapturedImage(mockDataUrl, name, size);
   }
@@ -1160,4 +896,436 @@ document.addEventListener('DOMContentLoaded', () => {
       createMockCapture('vintage_denim_jacket.jpg', '3.1 MB');
     });
   }
+
+  // ==============================================================
+  // SCREEN 5: PANELS FLOW ENGINE
+  // ==============================================================
+  const panelsScreen = document.getElementById('panels-screen');
+  const btnPanelsBack = document.getElementById('btn-panels-back');
+  const panelsGarmentSubtitle = document.getElementById('panels-garment-subtitle');
+  const unitCmBtn = document.getElementById('unit-cm-btn');
+  const unitInBtn = document.getElementById('unit-in-btn');
+  const toggleDiagramBtn = document.getElementById('toggle-diagram-btn');
+  const toggleMockupBtn = document.getElementById('toggle-mockup-btn');
+  const panelsDiagramContainer = document.getElementById('panels-diagram-container');
+  const panelsMockupContainer = document.getElementById('panels-mockup-container');
+  const mockupShimmer = document.getElementById('mockup-shimmer');
+  const mockupImageWrap = document.getElementById('mockup-image-wrap');
+  const panelsMockupImg = document.getElementById('panels-mockup-img');
+  const mockupFallbackNotice = document.getElementById('mockup-fallback-notice');
+  const panelsCanvas = document.getElementById('panels-canvas');
+  const panelsListItems = document.getElementById('panels-list-items');
+  const panelsCount = document.getElementById('panels-count');
+  const btnExportPdf = document.getElementById('btn-export-pdf');
+
+  let useInches = false;
+  let activeMockupTab = false;
+  let currentPanelsData = [];
+  let currentPhotoRegions = [];
+
+  function showPanelsScreen() {
+    hideAllScreens();
+    if (panelsScreen) panelsScreen.classList.add('active-screen');
+    loadAndRenderPanels();
+  }
+
+  if (btnPanelsBack) {
+    btnPanelsBack.addEventListener('click', () => {
+      if (currentCapturedData) showCaptureScreen();
+      else showHomeScreen();
+    });
+  }
+
+  // Unit Toggles
+  if (unitCmBtn && unitInBtn) {
+    unitCmBtn.addEventListener('click', () => {
+      useInches = false;
+      unitCmBtn.classList.add('active');
+      unitInBtn.classList.remove('active');
+      drawPanelsDiagram(currentPanelsData);
+      renderPanelBreakdown();
+    });
+
+    unitInBtn.addEventListener('click', () => {
+      useInches = true;
+      unitInBtn.classList.add('active');
+      unitCmBtn.classList.remove('active');
+      drawPanelsDiagram(currentPanelsData);
+      renderPanelBreakdown();
+    });
+  }
+
+  // Diagram vs AI Mockup Toggle
+  if (toggleDiagramBtn && toggleMockupBtn) {
+    toggleDiagramBtn.addEventListener('click', () => {
+      activeMockupTab = false;
+      toggleDiagramBtn.classList.add('active');
+      toggleMockupBtn.classList.remove('active');
+      panelsDiagramContainer.style.display = 'block';
+      panelsMockupContainer.style.display = 'none';
+      unitCmBtn.disabled=unitInBtn.disabled=false;
+      renderPanelBreakdown();
+    });
+
+    toggleMockupBtn.addEventListener('click', () => {
+      activeMockupTab = true;
+      toggleMockupBtn.classList.add('active');
+      toggleDiagramBtn.classList.remove('active');
+      panelsDiagramContainer.style.display = 'none';
+      panelsMockupContainer.style.display = 'block';
+      unitCmBtn.disabled=unitInBtn.disabled=true;
+      renderPanelBreakdown();
+      triggerAIMockupFlow();
+    });
+  }
+
+  let panelsRequestVersion = 0;
+  let currentCanonicalPanels = [];
+  const panelStatus = document.createElement('div');
+  panelStatus.className = 'panel-area-summary';
+  panelStatus.setAttribute('role', 'status');
+  panelsDiagramContainer.before(panelStatus);
+  const retryPanels = document.createElement('button');
+  retryPanels.type = 'button'; retryPanels.textContent = 'Retry panel generation';
+  retryPanels.className = 'secondary-pill-btn'; retryPanels.hidden = true;
+  retryPanels.addEventListener('click', loadAndRenderPanels);
+  panelStatus.after(retryPanels);
+
+  async function loadAndRenderPanels() {
+    const requestVersion = ++panelsRequestVersion;
+    const typeKey = selectedGarmentType || 't_shirt';
+    const size = selectedSizeLabel || 'M';
+    currentPanelsData = []; currentCanonicalPanels = []; currentPhotoRegions = [];
+    highlightedPanel = null;
+    activeMockupTab = false;
+    toggleDiagramBtn.click();
+    panelsMockupImg.removeAttribute('src');
+    mockupImageWrap.style.display = 'none';
+    document.getElementById('btn-find-products').disabled = true;
+    btnExportPdf.disabled = true; toggleMockupBtn.disabled = true; retryPanels.hidden = true;
+    panelStatus.textContent = 'Generating garment panels…';
+    panelsCount.textContent = '0';
+    renderPanelsList([]); drawPanelsDiagram([]);
+    panelsGarmentSubtitle.textContent = `${GARMENT_LABELS[typeKey] || typeKey} • Size ${size}`;
+    try {
+      const res = await fetch('http://127.0.0.1:8000/generate-panels', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({garment_id: activeGarmentId || null, garment_type: typeKey, size_label: size}),
+        signal: AbortSignal.timeout(15000)
+      });
+      if (!res.ok) throw new Error(`Panel service returned ${res.status}`);
+      const data = await res.json();
+      if (requestVersion !== panelsRequestVersion) return;
+      if (!data.computed_panels?.length) throw new Error('No panel geometry returned');
+      currentCanonicalPanels = data.computed_panels;
+      currentPanelsData = currentCanonicalPanels.map(p => ({...p,
+        w_cm:p.dimensions_cm.width,h_cm:p.dimensions_cm.height,
+        top_w:p.dimensions_cm.top_width,bot_w:p.dimensions_cm.bottom_width,
+        rx:p.normalized_rect.x,ry:p.normalized_rect.y,rw:p.normalized_rect.w,rh:p.normalized_rect.h
+      }));
+      panelsCount.textContent = currentPanelsData.length;
+      const area = data.area_summary;
+      panelStatus.textContent = `Estimated panel area: ${area.total_panel_area_cm2.toLocaleString()} cm² (${area.total_panel_area_m2.toFixed(3)} m²). Standard-size template; seam loss, damage and product fit still need checking.`;
+      if (['failed','unavailable'].includes(data.persistence_status)) panelStatus.textContent += ' Local database save failed; please retry before closing the app.';
+      drawPanelsDiagram(currentPanelsData); renderPanelBreakdown();
+      document.getElementById('btn-find-products').disabled = false;
+      btnExportPdf.disabled = false; toggleMockupBtn.disabled = false;
+    } catch (error) {
+      if (requestVersion !== panelsRequestVersion) return;
+      panelStatus.textContent = 'Could not generate panels. Check the backend connection and retry.';
+      retryPanels.hidden = false;
+    }
+  }
+
+  let highlightedPanel = null;
+  function drawPanelsDiagram(panels) {
+    if (!panelsCanvas) return;
+    const ctx = panelsCanvas.getContext('2d');
+    const w = panelsCanvas.width;
+    const h = panelsCanvas.height;
+
+    ctx.clearRect(0, 0, w, h);
+
+    ctx.fillStyle = '#F0F1F4';
+    ctx.fillRect(0, 0, w, h);
+
+    // Drawing area bounds with margin
+    const pad = 16;
+    const drawW = w - (pad * 2);
+    const drawH = h - (pad * 2);
+
+    // 2. Render each Non-Overlapping Pattern Piece
+    panels.forEach((p, idx) => {
+      const px = pad + p.rx * drawW;
+      const py = pad + p.ry * drawH;
+      const pw = p.rw * drawW;
+      const ph = p.rh * drawH;
+
+      ctx.save();
+      ctx.beginPath();
+
+      if (p.outline?.length) {
+        p.outline.forEach(([x,y],i) => i ? ctx.lineTo(px+x*pw,py+y*ph) : ctx.moveTo(px+x*pw,py+y*ph));
+        ctx.closePath();
+      } else if (p.name.includes('Leg')) {
+        ctx.moveTo(px + pw*.14,py);ctx.lineTo(px + pw*.8,py);
+        ctx.quadraticCurveTo(px + pw*.78,py + ph*.18,px + pw,py + ph*.24);
+        ctx.lineTo(px + pw*.87,py + ph);ctx.lineTo(px,py + ph);ctx.closePath();
+      } else if (p.shape === 'curved_neckline') {
+        const neckY = py + ph * 0.16;
+        const scoopY = py + ph * 0.32;
+        ctx.moveTo(px, neckY);
+        ctx.lineTo(px + pw * 0.30, neckY);
+        ctx.quadraticCurveTo(px + pw / 2, scoopY, px + pw * 0.70, neckY);
+        ctx.lineTo(px + pw, neckY);
+        ctx.lineTo(px + pw, py + ph);
+        ctx.lineTo(px, py + ph);
+        ctx.closePath();
+      } else if (p.shape === 'trapezoid') {
+        const inset = pw * 0.12;
+        ctx.moveTo(px + inset, py);
+        ctx.lineTo(px + pw - inset, py);
+        ctx.lineTo(px + pw, py + ph);
+        ctx.lineTo(px, py + ph);
+        ctx.closePath();
+      } else {
+        // Rectangle / Neckband / Back bodice
+        ctx.rect(px, py, pw, ph);
+      }
+
+      // Keep the current silhouette as the clip for a subtle woven-fabric fill.
+      ctx.fillStyle = '#34536E'; ctx.fill();
+      ctx.save();ctx.clip();ctx.strokeStyle='rgba(255,255,255,.14)';ctx.lineWidth=.6;
+      for(let x=px-ph;x<px+pw;x+=3){ctx.beginPath();ctx.moveTo(x,py+ph);ctx.lineTo(x+ph,py);ctx.stroke();}
+      ctx.restore();
+      ctx.strokeStyle=highlightedPanel === p.id ? '#A5D600' : '#21394D';ctx.lineWidth=highlightedPanel === p.id ? 3 : 1.5;ctx.stroke();
+      ctx.save();ctx.translate(px+pw/2,py+ph/2);ctx.scale(Math.max(.5,(pw-8)/pw),Math.max(.5,(ph-8)/ph));ctx.translate(-px-pw/2,-py-ph/2);
+      ctx.setLineDash([3,2]);ctx.strokeStyle='#DCE5EC';ctx.lineWidth=1;ctx.stroke();ctx.restore();
+      ctx.restore();
+
+      const cx = px + pw/2, cy = py + ph/2;
+      ctx.fillStyle='#fff';ctx.font='bold 12px Manrope, sans-serif';
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(p.id,cx,cy);
+
+      // 5. Dimension Label (Placed cleanly at bottom, avoiding any overlap)
+      const valW = useInches ? (p.w_cm / 2.54).toFixed(1) + ' in' : p.w_cm.toFixed(1) + ' cm';
+      ctx.fillStyle = '#45524A';
+      ctx.font = 'bold 9.5px Manrope, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(valW, cx, py - 7);
+    });
+  }
+
+  function renderPanelBreakdown() {
+    const title=document.getElementById('panels-list-title');
+    const hint=panelsScreen.querySelector('.breakdown-hint');
+    if(!activeMockupTab){
+      title.textContent='Source panels';hint.textContent='Tap to highlight';panelsCount.textContent=currentPanelsData.length;renderPanelsList(currentPanelsData);return;
+    }
+    title.textContent='Visible photo pieces';hint.textContent='Photographed side only';panelsCount.textContent=currentPhotoRegions.length;
+    panelsListItems.replaceChildren();
+    for(const region of currentPhotoRegions){
+      const row=document.createElement('div');row.className='panel-row-item photo-piece-row';
+      const badge=document.createElement('div');badge.className='panel-badge-circle';badge.textContent=region.id;
+      const info=document.createElement('div');info.className='panel-info-col';
+      const name=document.createElement('div');name.className='panel-title';name.textContent=region.name;
+      const note=document.createElement('div');note.className='panel-sub';note.textContent='Actual pixels from your upload';info.append(name,note);row.append(badge,info);panelsListItems.append(row);
+    }
+  }
+
+  function renderPanelsList(panels) {
+    if (!panelsListItems) return;
+    panelsListItems.innerHTML = '';
+    panels.forEach(p => {
+      const dimStr = useInches ? `${(p.w_cm / 2.54).toFixed(1)} × ${(p.h_cm / 2.54).toFixed(1)} in` : `${p.w_cm.toFixed(1)} × ${p.h_cm.toFixed(1)} cm`;
+      const item = document.createElement('div');
+      item.className = 'panel-row-item';
+      item.tabIndex = 0;
+      item.setAttribute('role', 'button');
+      item.setAttribute('aria-pressed', String(highlightedPanel === p.id));
+      const selectPiece = () => { highlightedPanel = highlightedPanel === p.id ? null : p.id; drawPanelsDiagram(panels); renderPanelsList(panels); };
+      item.addEventListener('click', selectPiece);
+      item.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectPiece(); } });
+      item.innerHTML = `
+        <div class="panel-badge-circle">${p.id}</div>
+        <div class="panel-info-col">
+          <div class="panel-title">${p.name}</div>
+          <div class="panel-sub">${p.area_cm2.toLocaleString()} cm² × ${p.quantity || 1} · ${p.notes}</div>
+        </div>
+        <div class="panel-dim-tag">${dimStr}</div>
+      `;
+      panelsListItems.appendChild(item);
+    });
+  }
+
+  // Trigger AI Mockup: Uses Gemini API & Split-Panel Deconstruction Engine
+  let photoPreviewRequest = 0;
+  const photoCutControls = document.getElementById('photo-cut-controls');
+
+  function renderPhotoCutControls(settings) {
+    photoCutControls.replaceChildren();
+    const heading = document.createElement('strong'); heading.textContent='Adjust the photo cuts'; photoCutControls.append(heading);
+    const note = document.createElement('p'); note.textContent='These are suggested cut positions, not detected sewing seams.'; photoCutControls.append(note);
+    const fullSize=document.createElement('a');fullSize.href=panelsMockupImg.src;fullSize.target='_blank';fullSize.rel='noopener';fullSize.textContent='Open full-size photo panels ↗';photoCutControls.append(fullSize);
+    const fields = selectedGarmentType === 'jeans' || selectedGarmentType === 'pants'
+      ? [['waistband_split','Waist section',5,25],['leg_split','Leg separation',25,75]]
+      : [['body_left','Left body edge',2,44],['body_right','Right body edge',56,98],...(selectedGarmentType === 'maxi_dress' ? [['waist_split','Waist cut',20,70]] : [])];
+    for (const [name,title,min,max] of fields) {
+      const label=document.createElement('label'); label.textContent=title;
+      const input=document.createElement('input');input.type='range';input.min=min;input.max=max;input.step=1;input.name=name;input.value=Math.round(settings[name]*100);input.setAttribute('aria-label',title);
+      const value=document.createElement('output');value.textContent=input.value+'%';input.addEventListener('input',()=>value.textContent=input.value+'%');
+      label.append(input,value);photoCutControls.append(label);
+    }
+    const actions=document.createElement('div');actions.className='photo-cut-actions';
+    const update=document.createElement('button');update.type='button';update.textContent='Update photo panels';
+    update.addEventListener('click',()=>{const cuts={...settings};photoCutControls.querySelectorAll('input').forEach(input=>cuts[input.name]=Number(input.value)/100);triggerAIMockupFlow(cuts);});
+    const reset=document.createElement('button');reset.type='button';reset.textContent='Reset suggested cuts';reset.addEventListener('click',()=>triggerAIMockupFlow({}));
+    actions.append(update,reset);photoCutControls.append(actions);photoCutControls.hidden=false;
+  }
+
+  async function triggerAIMockupFlow(photoCuts) {
+    const requestVersion = panelsRequestVersion;
+    const previewRequest = ++photoPreviewRequest;
+    mockupShimmer.style.display='flex';mockupImageWrap.style.display='none';mockupFallbackNotice.style.display='none';photoCutControls.hidden=true;
+    const sourceImage=processedCutoutUrl || originalCapturedUrl;
+    if (!sourceImage) { mockupShimmer.style.display='none';mockupFallbackNotice.style.display='block';return; }
+    try {
+      const response=await fetch('http://127.0.0.1:8000/garments/generate-ai-mockup',{
+        method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(40000),
+        body:JSON.stringify({garment_id:activeGarmentId,image_data:activeGarmentId?undefined:sourceImage,
+          garment_type:selectedGarmentType||'t_shirt',size_label:selectedSizeLabel||'M',photo_cuts:photoCuts})
+      });
+      const data=await response.json();
+      if(!response.ok||data.status!=='ready')throw new Error(data.detail || data.message || 'Could not create the photo panels. Please retry.');
+      if(requestVersion!==panelsRequestVersion||previewRequest!==photoPreviewRequest)return;
+      currentPhotoRegions=data.visible_regions||[];
+      renderPanelBreakdown();
+      panelsMockupImg.src=data.mockup_data_url || new URL(data.mockup_url,'http://127.0.0.1:8000').href;
+      mockupShimmer.style.display='none';mockupImageWrap.style.display='block';
+      if(data.photo_cuts && Object.keys(data.photo_cuts).length)renderPhotoCutControls(data.photo_cuts);
+    }catch(error){
+      if(requestVersion!==panelsRequestVersion||previewRequest!==photoPreviewRequest)return;
+      mockupShimmer.style.display='none';mockupFallbackNotice.style.display='block';mockupFallbackNotice.textContent=error.message;
+    }
+  }
+
+  // Client-side jsPDF fallback generator for 2-page tech-pack
+  // Export 2-Page Tailoring PDF (Triggered on #btn-export-pdf)
+  async function exportTailoringPdf() {
+    if (!btnExportPdf || !currentCanonicalPanels.length) return;
+    const origHtml = btnExportPdf.innerHTML;
+
+    try {
+      btnExportPdf.disabled = true;
+      btnExportPdf.innerHTML = `
+        <span class="btn-spinner" style="display:inline-block;width:14px;height:14px;border:2px solid rgba(0,0,0,0.2);border-top-color:#000;border-radius:50%;animation:spin 0.8s linear infinite;margin-right:8px;vertical-align:middle;"></span>
+        <span>Building 2-Page PDF...</span>
+      `;
+
+      // 1. Get CAD Diagram Canvas DataURL
+      const cadCanvas = document.getElementById('panels-canvas');
+      const cadDataUrl = cadCanvas ? cadCanvas.toDataURL('image/png') : null;
+
+      // 2. Get AI Mockup DataURL
+      let mockupDataUrl = null;
+      if (panelsMockupImg && panelsMockupImg.src && panelsMockupImg.src.startsWith('data:')) {
+        mockupDataUrl = panelsMockupImg.src;
+      }
+
+      // 3. Request 2-Page PDF from Backend API
+      let pdfBlob = null;
+      try {
+        const res = await fetch('http://127.0.0.1:8000/garments/export-pdf', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            garment_id: activeGarmentId || 'GMT-CUSTOM',
+            garment_type: selectedGarmentType || 't_shirt',
+            size_label: selectedSizeLabel || 'M',
+            panels: currentCanonicalPanels,
+            cad_diagram_data_url: cadDataUrl,
+            mockup_data_url: mockupDataUrl,
+          })
+        });
+        if (res.ok) {
+          pdfBlob = await res.blob();
+        }
+      } catch (e) {
+        console.warn('[PDF Export] Backend export failed:', e);
+      }
+
+      // 4. Client-side fallback if backend unavailable
+      if (!pdfBlob) {
+        throw new Error('PDF service unavailable. Please retry once the backend is connected.');
+      }
+
+      if (pdfBlob) {
+        const downloadUrl = URL.createObjectURL(pdfBlob);
+        const a = document.createElement('a');
+        a.href = downloadUrl;
+        a.download = `EcoStitch_Pattern_${activeGarmentId || 'CAD'}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(downloadUrl), 5000);
+      } else {
+        alert('Could not generate PDF. Please ensure backend server is active.');
+      }
+    } catch (err) {
+      console.error('[PDF Export Error]:', err);
+      alert('Error downloading PDF: ' + err.message);
+    } finally {
+      btnExportPdf.disabled = false;
+      btnExportPdf.innerHTML = origHtml;
+    }
+  }
+
+  if (btnExportPdf) {
+    btnExportPdf.addEventListener('click', () => {
+      exportTailoringPdf();
+    });
+  }
+  async function loadLocalProjects() {
+    const carousel = document.querySelector('.projects-carousel');
+    carousel.textContent = 'Loading local projects…';
+    try {
+      const response = await fetch('http://127.0.0.1:8000/local/garments', {signal:AbortSignal.timeout(10000)});
+      if (!response.ok) throw new Error('Database unavailable');
+      const projects = await response.json();
+      carousel.replaceChildren();
+      const stats = homeScreen.querySelectorAll('.stat-num');
+      stats[0].textContent = projects.length;
+      stats[1].textContent = projects.filter(p => p.computed_panels?.length).length;
+      stats[2].textContent = new Set(projects.map(p => p.garment_type)).size;
+      if (!projects.length) carousel.textContent = 'Your saved garments will appear here.';
+      for (const project of projects) {
+        const card = document.createElement('button'); card.type='button'; card.className='project-card';
+        const name = document.createElement('strong'); name.textContent = `${GARMENT_LABELS[project.garment_type] || project.garment_type} • ${project.size_label}`;
+        const status = document.createElement('span'); status.textContent = project.status.replaceAll('_',' ');
+        const date = document.createElement('small'); date.textContent = new Date(project.updated_at).toLocaleDateString();
+        card.append(name,status,date);
+        card.addEventListener('click', () => {
+          resetCaptureScreen();
+          activeGarmentId=project.id; selectedGarmentType=project.garment_type; selectedSizeLabel=project.size_label;
+          originalCapturedUrl=new URL('/local/files/'+project.image_url,'http://127.0.0.1:8000').href;
+          processedCutoutUrl=project.cutout_image_url ? new URL('/local/files/'+project.cutout_image_url,'http://127.0.0.1:8000').href : null;
+          showPanelsScreen();
+        });
+        carousel.appendChild(card);
+      }
+    } catch (error) {
+      carousel.textContent='Local database unavailable. Start the backend, then press Refresh.';
+    }
+  }
+  const refreshProjects = document.querySelector('.recent-projects-section .text-link-btn');
+  refreshProjects.textContent='Refresh';
+  refreshProjects.addEventListener('click',loadLocalProjects);
+  loadLocalProjects();
+
+  document.getElementById('btn-find-products').addEventListener('click',()=>{
+    if(activeGarmentId&&currentCanonicalPanels.length)document.dispatchEvent(new CustomEvent('eco:show-recommendations',{detail:{garmentId:activeGarmentId}}));
+  });
+  document.addEventListener('eco:impact-changed',loadLocalProjects);
+
 });

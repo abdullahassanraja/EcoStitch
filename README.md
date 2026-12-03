@@ -1,92 +1,101 @@
-# EcoStitch 🧵🌿
+# EcoStitch
 
-EcoStitch is an eco-conscious mobile application that empowers users to rescue discarded or unused garments and transform them into functional, artisanal new items (e.g., Denim → Tote bag, Linen Shirt → Apron).
+Give an old garment a second life. EcoStitch combines a responsive web workspace,
+a local FastAPI backend and Flutter application source for garment upcycling.
 
-## Project Structure (Step 3: FastAPI Preprocessing Backend)
+## Current features
 
-```
-EcoStitch/
-├── app/                              # FastAPI Preprocessing Backend (Step 3)
-│   ├── main.py                       # FastAPI application entrypoint & middleware
-│   ├── config.py                     # Environment configuration (SUPABASE_URL, SERVICE_ROLE_KEY)
-│   ├── routers/
-│   │   └── garments.py               # POST /garments/{garment_id}/preprocess endpoint
-│   └── services/
-│       ├── supabase_client.py        # Supabase client with service_role key, storage & DB queries
-│       └── preprocessing.py          # rembg background removal & OpenCV coin detection
-├── migration.sql                     # Supabase SQL script to add preprocessing columns
-├── requirements.txt                  # Python dependencies (fastapi, uvicorn, rembg, opencv, supabase)
-├── .env.example                      # Template environment variables
-├── .env                              # Local secret credentials (gitignored)
-├── lib/                              # Flutter Mobile App (Steps 1 & 2)
-│   ├── main.dart                     # Supabase initialization, anonymous auth, GoRouter
-│   ├── config/
-│   │   └── supabase_config.dart      # Flutter Supabase config
-│   ├── services/
-│   │   └── garment_upload_service.dart # Upload to garment-images bucket & insert into garments table
-│   ├── screens/
-│   │   ├── home_screen.dart          # Screen 1: Dashboard, Swing-tag card, Stat strip, Recent projects
-│   │   └── capture_screen.dart       # Screen 2: Framing, Coin guide, User-triggered Continue upload
-│   └── theme/
-│       └── app_theme.dart            # Design tokens (greenDeep, thread, mintTop, ink)
-├── web/                              # Interactive Web Preview & Flash Screen
-│   ├── assets/                       # Custom Ec*Stitch logo assets
-│   ├── index.html                    # Web UI with animated splash screen & Supabase integration
-│   ├── style.css                     # Responsive styling engine
-│   └── app.js                        # Client-side engine
-└── pubspec.yaml                      # Flutter dependencies
+- Sustainability landing page with linked UNEP textile-waste estimates.
+- Email/password accounts and Google sign-in, private project dashboards and
+  per-account project, image, PDF and Green Meter access controls.
+- Photo upload, background removal and adjustable visible photo-panel previews.
+- Database-size panel dimensions and estimated usable fabric area with reserve.
+- Seven prototype product templates filtered by garment category, fabric area and
+  non-overlapping placement checks inside source panel polygons.
+- Selected-product cutting panels, dimensions, quantities and seam allowances.
+- A4/Letter PDFs with source layouts and full-size tiled rectangular masters.
+- Completed-upcycle weight tracking, history and undo.
+
+The web flow is verified. Flutter source is updated, but mobile compilation,
+platform Google OAuth configuration and device verification remain pending.
+
+## Run locally on Windows
+
+Requires Python 3.11 and Node.js for optional JavaScript syntax checks.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+./Start-EcoStitch.ps1
 ```
 
-## Step 3: FastAPI Preprocessing Pipeline
+Open http://127.0.0.1:8080/ . The API runs at http://127.0.0.1:8000/ .
+The launcher starts both services in the background and reuses responding servers.
+The first background-removal run may download its model and take longer.
 
-### 1. Database Migration
-Before starting, run [migration.sql](file:///c:/Users/pc/Documents/EcoStitch/migration.sql) in your [Supabase SQL Editor](https://supabase.com/dashboard/project/pxwzpklkpbiycslxytqm/sql):
-```sql
-ALTER TABLE garments
-ADD COLUMN IF NOT EXISTS cutout_image_url TEXT,
-ADD COLUMN IF NOT EXISTS reference_object_detected BOOLEAN DEFAULT FALSE,
-ADD COLUMN IF NOT EXISTS reference_object_pixel_diameter NUMERIC,
-ADD COLUMN IF NOT EXISTS error_message TEXT;
+SQLite schema and size templates initialize automatically. No Supabase or Firebase
+account is required. Storage defaults to `data/`; use `ECOSTITCH_DATA_DIR` to change
+it. Never commit that directory, private credentials or uploaded garment photos.
+
+## Authentication
+
+Email accounts work locally. To enable Google, set these values in the private
+`.env` file and register the exact callback in your Google OAuth Web client:
+
+```dotenv
+GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your-client-secret
+GOOGLE_REDIRECT_URI=http://127.0.0.1:8000/auth/google/callback
+FRONTEND_URL=http://127.0.0.1:8080
+COOKIE_SECURE=false
 ```
 
-### 2. Environment Configuration
-Copy `.env.example` to `.env` and provide your `SUPABASE_SERVICE_ROLE_KEY`:
-```env
-SUPABASE_URL=https://pxwzpklkpbiycslxytqm.supabase.co
-SUPABASE_SERVICE_ROLE_KEY=<your-service-role-secret-key>
-```
-*(Found in Supabase Dashboard -> Project Settings -> API -> `service_role` secret).*
+The first account can explicitly import projects created before accounts existed.
+Other accounts begin with their own empty workspace. For hosted deployments use
+HTTPS, Secure cookies, configured production origins and persistent storage.
 
-### 3. Install Backend Dependencies
-```bash
-pip install -r requirements.txt
+See [authentication setup](docs/AUTHENTICATION.md) and
+[local setup and backups](docs/LOCAL_SETUP.md).
+
+## Verification
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s test -p "test_*.py" -q
+node --check web/auth.js
+node --check web/app.js
+node --check web/impact.js
 ```
 
-### 4. Run the FastAPI Server
-```bash
-uvicorn app.main:app --reload --port 8000
-```
-- Interactive API Docs: `http://localhost:8000/docs`
-- Health Check: `http://localhost:8000/health`
+47 automated checks cover geometry, image previews, local persistence,
+recommendations, product PDFs, authentication and account isolation. Tests use
+temporary databases. Browser checks cover sign-up/sign-in/logout, session restore,
+authenticated photo upload through PDF download and 320/390/768/1440 px layouts.
+Google browser sign-in was also completed through the live account chooser.
 
-### 5. Preprocess Endpoint Contract
-`POST /garments/{garment_id}/preprocess`
+## Repository layout
 
-**Process Flow**:
-1. Fetches garment row from `garments` table by `garment_id` (404 if not found).
-2. Sets status to `"preprocessing"`.
-3. Downloads image from `garment-images` bucket.
-4. Removes background using `rembg` (u2net model) to create transparent PNG cutout.
-5. Detects reference coin via OpenCV `cv2.HoughCircles` (records pixel diameter).
-6. Uploads cutout to `garment-images/{user_id}/{garment_id}_cutout.png`.
-7. Updates database record to status `"preprocessed"` with `cutout_image_url`, `reference_object_detected`, and `reference_object_pixel_diameter`.
-8. Returns JSON response:
-```json
-{
-  "garment_id": "gmt_12345",
-  "status": "preprocessed",
-  "reference_object_detected": true,
-  "reference_object_pixel_diameter": 128.4,
-  "cutout_image_url": "user_id/gmt_12345_cutout.png"
-}
-```
+| Path | Purpose |
+|---|---|
+| `app/` | FastAPI routes, authentication, SQLite, processing and PDF services |
+| `web/` | Responsive landing page and signed-in workspace |
+| `lib/` | Flutter application source |
+| `assets/` | Application logos |
+| `test/` | Automated regression checks |
+| `docs/` | Current setup and feature notes |
+
+For Flutter, run `flutter pub get`, `flutter analyze` and device builds on a machine
+with the Flutter SDK. Android/iOS Google sign-in requires platform OAuth clients
+in addition to the web client. Current platform folders are partial source
+scaffolding; verify and complete generated Flutter project files before release.
+
+## Practical limits
+
+Fabric dimensions and areas are standard-size estimates, not physical photo
+measurements. Photo cuts display visible source pixels and do not reconstruct
+hidden sewing seams or change the size-based stock geometry. Placement search is
+conservative and can miss feasible layouts. Check actual garment dimensions,
+fabric condition, grain/stretch and PDF print calibration before cutting.
+Product templates are prototypes; step-by-step sewing instructions are deferred.
+
+See [photo-to-product phase](docs/PHOTO_TO_PRODUCT_PHASE.md) for details.

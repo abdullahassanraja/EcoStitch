@@ -9,7 +9,8 @@ import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
-from app.routers import garments
+from app.routers import garments, local_data, auth
+from app.services import local_store
 
 # Configure logging
 logging.basicConfig(
@@ -24,27 +25,108 @@ app = FastAPI(
     description=(
         "Backend service for EcoStitch sustainable garment transformation. "
         "Handles background removal via rembg, OpenCV reference coin detection, "
-        "and Supabase Storage & Database synchronization."
+        "and SQLite/local file persistence."
     ),
     version="1.0.0",
 )
 
+# Include API Routers
+app.include_router(auth.router)
+app.include_router(local_data.router)
+app.include_router(garments.router)
+
+
+# Authentication protects APIs and assets, not just dashboard visibility.
+@app.middleware('http')
+async def authentication_boundary(request, call_next):
+    import re
+    from starlette.responses import JSONResponse
+    from app.services import auth_service
+    if request.method=='OPTIONS':return await call_next(request)
+    origin=request.headers.get('origin')
+    allowed={auth.frontend(),'http://localhost:8080','http://127.0.0.1:8080','http://localhost:8000','http://127.0.0.1:8000'}
+    if request.method not in ('GET','HEAD','OPTIONS') and origin and origin not in allowed:
+        return JSONResponse({'detail':'Request origin is not allowed'},status_code=403)
+    protected=request.url.path.startswith(('/local/','/garments/')) or request.url.path in ('/generate-panels','/generate-ai-mockup','/export-pdf')
+    if not protected:
+        response=await call_next(request)
+        if request.url.path.startswith('/auth/'):
+            response.headers['Cache-Control']='no-store'
+        return response
+    user=auth_service.session_user(auth.token_of(request))
+    if not user:return JSONResponse({'detail':'Sign in to continue'},status_code=401)
+    token=auth_service.actor.set(user['id'])
+    try:
+        identifier=None
+        match=re.search(r'/garments/([0-9a-fA-F-]{32,36})(?:/|$)',request.url.path)
+        if match:identifier=match.group(1)
+        if request.method in ('POST','PUT') and request.headers.get('content-type','').startswith('application/json'):
+            try:
+                body=await request.json()
+                if isinstance(body,dict) and isinstance(body.get('garment_id'),str) and re.fullmatch(r'[0-9a-fA-F-]{32,36}',body['garment_id']):identifier=body['garment_id']
+            except Exception:pass
+        if identifier and not local_store.get_garment_by_id(identifier):
+            return JSONResponse({'detail':'Garment not found'},status_code=404)
+        response=await call_next(request)
+        response.headers['Cache-Control']='no-store'
+        return response
+    finally:auth_service.actor.reset(token)
+
+
 # Enable CORS for frontend applications (Flutter web, local dev, mobile emulators)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[auth.frontend(), "http://127.0.0.1:8080", "http://localhost:8080"],
+    allow_origin_regex=r"^http://(localhost|127\.0\.0\.1):[0-9]+$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Include API Routers
-app.include_router(garments.router)
+
+# Direct Root-level Aliases matching API specifications
+@app.post(
+    "/generate-panels",
+    tags=["Panels & Mockups"],
+    summary="Direct root endpoint to generate panels",
+)
+async def root_generate_panels(payload: garments.GeneratePanelsRequest):
+    return await garments.execute_generate_panels(
+        garment_id=payload.garment_id,
+        garment_type_override=payload.garment_type,
+        size_label_override=payload.size_label,
+    )
+
+
+@app.post(
+    "/generate-ai-mockup",
+    tags=["Panels & Mockups"],
+    summary="Direct root endpoint to generate AI mockup",
+)
+async def root_generate_ai_mockup(payload: garments.GenerateMockupRequest):
+    return await garments.execute_generate_ai_mockup(
+        garment_id=payload.garment_id,
+        image_data=payload.image_data,
+        garment_type_override=payload.garment_type,
+        size_label_override=payload.size_label,
+        photo_cuts=payload.photo_cuts,
+    )
+
+
+@app.post(
+    "/export-pdf",
+    tags=["Panels & Mockups"],
+    summary="Direct root endpoint to export pattern PDF",
+)
+async def root_export_pdf(payload: garments.ExportPdfRequest):
+    return await garments.export_pattern_pdf_endpoint(payload)
 
 
 @app.on_event("startup")
 async def startup_event():
     """Pre-warms the rembg neural network session so first user inference has zero latency."""
+    for garment_type in ("t_shirt", "sweater", "pants", "jeans", "maxi_dress"):
+        local_store.size_chart(garment_type)
     logger.info("Pre-warming rembg neural network session for instant zero-latency processing...")
     from app.services.preprocessing import get_rembg_session
     try:
@@ -68,15 +150,10 @@ async def root():
 @app.get("/health", tags=["General"])
 async def health_check():
     """Health check endpoint validating service configuration."""
-    has_service_key = (
-        bool(settings.SUPABASE_SERVICE_ROLE_KEY)
-        and "your-supabase-service-role-key" not in settings.SUPABASE_SERVICE_ROLE_KEY
-    )
-    return {
-        "status": "healthy",
-        "supabase_configured": has_service_key,
-        "supabase_url": settings.SUPABASE_URL,
-    }
+    with local_store.connection() as db:
+        db.execute('SELECT 1').fetchone()
+    return {'status':'healthy', 'database':'sqlite', 'storage':'local', 'cloud_required':False}
+
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EcoStitch — Sustainable Garment Transformation</title>
 
   <!-- Google Fonts: Plus Jakarta Sans & Outfit (Exact modern typography from reference) -->
@@ -14,12 +14,28 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
 
-  <!-- Supabase JS Client -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Persistence and PDF export are provided by the local API. -->
 
-  <link rel="stylesheet" href="style.css?v=20260925_05">
+  <link rel="stylesheet" href="style.css?v=20261203_auth_02">
 </head>
-<body>
+<body class="auth-pending">
+  <div id="public-site">
+    <nav class="landing-nav"><a class="landing-wordmark" href="#">Ec<span>✳</span>Stitch</a><div class="landing-nav-links"><a href="#how-it-works">How it works</a><a href="#our-impact">Why it matters</a></div><button class="landing-login" data-auth="login">Sign in <span>↗</span></button></nav>
+    <section class="landing-hero">
+      <div class="landing-hero-copy"><div class="landing-eyebrow"><span></span> SMALL STITCHES. BIG CHANGE.</div><h1>Your clothes.<br>A second<br><em>chance.</em><svg viewBox="0 0 320 26" aria-hidden="true"><path d="M4 19 Q150 -5 315 13 M25 25 Q170 6 295 20"/></svg></h1><p>The most sustainable thing in your wardrobe?<br>What’s already there. Turn the clothes you love into something you’ll love again.</p><button class="landing-cta" data-auth="register">Make something meaningful <span>↗</span></button><div class="landing-caption"><span>✳</span> Less waste. More possibility. Your next project starts here.</div></div>
+      <div class="landing-art" aria-label="An old garment transformed into a new handmade bag"><span class="art-orbit"></span><span class="art-spark">✳</span><div class="art-label">NOT THE END.<br>JUST A NEW BEGINNING.</div><div class="garment-polaroid"><span class="polaroid-top">01 / SOMETHING OLD</span><img src="shirt.webp" alt="A garment ready for its next chapter"><span class="polaroid-caption">Still full of potential.</span></div><svg class="art-arrow" viewBox="0 0 180 100" aria-hidden="true"><path d="M5 15 C85 110 100 5 164 68 M143 63 L166 70 L162 46"/></svg><div class="product-polaroid"><span class="polaroid-top">02 / SOMETHING YOU</span><svg viewBox="0 0 240 230" role="img" aria-label="An upcycled denim tote bag"><defs><pattern id="denim-hatch" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#355674"/><path d="M0 5L5 0" stroke="#56758d" stroke-width=".6"/></pattern></defs><path d="M75 89V58C75 7 165 7 165 58V89" fill="none" stroke="#355674" stroke-width="15"/><path d="M45 73H195L210 213Q120 229 30 213Z" fill="url(#denim-hatch)"/><path d="M52 85H187L199 202Q120 215 41 202Z" fill="none" stroke="#dbc28c" stroke-dasharray="4 3"/><rect x="86" y="126" width="68" height="57" rx="4" fill="#2b4964" stroke="#dbc28c" stroke-dasharray="4 3"/><rect x="93" y="105" width="54" height="17" rx="2" fill="#e9dfc8"/><text x="120" y="117" text-anchor="middle" font-size="9" fill="#294936">made again.</text></svg><span class="polaroid-caption">A little creativity. A new favourite.</span></div><div class="art-sticker">GOOD FOR<br>YOUR CLOSET.<br><b>Better for<br>the planet.</b></div></div>
+    </section>
+    <div class="landing-ticker" aria-hidden="true"><span>REIMAGINE WHAT YOU ALREADY OWN</span><b>✳</b><span>LESS LANDFILL. MORE LIFE.</span><b>✳</b><span>MADE AGAIN, WITH PURPOSE.</span><b>✳</b></div>
+    <section class="landing-impact" id="our-impact"><div class="landing-section-label">THE BIGGER PICTURE</div><h2>Our planet doesn’t need<br>more clothes. <em>It needs a rethink.</em></h2><div class="landing-facts"><article><strong>92<span>m</span></strong><p>tonnes of textile waste<br>generated globally each year.</p></article><article><strong>252<span>k</span></strong><p>tonnes per day, on average.<br>Let’s give some of it a second life.</p></article><article><strong>1<span> second</span></strong><p>A truckload of clothing is landfilled<br>or burned in that time.</p></article></div><p class="landing-source">Source: <a href="https://www.unep.org/en/news-and-stories/story/zero-waste-day-shines-light-fashion-and-textiles" target="_blank" rel="noopener noreferrer">UN Environment Programme, 2025</a>. Daily figure calculated as 92 million ÷ 365, rounded. Textile waste includes more than clothing.</p></section>
+    <section class="landing-how" id="how-it-works"><div><div class="landing-section-label">A LITTLE INSPIRATION. A SIMPLE PLAN.</div><h2>From forgotten<br>to <em>favourite.</em></h2><p>You bring the garment.<br>We help you see the possibilities.</p><button class="landing-cta" data-auth="register">Find your next project <span>↗</span></button></div><ol><li><span>01</span><div><h3>Snap it. Save it.</h3><p>Upload your garment and choose its type and size. Your personal workspace keeps it all together.</p></div></li><li><span>02</span><div><h3>Find its next chapter.</h3><p>Explore product ideas checked against estimated fabric from our size templates.</p></div></li><li><span>03</span><div><h3>Make it yours.</h3><p>Get cutting panels and a printable pattern. Finish your project and record the clothing you’ve kept in use.</p></div></li></ol></section>
+    <section class="landing-final"><span>✳</span><h2>One old garment.<br>A world of possibility.</h2><button class="landing-cta" data-auth="register">Start your second chapter <span>↗</span></button><p>Free to explore. Made for a more thoughtful wardrobe.</p></section>
+    <footer class="landing-footer"><a class="landing-wordmark" href="#">Ec<span>✳</span>Stitch</a><p>Made for a world worth mending.</p><span>REWEAR. REWORK. REIMAGINE.</span></footer>
+  </div>
+  <div id="account-bar" hidden><a class="landing-wordmark" href="/">Ec<span>✳</span>Stitch</a><div><span id="account-name"></span><button id="btn-sign-out" type="button">Sign out ↗</button></div></div>
+  <div id="legacy-import" hidden><span>Your existing local projects are safe. Bring them into this account?</span><button id="btn-import-legacy" type="button">Import my projects</button><span id="import-result" role="status"></span></div>
+  <dialog id="auth-dialog"><button id="auth-close" class="auth-close" aria-label="Close sign in">×</button><aside class="auth-art"><a class="landing-wordmark" href="#">Ec<span>✳</span>Stitch</a><span class="auth-flower">✳</span><h2>Good things<br>deserve<br><em>another life.</em></h2><p>Your wardrobe has a story.<br>Let’s write its next chapter.</p></aside><div class="auth-content"><p class="landing-section-label">YOUR NEXT CHAPTER</p><h2 id="auth-title">Welcome back.</h2><p id="auth-description">Sign in to your own little corner of circular fashion.</p><button type="button" id="btn-google-auth" class="auth-google"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M22 12.2c0-.7-.1-1.4-.2-2.1H12v4h5.6a4.8 4.8 0 0 1-2.1 3.1v2.6h3.4c2-1.8 3.1-4.4 3.1-7.6Z"/><path fill="#34A853" d="M12 22c2.8 0 5.1-.9 6.9-2.5l-3.4-2.6c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.7v2.7A10.4 10.4 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.2 13.6a6 6 0 0 1 0-3.2V7.7H2.7a10 10 0 0 0 0 8.6l3.5-2.7Z"/><path fill="#EA4335" d="M12 6.1c1.5 0 2.9.5 4 1.6l3-2.9A10 10 0 0 0 2.7 7.7l3.5 2.7C7 7.9 9.3 6.1 12 6.1Z"/></svg>Continue with Google</button><div class="auth-divider"><span></span>or use your email<span></span></div><form id="auth-form"><label id="auth-name-label" hidden>Your name<input id="auth-name" name="name" autocomplete="name" maxlength="80"></label><label>Email address<input id="auth-email" type="email" name="email" autocomplete="username" required maxlength="254" placeholder="you@example.com"></label><label>Password<div class="auth-password-wrap"><input id="auth-password" type="password" name="password" autocomplete="current-password" required maxlength="128" placeholder="Your password"><button type="button" id="auth-show-password" aria-label="Show password">Show</button></div></label><p id="auth-password-help" hidden>Use at least 10 characters.</p><p id="auth-error" role="alert"></p><button id="auth-submit" type="submit" class="landing-cta">Sign in <span>↗</span></button></form><p class="auth-switch"><span id="auth-switch-label">New to EcoStitch?</span> <button id="auth-switch" type="button">Create an account</button></p><p class="auth-private">Your projects. Your progress. A workspace just for you.</p></div></dialog>
+  <div id="session-loading" role="status">Opening your workspace…</div>
+
 
   <!-- ====================================================================== -->
   <!-- FLASH / SPLASH SCREEN WITH GREEN ECOSTITCH LOGO                        -->
@@ -40,41 +56,6 @@
 
   <!-- Ambient Presentation Stage -->
   <main class="desktop-stage">
-
-    <!-- Top Desktop Control Bar -->
-    <header class="desktop-header-controls">
-      <div class="stage-brand">
-        <span class="live-dot"></span>
-        <img src="assets/ecostitch_logo_dark.png" alt="EcoStitch" class="stage-logo-preview">
-        <span class="stage-badge">App Live</span>
-      </div>
-
-      <div class="stage-actions">
-        <button class="stage-btn" id="btn-replay-splash" title="Replay Flash Screen">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l6.73-6.19"></path>
-          </svg>
-          <span>Replay Splash</span>
-        </button>
-        <button class="stage-btn" id="ctrl-toggle-screen" title="Toggle Home / Capture">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="16 3 21 3 21 8"></polyline>
-            <line x1="4" y1="20" x2="21" y2="3"></line>
-            <polyline points="21 16 21 21 16 21"></polyline>
-            <line x1="15" y1="15" x2="21" y2="21"></line>
-          </svg>
-          <span>Toggle Screen</span>
-        </button>
-        <button class="stage-btn" id="ctrl-sample-demo" title="Load Sample Garment">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-            <circle cx="8.5" cy="8.5" r="1.5"></circle>
-            <polyline points="21 15 16 10 5 21"></polyline>
-          </svg>
-          <span>Sample Garment</span>
-        </button>
-      </div>
-    </header>
 
     <!-- Mobile Device Frame Container (Never Stretches or Overlaps) -->
     <div class="phone-frame" id="app-phone-frame">
@@ -120,21 +101,21 @@
             </header>
 
             <!-- Hero Electric Impact Card (Matching Reference Colors & Styling) -->
-            <div class="hero-impact-card" id="hero-impact-card">
+            <div class="hero-impact-card" id="hero-impact-card" role="button" tabindex="0" aria-label="View Green Meter">
               <div class="impact-card-top-row">
-                <span class="impact-label">Fabric rescued so far</span>
+                <span class="impact-label">Green Meter</span>
                 <div class="impact-pill-badge">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8">
                     <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
                     <polyline points="17 6 23 6 23 12"></polyline>
                   </svg>
-                  <span>+18% this mo</span>
+                  <span>Estimated impact</span>
                 </div>
               </div>
 
               <!-- Main Hero Stat -->
               <div class="hero-stat-row">
-                <span class="hero-stat-number">3.2 kg</span>
+                <span class="hero-stat-number">—</span>
                 <!-- Concentric Mini Energy Icon -->
                 <div class="hero-electric-mini-badge">
                   <div class="mini-ring">
@@ -145,7 +126,7 @@
                 </div>
               </div>
 
-              <p class="hero-stat-subtitle">Equivalent to 4 pairs of denim jeans diverted from landfill.</p>
+              <p class="hero-stat-subtitle">Finish an upcycle to start tracking clothing waste diverted.</p>
 
               <!-- Subtle stitch cutting line along the bottom -->
               <div class="impact-bottom-stitch"></div>
@@ -154,18 +135,18 @@
             <!-- Stat Strip (3 Stats separated by vertical dashed lines) -->
             <div class="stat-strip">
               <div class="stat-item">
-                <span class="stat-num">12</span>
-                <span class="stat-caption">Projects made</span>
+                <span class="stat-num">—</span>
+                <span class="stat-caption">Garments saved</span>
               </div>
               <div class="vertical-divider-line"></div>
               <div class="stat-item">
-                <span class="stat-num">8,400 L</span>
-                <span class="stat-caption">Water saved</span>
+                <span class="stat-num">—</span>
+                <span class="stat-caption">Panels generated</span>
               </div>
               <div class="vertical-divider-line"></div>
               <div class="stat-item">
-                <span class="stat-num">6</span>
-                <span class="stat-caption">Garment types</span>
+                <span class="stat-num">—</span>
+                <span class="stat-caption">Types saved</span>
               </div>
             </div>
 
@@ -180,6 +161,22 @@
               </div>
             </button>
 
+            <section class="module-progress-card" aria-labelledby="module-progress-title">
+              <p class="module-progress-eyebrow">CURRENT PHASE</p>
+              <h3 id="module-progress-title">Photo to product panels</h3>
+              <div class="module-progress-heading"><span>6 of 6 web milestones complete</span><strong>100%</strong></div>
+              <progress class="module-progress-bar" value="6" max="6" aria-label="Photo to product panels: 6 of 6 web milestones complete">6 of 6</progress>
+              <p class="module-progress-note">Uses database-size estimates. Mobile source is updated; Flutter build and device verification remain pending. Stitching instructions are optional and on hold.</p>
+              <details><summary>See completed steps</summary><ol class="module-milestones">
+<li><span class="milestone-status done">Done</span><div><strong>Upload and save a photo</strong><small>Photos and projects persist locally.</small></div></li>
+<li><span class="milestone-status done">Done</span><div><strong>Remove the background</strong><small>Isolate the garment from your uploaded photo.</small></div></li>
+<li><span class="milestone-status done">Done</span><div><strong>Preview visible photo panels</strong><small>Real source pixels with adjustable suggested cuts.</small></div></li>
+<li><span class="milestone-status done">Done</span><div><strong>Calculate fabric from database size</strong><small>Standard-size panel area with a configurable fabric reserve.</small></div></li>
+<li><span class="milestone-status done">Done</span><div><strong>Choose a feasible product</strong><small>Category rules, area checks, placement checks and clear fit explanations.</small></div></li>
+<li><span class="milestone-status done">Done</span><div><strong>Download selected-product panels</strong><small>Cut quantities, dimensions, 1 cm allowance and A4/Letter full-size tiled PDF.</small></div></li>
+              </ol></details>
+            </section>
+
             <!-- Recent Projects Section -->
             <section class="recent-projects-section">
               <div class="section-title-row">
@@ -189,74 +186,7 @@
 
               <!-- Horizontal scrolling project cards -->
               <div class="projects-carousel" tabindex="0" role="region" aria-label="Recent Projects Carousel">
-                <!-- Card 1 (Active Electric Accent) -->
-                <div class="project-card highlight-card">
-                  <div class="project-card-top">
-                    <div class="project-icon-badge denim-badge">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                        <line x1="3" y1="6" x2="21" y2="6"></line>
-                        <path d="M16 10a4 4 0 0 1-8 0"></path>
-                      </svg>
-                    </div>
-                    <span class="status-tag active-lime-tag">Complete</span>
-                  </div>
-                  <div class="project-card-body">
-                    <span class="project-title">Denim &rarr; Tote</span>
-                    <span class="project-material">Heavyweight twill</span>
-                  </div>
-                </div>
-
-                <!-- Card 2 -->
-                <div class="project-card">
-                  <div class="project-card-top">
-                    <div class="project-icon-badge linen-badge">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path>
-                      </svg>
-                    </div>
-                    <span class="status-tag in-progress-tag">In progress</span>
-                  </div>
-                  <div class="project-card-body">
-                    <span class="project-title">Linen Shirt &rarr; Apron</span>
-                    <span class="project-material">Breathable weave</span>
-                  </div>
-                </div>
-
-                <!-- Card 3 -->
-                <div class="project-card">
-                  <div class="project-card-top">
-                    <div class="project-icon-badge wool-badge">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
-                        <path d="M2 12h20"></path>
-                      </svg>
-                    </div>
-                    <span class="status-tag">Draft</span>
-                  </div>
-                  <div class="project-card-body">
-                    <span class="project-title">Wool Scarf &rarr; Mittens</span>
-                    <span class="project-material">Recycled knit</span>
-                  </div>
-                </div>
-
-                <!-- Card 4 -->
-                <div class="project-card">
-                  <div class="project-card-top">
-                    <div class="project-icon-badge canvas-badge">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                      </svg>
-                    </div>
-                    <span class="status-tag">Saved</span>
-                  </div>
-                  <div class="project-card-body">
-                    <span class="project-title">Canvas Pant &rarr; Pouch</span>
-                    <span class="project-material">Reinforced seams</span>
-                  </div>
-                </div>
+                Loading saved local garments…
               </div>
             </section>
           </div>
@@ -470,21 +400,12 @@
                 <span class="corner corner-br"></span>
               </div>
 
-              <!-- Centered "Place coin" guide & instruction -->
-              <div class="coin-guide-container" id="coin-guide">
-                <div class="coin-dashed-circle">
-                  <div class="coin-inner-disc">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                      <circle cx="12" cy="12" r="9"></circle>
-                      <path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-2a2 2 0 0 1-1.8-1"></path>
-                      <path d="M12 6v2m0 8v2"></path>
-                    </svg>
-                    <span>Place coin</span>
-                  </div>
-                </div>
-
-                <div class="coin-caption-bubble">
-                  Place a coin next to your garment so we can measure it accurately
+              <!-- Garment framing guide overlay -->
+              <div class="garment-framing-guide" id="framing-guide">
+                <div class="garment-dashed-outline">
+                  <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.65">
+                    <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path>
+                  </svg>
                 </div>
               </div>
 
@@ -529,7 +450,7 @@
                   <div class="spinner-circle"></div>
                   <div class="upload-text-meta">
                     <span class="upload-title">Uploading garment photo...</span>
-                    <span class="upload-sub" id="upload-filename">Uploading to Supabase Storage...</span>
+                    <span class="upload-sub" id="upload-filename">Uploading to local storage...</span>
                   </div>
                 </div>
                 <div class="upload-progress-track">
@@ -547,7 +468,7 @@
                   </div>
                   <div class="upload-text-meta">
                     <span class="upload-title">Photo uploaded — getting ready to analyze your garment</span>
-                    <span class="upload-sub" id="success-garment-meta">Stored in Supabase database & storage</span>
+                    <span class="upload-sub" id="success-garment-meta">Stored in local database & storage</span>
                   </div>
                 </div>
                 <div class="record-id-pill" id="success-garment-id-badge">Garment ID: ...</div>
@@ -604,36 +525,31 @@
                     <button class="view-toggle-btn" id="btn-show-original" type="button">Original</button>
                   </div>
                 </div>
-                
-                <!-- Floating Reference Coin Detection Badge at Bottom -->
-                <div class="coin-detected-pill canvas-bottom-coin" id="coin-detected-badge">
-                  <span class="coin-symbol">🪙</span>
-                  <span id="coin-detected-text">Coin: <strong id="coin-detected-val">138.4 px</strong></span>
-                </div>
+
               </div>
 
-              <!-- Sleek 1-Row Stats Strip -->
-              <div class="result-meta-strip">
-                <div class="strip-item">
-                  <span class="strip-label">Garment ID</span>
-                  <span class="strip-val mono" id="result-garment-id-text">#gmt_...</span>
-                </div>
-                <div class="strip-divider"></div>
-                <div class="strip-item">
-                  <span class="strip-label">Asset Format</span>
-                  <span class="strip-val highlight-green">PNG Alpha</span>
-                </div>
-                <div class="strip-divider"></div>
-                <div class="strip-item">
-                  <span class="strip-label">Scale Calibration</span>
-                  <span class="strip-val" id="result-scale-status">Calibrated</span>
-                </div>
-              </div>
+               <!-- Sleek 1-Row Stats Strip -->
+               <div class="result-meta-strip">
+                 <div class="strip-item">
+                   <span class="strip-label">Garment ID</span>
+                   <span class="strip-val mono" id="result-garment-id-text">#gmt_...</span>
+                 </div>
+                 <div class="strip-divider"></div>
+                 <div class="strip-item">
+                   <span class="strip-label">Asset Format</span>
+                   <span class="strip-val highlight-green">PNG Alpha</span>
+                 </div>
+                 <div class="strip-divider"></div>
+                 <div class="strip-item">
+                   <span class="strip-label">Pattern Standard</span>
+                   <span class="strip-val highlight-green" id="result-scale-status">ISO Industry</span>
+                 </div>
+               </div>
 
               <!-- Action Buttons -->
               <div class="result-actions-compact">
                 <button class="primary-cta-button" id="btn-next-step" type="button">
-                  <span>Explore Transformations</span>
+                  <span>Generate panels</span>
                   <div class="cta-arrow-circle">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                       <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -692,6 +608,120 @@
         </div>
 
         <!-- ============================================================== -->
+        <!-- SCREEN 5: PANELS SCREEN                                        -->
+        <!-- ============================================================== -->
+        <div class="screen" id="panels-screen">
+          <div class="screen-content scrollable">
+            <header class="screen-header">
+              <button class="back-circle-btn" id="btn-panels-back" aria-label="Back to Capture">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <div class="header-titles">
+                <h1 class="header-main-title">Garment panels</h1>
+                <span class="header-sub-badge" id="panels-garment-subtitle">T-shirt • Size M</span>
+              </div>
+              <div class="unit-toggle-pill">
+                <button type="button" class="unit-btn active" id="unit-cm-btn">cm</button>
+                <button type="button" class="unit-btn" id="unit-in-btn">in</button>
+              </div>
+            </header>
+
+            <!-- Mode Switcher: Diagram | Fabric preview -->
+            <div class="panels-control-bar">
+              <button type="button" class="control-segment active" id="toggle-diagram-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                <span>Diagram</span>
+              </button>
+              <button type="button" class="control-segment" id="toggle-mockup-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path></svg>
+                <span>Photo panels</span>
+              </button>
+            </div>
+
+            <!-- Visual Diagram Card -->
+            <div class="panel-visual-card" id="panels-diagram-container">
+              <div class="diagram-canvas-wrap" id="diagram-canvas-wrap">
+                <canvas id="panels-canvas" width="400" height="400"></canvas>
+              </div>
+            </div>
+
+            <!-- Fabric preview Card (Hidden by default) -->
+            <div class="panel-visual-card" id="panels-mockup-container" style="display: none;">
+              <div class="mockup-viewport" id="mockup-viewport">
+                <div class="mockup-shimmer" id="mockup-shimmer">
+                  <div class="shimmer-spinner"></div>
+                  <span class="shimmer-text">Generating fabric preview...</span>
+                </div>
+                <div class="mockup-image-wrap" id="mockup-image-wrap" style="display: none;">
+                  <img id="panels-mockup-img" src="" alt="Uploaded garment separated into visible photo panels" />
+                  <div class="mockup-disclaimer-pill">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg>
+                    <span>Photo cuts are suggestions • Measurements remain estimates</span>
+                  </div>
+                </div>
+                <div id="photo-cut-controls" class="photo-cut-controls" hidden></div>
+                <div class="mockup-fallback-notice" id="mockup-fallback-notice" style="display: none;">
+                  <span class="notice-icon">ℹ️</span>
+                  <span>Fabric preview is unavailable right now. Using static pattern diagram.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panels List Breakdown -->
+            <div class="panels-breakdown-section">
+              <div class="breakdown-header">
+                <h3><span id="panels-list-title">Source panels</span> (<span id="panels-count">5</span>)</h3>
+                <span class="breakdown-hint">Tap to highlight</span>
+              </div>
+              <div class="panels-list" id="panels-list-items"></div>
+            </div>
+          </div>
+
+          <!-- Bottom Bar: Export PDF -->
+          <div class="panels-bottom-bar">
+            <button class="recommend-primary" id="btn-find-products" type="button">Find upcycling ideas <span>→</span></button>
+            <button class="primary-cta-button" id="btn-export-pdf" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+              <span>Export Pattern PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- Product recommendations -->
+        <div class="screen" id="recommendations-screen">
+          <div class="screen-content scrollable">
+            <header class="ideas-header"><button type="button" id="btn-ideas-back" aria-label="Back to garment panels">‹</button><span>Ec*Stitch</span><span class="ideas-leaf">✳</span></header>
+            <p class="ideas-eyebrow">A SECOND LIFE STARTS HERE</p>
+            <h1 class="ideas-title">What will you make?</h1>
+            <p class="ideas-intro">Ideas that fit the estimated fabric in your garment.</p>
+            <div class="ideas-area" id="ideas-area" role="status">Calculating available fabric…</div>
+            <div class="ideas-controls"><label for="fabric-reserve">Fabric reserve</label><select id="fabric-reserve"><option value="0">0%</option><option value="10" selected>10%</option><option value="15">15%</option><option value="20">20%</option><option value="30">30%</option><option value="50">50%</option></select><button type="button" id="btn-refresh-ideas">Update</button></div>
+            <p class="ideas-note">The reserve leaves room for loss. Prototype templates include 1 cm seam allowance. Check actual fabric, grain, suitability and damage before cutting.</p>
+            <div id="ideas-error" role="alert"></div>
+            <div id="ideas-products" class="ideas-products"></div>
+            <p id="ideas-excluded" class="ideas-note"></p>
+            <section id="selected-idea" hidden>
+              <div class="selected-heading"><span>YOUR NEXT PROJECT</span><h2 id="selected-idea-title"></h2></div>
+              <canvas id="idea-layout" width="640" height="440" aria-label="Target pieces placed within source template panels"></canvas>
+              <p class="ideas-note">Conservative template fit check • Actual garment fit still needs verification.</p>
+              <h3 class="product-section-title">Your product cutting panels</h3>
+              <p class="ideas-note">Solid edge: cut line. Dashed inset: 1 cm seam allowance. Panel illustrations are scaled; use the PDF for actual-size printing.</p>
+              <div id="product-panel-grid" class="product-panel-grid"></div>
+              <div id="selected-idea-pieces"></div>
+              <p id="selected-fit-explanation" class="ideas-note"></p>
+              <div class="product-export-controls"><label for="product-paper">Print paper</label><select id="product-paper"><option value="A4">A4</option><option value="Letter">Letter</option></select></div>
+              <button type="button" class="recommend-primary" id="btn-product-pdf">Download product panels PDF <span>↓</span></button>
+              <p class="ideas-note">Includes source layout, cutting list, 1:1 tiled masters and a 5 cm print check. Print at 100% / actual size. Stitching instructions are optional and on hold.</p>
+              <p id="selected-idea-extras" class="ideas-note"></p>
+              <button type="button" class="recommend-primary" id="btn-complete-upcycle">I’ve completed this upcycle <span>✓</span></button>
+              <p id="idea-completion-status" class="ideas-note" role="status"></p>
+            </section>
+          </div>
+        </div>
+
         <!-- AI PREPROCESSING LOADING OVERLAY                               -->
         <!-- ============================================================== -->
         <div class="ai-loading-overlay" id="ai-loading-modal" role="dialog" aria-modal="true" aria-label="EcoStitch AI Processing Engine" style="display: none;">
@@ -745,10 +775,10 @@
                 </div>
               </div>
 
-              <!-- Background Task Sub-Ticker (Saving image -> Removing bg -> Coin scale) -->
+              <!-- Background Task Sub-Ticker (Saving image -> Removing bg -> Pattern Geometry) -->
               <div class="ai-task-sub-ticker">
                 <span class="ai-task-dot"></span>
-                <span class="ai-task-text" id="ai-tech-status-text">Saving image to Supabase cloud...</span>
+                <span class="ai-task-text" id="ai-tech-status-text">Saving image locally...</span>
               </div>
             </div>
 
@@ -766,13 +796,13 @@
             <!-- Real-time Subsystem Status Badges -->
             <div class="ai-subsystems-row">
               <span class="subsystem-pill active" id="subsystem-storage">
-                <span class="subsystem-dot"></span>Storage Sync
+                <span class="subsystem-dot"></span>Local Storage
               </span>
               <span class="subsystem-pill" id="subsystem-rembg">
                 <span class="subsystem-dot"></span>rembg AI Cutout
               </span>
               <span class="subsystem-pill" id="subsystem-opencv">
-                <span class="subsystem-dot"></span>Hough Coin Scale
+                <span class="subsystem-dot"></span>Pattern Geometry
               </span>
             </div>
           </div>
@@ -783,6 +813,10 @@
 
   </main>
 
-  <script src="app.js?v=20260925_05"></script>
+  <dialog id="green-dialog" class="eco-dialog"><div class="eco-dialog-heading"><h2>Your Green Meter</h2><button type="button" data-close-dialog="green-dialog" aria-label="Close Green Meter">×</button></div><div id="green-dialog-content"></div></dialog>
+  <dialog id="completion-dialog" class="eco-dialog"><div class="eco-dialog-heading"><h2>One more garment, a new life.</h2><button type="button" data-close-dialog="completion-dialog" aria-label="Close completion">×</button></div><p>Confirm you’ve finished making this product. This records one completed upcycle in your Green Meter.</p><label for="completion-weight">Garment weight in kg (optional)</label><input id="completion-weight" type="number" min="0.01" max="20" step="0.01" placeholder="Use default estimate"><p id="completion-weight-help" class="ideas-note"></p><div id="completion-error" role="alert"></div><button type="button" class="recommend-primary" id="btn-confirm-completion">Confirm completed upcycle <span>✓</span></button></dialog>
+  <script src="auth.js?v=20261203_01"></script>
+  <script src="app.js?v=20261203_auth_01"></script>
+  <script src="impact.js?v=20261203_auth_01"></script>
 </body>
 </html>

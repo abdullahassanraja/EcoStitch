@@ -1,3 +1,8 @@
+import '../services/auth_service.dart';
+import '../services/impact_service.dart';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import '../config/api_config.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../theme/app_theme.dart';
@@ -16,6 +21,24 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedNavIndex = 0;
+  List<Map<String,dynamic>> _projects = [];
+  String? _projectsError;
+  Map<String,dynamic>? _green;
+
+  @override
+  void initState() { super.initState(); _loadProjects(); }
+
+  Future<void> _loadProjects() async {
+    try {
+      final response = await AuthService.client.get(Uri.parse('${ApiConfig.baseUrl}/local/garments')).timeout(const Duration(seconds: 15));
+      if (response.statusCode != 200) throw Exception('Local database unavailable');
+      final projects = (jsonDecode(response.body) as List).map((p) => Map<String,dynamic>.from(p)).toList();
+      final green=await ImpactService.summary();
+      if (mounted) setState(() { _projects=projects; _green=green; _projectsError=null; });
+    } catch (_) {
+      if (mounted) setState(() => _projectsError='Local database unavailable. Start the backend and refresh.');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +60,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       // Top Row: Greeting & Brand Mark
                       _buildTopHeader(),
+                      Align(alignment:Alignment.centerRight,child:TextButton(onPressed:()=>AuthService.instance.signOut(),child:const Text('Sign out'))),
 
                       const SizedBox(height: 24),
 
@@ -143,77 +167,37 @@ class _HomeScreenState extends State<HomeScreen> {
   /// - One-line subtitle
   /// - Dashed cream cutting line along the bottom edge
   Widget _buildHeroSwingTagCard() {
-    return SwingTagCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(left: 12),
-                child: Text(
-                  'Fabric rescued so far',
-                  style: AppTheme.labelCapsFree(
-                    color: AppTheme.cream.withOpacity(0.85),
-                  ).copyWith(
-                    letterSpacing: 1.1,
-                  ),
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: AppTheme.greenMid.withOpacity(0.6),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: AppTheme.cream.withOpacity(0.2),
-                    width: 1,
-                  ),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(
-                      Icons.trending_up_rounded,
-                      size: 14,
-                      color: AppTheme.cream,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      '+18% this mo',
-                      style: AppTheme.bodySmall(color: AppTheme.cream).copyWith(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Text(
-            '3.2 kg',
-            style: AppTheme.statHeroNumber(color: AppTheme.cream),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            'Equivalent to 4 pairs of denim jeans diverted from landfill.',
-            style: AppTheme.bodyMedium(color: AppTheme.cream.withOpacity(0.85)).copyWith(
-              fontSize: 13,
-              fontWeight: FontWeight.w400,
-            ),
-          ),
-          const SizedBox(height: 14),
-        ],
-      ),
-    );
+    final total=(_green?['total_kg'] as num?)?.toDouble();
+    final count=(_green?['completed_upcycles'] as num?)?.toInt()??0;
+    return GestureDetector(onTap:_showGreenDetails,child:Container(
+      padding:const EdgeInsets.all(24),
+      decoration:BoxDecoration(color:const Color(0xFFCCFF00),borderRadius:BorderRadius.circular(28)),
+      child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+        Row(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[
+          const Text('GREEN METER',style:TextStyle(fontSize:15,fontWeight:FontWeight.w800)),
+          Container(padding:const EdgeInsets.symmetric(horizontal:12,vertical:7),decoration:BoxDecoration(color:const Color(0xFF101610),borderRadius:BorderRadius.circular(24)),child:const Text('Completed upcycles',style:TextStyle(color:Colors.white,fontSize:10,fontWeight:FontWeight.w700))),
+        ]),
+        const SizedBox(height:18),
+        Text('${total?.toStringAsFixed(2)??'—'} kg',style:const TextStyle(fontSize:48,fontWeight:FontWeight.w800,letterSpacing:-2)),
+        const SizedBox(height:8),
+        Text(count==0?'Finish an upcycle to start tracking clothing waste diverted.':'$count completed upcycles. Impact uses estimated or reported garment weights.',style:const TextStyle(fontSize:13,height:1.5)),
+        const SizedBox(height:18),const DashedDivider(color:Color(0xFF7C9F16)),
+      ]),
+    ));
   }
 
-  /// Stat Strip below Hero Card
-  /// 3 stats side by side (Projects made / Water saved / Garment types),
-  /// separated by thin vertical dashed lines, not boxes
+  Future<void> _showGreenDetails() async {
+    try{
+      final data=await ImpactService.summary();if(!mounted)return;setState(()=>_green=data);
+      await showModalBottomSheet<void>(context:context,isScrollControlled:true,builder:(sheetContext)=>SafeArea(child:SingleChildScrollView(padding:const EdgeInsets.all(24),child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.start,children:[
+        Text('${(data['total_kg'] as num).toStringAsFixed(2)} kg clothing waste diverted',style:const TextStyle(fontSize:24,fontWeight:FontWeight.w800)),
+        const SizedBox(height:12),const Text('Only completed upcycles count. Default weights are project estimates; a reported garment weight overrides them.'),
+        if((data['events'] as List).isEmpty)const Padding(padding:EdgeInsets.only(top:20),child:Text('No completed upcycles yet.')),
+        ...(data['events'] as List).map((event)=>ListTile(contentPadding:EdgeInsets.zero,title:Text(event['product_name'] as String),subtitle:Text('${event['weight_kg']} kg • ${event['weight_basis']=='seeded_estimate'?'Default estimate':'Reported weight'}'),trailing:TextButton(onPressed:()async{await ImpactService.undo(event['garment_id'] as String);if(sheetContext.mounted)Navigator.pop(sheetContext);await _loadProjects();},child:const Text('Undo')))),
+      ]))));
+    }catch(error){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(error.toString())));}
+  }
+
   Widget _buildStatStrip() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
@@ -230,7 +214,7 @@ class _HomeScreenState extends State<HomeScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             Expanded(
-              child: _buildStatItem('12', 'Projects made'),
+              child: _buildStatItem('${_projects.length}', 'Saved garments'),
             ),
             const DashedDivider(
               direction: Axis.vertical,
@@ -240,7 +224,7 @@ class _HomeScreenState extends State<HomeScreen> {
               color: AppTheme.greenSoft,
             ),
             Expanded(
-              child: _buildStatItem('8,400 L', 'Water saved'),
+              child: _buildStatItem('${_projects.where((p) => p['computed_panels'] != null).length}', 'With panels'),
             ),
             const DashedDivider(
               direction: Axis.vertical,
@@ -250,7 +234,7 @@ class _HomeScreenState extends State<HomeScreen> {
               color: AppTheme.greenSoft,
             ),
             Expanded(
-              child: _buildStatItem('6', 'Garment types'),
+              child: _buildStatItem('${_projects.map((p) => p['garment_type']).toSet().length}', 'Types saved'),
             ),
           ],
         ),
@@ -321,155 +305,23 @@ class _HomeScreenState extends State<HomeScreen> {
   /// "Recent projects" section: horizontal scrolling row of rounded-rect cards
   /// with gradient fills and a dashed bottom border, each labeled with placeholder project names.
   Widget _buildRecentProjectsSection() {
-    final projects = [
-      {
-        'title': 'Denim → Tote',
-        'subtitle': 'Heavyweight twill',
-        'icon': Icons.shopping_bag_outlined,
-        'tag': 'Complete',
-        'color': const Color(0xFF385E72),
-      },
-      {
-        'title': 'Linen Shirt → Apron',
-        'subtitle': 'Breathable weave',
-        'icon': Icons.kitchen_outlined,
-        'tag': 'In progress',
-        'color': const Color(0xFF6B583E),
-      },
-      {
-        'title': 'Wool Scarf → Mittens',
-        'subtitle': 'Recycled knit',
-        'icon': Icons.pan_tool_outlined,
-        'tag': 'Draft',
-        'color': const Color(0xFF5A624E),
-      },
-      {
-        'title': 'Canvas Pant → Pouch',
-        'subtitle': 'Reinforced seams',
-        'icon': Icons.inventory_2_outlined,
-        'tag': 'Saved',
-        'color': const Color(0xFF4A5568),
-      },
-    ];
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              'Recent projects',
-              style: AppTheme.headlineSmall(color: AppTheme.ink).copyWith(
-                fontSize: 19,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            TextButton(
-              onPressed: () {},
-              style: TextButton.styleFrom(
-                foregroundColor: AppTheme.greenMid,
-                padding: EdgeInsets.zero,
-                minimumSize: const Size(50, 30),
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              ),
-              child: Text(
-                'View all',
-                style: AppTheme.bodySmall(color: AppTheme.greenMid).copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 14),
-        SizedBox(
-          height: 140,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            physics: const BouncingScrollPhysics(),
-            itemCount: projects.length,
-            separatorBuilder: (context, index) => const SizedBox(width: 14),
-            itemBuilder: (context, index) {
-              final item = projects[index];
-              return DashedBottomCard(
-                gradient: AppTheme.projectCardGradient,
-                borderRadius: 16,
-                dashColor: AppTheme.greenSoft,
-                padding: const EdgeInsets.all(14),
-                child: SizedBox(
-                  width: 160,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: (item['color'] as Color).withOpacity(0.12),
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child: Icon(
-                              item['icon'] as IconData,
-                              size: 18,
-                              color: item['color'] as Color,
-                            ),
-                          ),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                            decoration: BoxDecoration(
-                              color: AppTheme.mintTop,
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                            child: Text(
-                              item['tag'] as String,
-                              style: AppTheme.bodySmall(color: AppTheme.greenDeep).copyWith(
-                                fontSize: 9.5,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            item['title'] as String,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTheme.bodyMedium(color: AppTheme.ink).copyWith(
-                              fontWeight: FontWeight.w700,
-                              fontSize: 13.5,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            item['subtitle'] as String,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTheme.bodySmall(color: AppTheme.inkSoft).copyWith(
-                              fontSize: 11,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              );
-            },
-          ),
-        ),
-      ],
-    );
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+        const Text('Saved local projects', style: TextStyle(fontSize:19, fontWeight:FontWeight.w700)),
+        TextButton(onPressed:_loadProjects,child:const Text('Refresh')),
+      ]),
+      if (_projectsError != null) Text(_projectsError!)
+      else if (_projects.isEmpty) const Text('Your saved garments will appear here.')
+      else ..._projects.map((project) => Card(child: ListTile(
+        leading:const Icon(Icons.checkroom_outlined),
+        title:Text('${project['garment_type'].toString().replaceAll('_',' ')} • ${project['size_label']}'),
+        subtitle:Text(project['status'].toString().replaceAll('_',' ')),
+        trailing:const Icon(Icons.chevron_right),
+        onTap:() async { await context.push('/panels',extra:{'garment_id':project['id'], 'garment_type':project['garment_type'],'size_label':project['size_label']}); if(mounted)await _loadProjects(); },
+      ))),
+    ]);
   }
 
-  /// Bottom Navigation Bar: Home / Projects / Gallery / Profile
-  /// Simple line icons, active tab colored greenDeep, inactive inkSoft
   Widget _buildBottomNavigationBar() {
     final navItems = [
       {'icon': Icons.home_outlined, 'activeIcon': Icons.home_rounded, 'label': 'Home'},

@@ -48,3 +48,31 @@ edge_*.png
 shirt_cutout_*.png
 test_edge.js
 
+
+# Local database, garment photos and runtime logs
+data/
+docs/runtime/
+
+# Private environment variants and local recovery snapshots
+.env.*
+!.env.example
+docs/recovery/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Signing credentials, platform-local configuration and generated artifacts
+*.jks
+*.keystore
+key.properties
+local.properties
+*.mobileprovision
+*.p12
+*.pfx
+*.log
+# Local audit inputs, research documents and screenshots are not app source.
+docs/audit/
+docs/screenshots/
+docs/*.docx
+RESUME_LOG.md
+test_edge_shirt.py

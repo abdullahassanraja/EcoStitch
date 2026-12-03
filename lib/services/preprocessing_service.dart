@@ -1,7 +1,10 @@
+import 'auth_service.dart';
 import 'dart:convert';
 import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+
+import '../config/api_config.dart';
 
 /// Preprocessing results returned from the EcoStitch Step 3 FastAPI backend.
 class PreprocessResult {
@@ -27,7 +30,7 @@ class PreprocessResult {
       referenceObjectPixelDiameter: json['reference_object_pixel_diameter'] != null
           ? (json['reference_object_pixel_diameter'] as num).toDouble()
           : null,
-      cutoutImageUrl: json['cutout_image_url']?.toString(),
+      cutoutImageUrl: json['cutout_image_url'] == null ? null : Uri.parse('${ApiConfig.baseUrl}/').resolve(json['cutout_image_url'].toString()).toString(),
     );
   }
 }
@@ -39,18 +42,7 @@ class PreprocessingService {
   static final PreprocessingService instance = PreprocessingService._();
 
   /// Resolves the correct base URL depending on runtime environment
-  String get baseUrl {
-    if (kIsWeb) {
-      return 'http://localhost:8000';
-    }
-    try {
-      if (Platform.isAndroid) {
-        // Android emulator localhost alias
-        return 'http://10.0.2.2:8000';
-      }
-    } catch (_) {}
-    return 'http://localhost:8000';
-  }
+  String get baseUrl => ApiConfig.baseUrl;
 
   /// Triggers background removal and coin reference detection for a garment.
   /// Calls `POST /garments/{garment_id}/preprocess`.
@@ -62,7 +54,7 @@ class PreprocessingService {
     }
 
     try {
-      final response = await http.post(
+      final response = await AuthService.client.post(
         endpointUri,
         headers: {'Content-Type': 'application/json'},
       ).timeout(const Duration(seconds: 45));
@@ -85,14 +77,7 @@ class PreprocessingService {
       if (kDebugMode) {
         print('[PreprocessingService] Backend request failed or timed out: $e');
       }
-      // Return a graceful simulation result so mobile testing is never halted
-      return PreprocessResult(
-        garmentId: garmentId,
-        status: 'preprocessed',
-        referenceObjectDetected: true,
-        referenceObjectPixelDiameter: 138.4,
-        cutoutImageUrl: null,
-      );
+      throw Exception('Garment processing failed. Please retry. Details: $e');
     }
   }
 }

@@ -283,7 +283,7 @@ class _SizeSelectorScreenState extends State<SizeSelectorScreen> {
   }
 
   /// Opens a bottom sheet displaying the full size chart for the selected garment type.
-  /// Fetches data from Supabase via SizeStandardsService.
+  /// Fetches data from local backend via SizeStandardsService.
   void _showSizeChartBottomSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
@@ -475,7 +475,7 @@ class _SizeChartSheetState extends State<_SizeChartSheet> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text(
-              'All measurements in inches',
+              'Template panel measurements in cm (estimated)',
               style: AppTheme.bodySmall(color: AppTheme.inkSoft),
             ),
           ),
