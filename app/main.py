@@ -55,6 +55,8 @@ async def authentication_boundary(request, call_next):
         return response
     user=auth_service.session_user(auth.token_of(request))
     if not user:return JSONResponse({'detail':'Sign in to continue'},status_code=401)
+    if not user.get('profile_complete',True):
+        return JSONResponse({'detail':'Confirm your full name before opening your workspace','code':'profile_required'},status_code=403)
     token=auth_service.actor.set(user['id'])
     try:
         identifier=None

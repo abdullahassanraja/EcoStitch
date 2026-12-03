@@ -16,7 +16,7 @@ from app.services import local_store,auth_service
 class AuthenticationTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory(prefix='ecostitch-auth-')
-        self.env=patch.dict(os.environ,{'ECOSTITCH_DATA_DIR':self.temp.name,'GOOGLE_CLIENT_ID':'test.apps.googleusercontent.com','GOOGLE_CLIENT_SECRET':'fixture-secret'});self.env.start()
+        self.env=patch.dict(os.environ,{'ECOSTITCH_DATA_DIR':self.temp.name,'GOOGLE_CLIENT_ID':'test.apps.googleusercontent.com','GOOGLE_CLIENT_SECRET':'fixture-secret','SMTP_HOST':''});self.env.start()
         self.a=TestClient(app);self.b=TestClient(app)
     def tearDown(self):
         self.a.close();self.b.close();self.env.stop();self.temp.cleanup()

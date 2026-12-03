@@ -8,6 +8,8 @@ a local FastAPI backend and Flutter application source for garment upcycling.
 - Sustainability landing page with linked UNEP textile-waste estimates.
 - Email/password accounts and Google sign-in, private project dashboards and
   per-account project, image, PDF and Green Meter access controls.
+- Profile settings, Google full-name confirmation, password changes, SMTP-backed
+  password recovery and email verification.
 - Photo upload, background removal and adjustable visible photo-panel previews.
 - Database-size panel dimensions and estimated usable fabric area with reserve.
 - Seven prototype product templates filtered by garment category, fabric area and
@@ -67,7 +69,7 @@ node --check web/app.js
 node --check web/impact.js
 ```
 
-47 automated checks cover geometry, image previews, local persistence,
+56 automated checks cover geometry, image previews, local persistence,
 recommendations, product PDFs, authentication and account isolation. Tests use
 temporary databases. Browser checks cover sign-up/sign-in/logout, session restore,
 authenticated photo upload through PDF download and 320/390/768/1440 px layouts.

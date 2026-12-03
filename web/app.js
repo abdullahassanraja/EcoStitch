@@ -918,12 +918,15 @@ document.addEventListener('eco:authenticated', () => {
   const panelsCount = document.getElementById('panels-count');
   const btnExportPdf = document.getElementById('btn-export-pdf');
 
-  let useInches = false;
+  let useInches = window.EcoAuth?.user?.preferences?.units==='in';
+  if(useInches){unitInBtn?.classList.add('active');unitCmBtn?.classList.remove('active');}
   let activeMockupTab = false;
   let currentPanelsData = [];
   let currentPhotoRegions = [];
 
   function showPanelsScreen() {
+    useInches=window.EcoAuth?.user?.preferences?.units==='in';
+    unitInBtn?.classList.toggle('active',useInches);unitCmBtn?.classList.toggle('active',!useInches);
     hideAllScreens();
     if (panelsScreen) panelsScreen.classList.add('active-screen');
     loadAndRenderPanels();
@@ -935,6 +938,8 @@ document.addEventListener('eco:authenticated', () => {
       else showHomeScreen();
     });
   }
+
+  document.addEventListener('eco:preferences-changed',event=>(event.detail.units==='in'?unitInBtn:unitCmBtn)?.click());
 
   // Unit Toggles
   if (unitCmBtn && unitInBtn) {

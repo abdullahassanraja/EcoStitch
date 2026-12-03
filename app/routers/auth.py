@@ -36,7 +36,7 @@ class Credentials(BaseModel):
 
 
 @router.get('/config')
-def config():return {'google_enabled':configured(),'google_client_id':os.getenv('GOOGLE_CLIENT_ID','') if configured() else '', 'minimum_password_length':10}
+def config():return {'google_enabled':configured(),'google_client_id':os.getenv('GOOGLE_CLIENT_ID','') if configured() else '', 'minimum_password_length':10,'email_enabled':__import__('app.services.account_mail',fromlist=['configured']).configured()}
 
 
 @router.post('/register',status_code=201)
@@ -44,8 +44,10 @@ def register(payload:Credentials,request:Request,response:Response):
     limited(request,payload.email)
     try:user=auth.register(payload.email,payload.password,payload.name)
     except ValueError as exc:raise HTTPException(422,str(exc)) from exc
+    from app.services.account_mail import send_account_link
+    delivery=send_account_link(user,'verify')
     token=auth.issue_session(user['id']);cookie(response,token)
-    return {'user':user,**({'session_token':token} if request.headers.get('x-ecostitch-client')=='native' else {})}
+    return {'user':user,'email_delivery':delivery,**({'session_token':token} if request.headers.get('x-ecostitch-client')=='native' else {})}
 
 
 @router.post('/login')
@@ -54,7 +56,7 @@ def login(payload:Credentials,request:Request,response:Response):
     try:email=auth.email_address(payload.email)
     except ValueError:raise HTTPException(401,'Email or password is incorrect')
     with local_store.connection() as db:
-        row=db.execute('SELECT * FROM users WHERE email=?',(email,)).fetchone()
+        row=db.execute(auth.USER_SELECT+' WHERE u.email=?',(email,)).fetchone()
     if not auth.verify_password(payload.password,row['password_hash'] if row else None):
         raise HTTPException(401,'Email or password is incorrect')
     user=auth.public_user(row);token=auth.issue_session(user['id']);cookie(response,token)
@@ -159,12 +161,103 @@ def google_native(payload:GoogleCredential,request:Request,response:Response):
     email=auth.email_address(info['email'])
     with local_store.connection() as db:
         db.execute('BEGIN IMMEDIATE')
-        row=db.execute('SELECT * FROM users WHERE google_sub=?',(info['sub'],)).fetchone()
+        row=db.execute(auth.USER_SELECT+' WHERE u.google_sub=?',(info['sub'],)).fetchone()
         if row:user=auth.public_user(row)
         else:
             if db.execute('SELECT 1 FROM users WHERE email=?',(email,)).fetchone():raise HTTPException(409,'Use your password to sign into this existing account')
             identifier=secrets.token_hex(16);name=str(info.get('name') or email.split('@')[0])[:80]
             db.execute('INSERT INTO users VALUES (?,?,?,?,?,?)',(identifier,email,name,None,info['sub'],local_store.now()))
-            user={'id':identifier,'email':email,'name':name}
+            user=None
+    user=auth.get_user(identifier) if user is None else user
     token=auth.issue_session(user['id']);cookie(response,token)
     return {'user':user,**({'session_token':token} if request.headers.get('x-ecostitch-client')=='native' else {})}
+
+
+
+def require_user(request):
+    user=auth.session_user(token_of(request))
+    if not user:raise HTTPException(401,'Sign in to continue')
+    return user
+
+
+class Preferences(BaseModel):
+    units:str='cm'
+    fabric_reserve:int=10
+
+
+class ProfileUpdate(BaseModel):
+    name:str=Field(min_length=2,max_length=80)
+    preferences:Preferences|None=None
+
+
+@router.put('/profile')
+def profile(payload:ProfileUpdate,request:Request):
+    user=require_user(request)
+    try:return {'user':auth.update_profile(user['id'],payload.name,payload.preferences.model_dump() if payload.preferences else None)}
+    except ValueError as exc:raise HTTPException(422,str(exc)) from exc
+
+
+class PasswordChange(BaseModel):
+    current_password:str=Field(min_length=1,max_length=128)
+    new_password:str=Field(min_length=10,max_length=128)
+
+
+@router.post('/change-password')
+def password_change(payload:PasswordChange,request:Request,response:Response):
+    user=require_user(request);limited(request,user['email'])
+    try:auth.change_password(user['id'],payload.current_password,payload.new_password)
+    except ValueError as exc:raise HTTPException(422,str(exc)) from exc
+    token=auth.issue_session(user['id']);cookie(response,token)
+    return {'status':'password_changed',**({'session_token':token} if request.headers.get('x-ecostitch-client')=='native' else {})}
+
+
+class RecoveryRequest(BaseModel):
+    email:str=Field(max_length=254)
+
+
+@router.post('/forgot-password')
+def forgot_password(payload:RecoveryRequest,request:Request):
+    from app.services import account_mail
+    limited(request,payload.email)
+    if not account_mail.configured():raise HTTPException(503,'Email delivery is not configured yet. Please try again later.')
+    try:email=auth.email_address(payload.email)
+    except ValueError:raise HTTPException(422,'Enter a valid email address')
+    with local_store.connection() as db:
+        row=db.execute(auth.USER_SELECT+' WHERE u.email=?',(email,)).fetchone()
+    if row and row['password_hash']:account_mail.send_account_link(auth.public_user(row),'reset')
+    return {'message':'If this email has a password account, a reset link will be sent. Check your inbox and spam folder.'}
+
+
+class ResetPassword(BaseModel):
+    token:str=Field(min_length=20,max_length=256)
+    new_password:str=Field(min_length=10,max_length=128)
+
+
+@router.post('/reset-password')
+def reset_password(payload:ResetPassword,request:Request):
+    limited(request)
+    try:auth.consume_account_token(payload.token,'reset',payload.new_password)
+    except ValueError as exc:raise HTTPException(422,str(exc)) from exc
+    return {'message':'Password updated. Sign in with your new password.'}
+
+
+@router.post('/send-verification')
+def send_verification(request:Request):
+    from app.services import account_mail
+    user=require_user(request);limited(request,user['email'])
+    if user['email_verified']:return {'message':'Your email is already verified.'}
+    delivery=account_mail.send_account_link(user,'verify')
+    if delivery!='sent':raise HTTPException(503,'Email delivery is unavailable. Please try again later.')
+    return {'message':'Verification link sent. Check your inbox and spam folder.'}
+
+
+class VerificationRequest(BaseModel):
+    token:str=Field(min_length=20,max_length=256)
+
+
+@router.post('/verify-email')
+def verify_email(payload:VerificationRequest,request:Request):
+    limited(request)
+    try:auth.consume_account_token(payload.token,'verify')
+    except ValueError as exc:raise HTTPException(422,str(exc)) from exc
+    return {'message':'Your email is verified. You can continue to your workspace.'}

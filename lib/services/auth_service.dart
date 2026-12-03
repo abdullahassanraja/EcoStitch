@@ -21,8 +21,8 @@ class AuthService extends ChangeNotifier {
     try {final result=await request('/auth/me');user=Map<String,dynamic>.from(result['user']);}
     catch(_){_token=null;await _storage.delete(key:'ecostitch_session');}
   }
-  static Future<Map<String,dynamic>> request(String path,{Map<String,dynamic>? body}) async {
-    final req=http.Request(body==null?'GET':'POST',Uri.parse('${ApiConfig.baseUrl}$path'));
+  static Future<Map<String,dynamic>> request(String path,{Map<String,dynamic>? body,String? method}) async {
+    final req=http.Request(method??(body==null?'GET':'POST'),Uri.parse('${ApiConfig.baseUrl}$path'));
     req.headers.addAll({'X-EcoStitch-Client':'native',...headers});
     if(body!=null){req.headers['Content-Type']='application/json';req.body=jsonEncode(body);}
     final response=await client.send(req).then(http.Response.fromStream).timeout(const Duration(seconds:25));
@@ -46,6 +46,17 @@ class AuthService extends ChangeNotifier {
     final credentials=await account.authentication;
     if(credentials.idToken==null)throw Exception('Google did not return an identity token');
     await _accept(await request('/auth/google/token',body:{'id_token':credentials.idToken}));
+  }
+  Future<void> refresh() async {
+    final data=await request('/auth/me');user=Map<String,dynamic>.from(data['user']);notifyListeners();
+  }
+  Future<void> updateProfile(String name,String units,int reserve) async {
+    final data=await request('/auth/profile',method:'PUT',body:{'name':name,'preferences':{'units':units,'fabric_reserve':reserve}});
+    user=Map<String,dynamic>.from(data['user']);notifyListeners();
+  }
+  Future<void> changePassword(String current,String password) async {
+    final data=await request('/auth/change-password',body:{'current_password':current,'new_password':password});
+    _token=data['session_token'] as String;await _storage.write(key:'ecostitch_session',value:_token);
   }
   Future<void> signOut() async {
     try {await request('/auth/logout',body:{});}

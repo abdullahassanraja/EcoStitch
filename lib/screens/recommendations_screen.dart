@@ -1,3 +1,4 @@
+import '../services/auth_service.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../services/impact_service.dart';
@@ -17,7 +18,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
   bool _busy=true;
   String? _error;
   @override
-  void initState(){super.initState();_load(initial:true);}
+  void initState(){super.initState();_reserve=(AuthService.instance.user?['preferences']?['fabric_reserve'] as num?)?.toDouble()??10;_load(initial:true);}
 
   Future<void> _load({bool initial=false}) async {
     setState((){_busy=true;_error=null;});

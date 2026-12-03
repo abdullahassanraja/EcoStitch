@@ -358,6 +358,7 @@ class _HomeScreenState extends State<HomeScreen> {
               final item = navItems[index];
               return InkWell(
                 onTap: () {
+                  if(index==3){context.push('/profile');return;}
                   setState(() {
                     _selectedNavIndex = index;
                   });

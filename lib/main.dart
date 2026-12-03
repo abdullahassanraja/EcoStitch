@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'screens/home_screen.dart';
 import 'screens/auth_screen.dart';
+import 'screens/account_screen.dart';
 import 'services/auth_service.dart';
 import 'screens/capture_screen.dart';
 import 'screens/garment_type_screen.dart';
@@ -35,11 +36,16 @@ final GoRouter _router = GoRouter(
   refreshListenable:AuthService.instance,
   redirect:(context,state){
     if(!AuthService.instance.signedIn&&state.uri.path!='/sign-in')return '/sign-in';
-    if(AuthService.instance.signedIn&&state.uri.path=='/sign-in')return '/';
+    if(AuthService.instance.signedIn){
+      if(AuthService.instance.user?['profile_complete']==false&&state.uri.path!='/complete-profile')return '/complete-profile';
+      if(AuthService.instance.user?['profile_complete']!=false&&(state.uri.path=='/sign-in'||state.uri.path=='/complete-profile'))return '/';
+    }
     return null;
   },
   routes: [
     GoRoute(path:'/sign-in',builder:(context,state)=>const AuthScreen()),
+    GoRoute(path:'/complete-profile',builder:(context,state)=>const AccountScreen(onboarding:true)),
+    GoRoute(path:'/profile',builder:(context,state)=>const AccountScreen()),
     GoRoute(
       path: '/',
       builder: (BuildContext context, GoRouterState state) {

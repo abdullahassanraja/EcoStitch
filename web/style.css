@@ -2601,3 +2601,19 @@ body.signed-in .phone-frame { height:100%; }
 body:not(.signed-in) { height:auto; min-height:100dvh; overflow:visible; }
 html { overflow-x:clip; }
 @media(max-width:700px) { .landing-hero h1 { font-size:clamp(49px,15vw,69px); } }
+
+.account-dialog { position:relative; width:min(480px,calc(100vw - 28px)); max-height:92dvh; margin:auto; padding:34px; border:1px solid #d9e2ce; border-radius:22px; background:#fffefa; color:#193e30; font-family:var(--font-main); }
+.account-dialog::backdrop { background:#142e236e; backdrop-filter:blur(6px); }
+.account-dialog h2 { font:500 30px var(--font-display); letter-spacing:-1px; margin:0 0 12px; }
+.account-dialog p { font-size:12px; line-height:1.7; margin:8px 0; color:#69785b; }
+.account-dialog label { display:block; font-size:12px; font-weight:700; margin:15px 0 8px; }
+.account-dialog input,.account-dialog select { width:100%; padding:12px; border:1px solid #d8e1ce; background:#f6f8f0; border-radius:9px; font:12px var(--font-main); color:#193e30; margin-top:6px; }
+.account-dialog .landing-cta { width:100%; margin-top:20px; }
+.account-preferences { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.account-text-button { display:inline-block; border:0; background:none; padding:8px 0; font:700 11px var(--font-main); color:#517238; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+.account-dialog h3 { font-size:17px; margin-top:25px; border-top:1px solid #e1e8d7; padding-top:22px; }
+#btn-account-settings { border:0; background:transparent; color:#193e30; cursor:pointer; font:inherit; padding:5px; }
+.account-notice { font-size:11px; line-height:1.7; color:#426b2f; margin:10px 0; }
+#auth-forgot { margin-top:8px; }
+#password-result,#profile-result,#onboarding-error { overflow-wrap:anywhere; }
+@media(max-width:400px) { .account-dialog { padding:27px 22px; } .account-preferences { grid-template-columns:1fr; gap:0; } }

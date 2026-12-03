@@ -16,6 +16,12 @@ class _AuthScreenState extends State<AuthScreen> {
     try{await action();}catch(e){if(mounted)setState(()=>_error=e.toString());}
     finally{if(mounted)setState(()=>_busy=false);}
   }
+  Future<void> _forgot() async {
+    await _run(()async{
+      final result=await AuthService.request('/auth/forgot-password',body:{'email':_email.text.trim()});
+      if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(result['message'] as String)));
+    });
+  }
   @override
   Widget build(BuildContext context)=>Scaffold(backgroundColor:const Color(0xFFF7F6EF),body:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:460),child:SingleChildScrollView(padding:const EdgeInsets.all(28),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     const Text('Ec✳Stitch',style:TextStyle(fontSize:27,color:Color(0xFF193E30))),
@@ -28,6 +34,7 @@ class _AuthScreenState extends State<AuthScreen> {
     TextField(controller:_password,obscureText:true,autofillHints:[_register?AutofillHints.newPassword:AutofillHints.password],decoration:InputDecoration(labelText:'Password',helperText:_register?'At least 10 characters':null)),
     if(_error!=null)Padding(padding:const EdgeInsets.symmetric(vertical:12),child:Text(_error!,style:const TextStyle(color:Colors.red))),
     const SizedBox(height:22),SizedBox(width:double.infinity,child:FilledButton(onPressed:_busy?null:()=>_run(()=>AuthService.instance.emailSignIn(_email.text.trim(),_password.text,name:_register?_name.text:null)),style:FilledButton.styleFrom(backgroundColor:const Color(0xFF193E30),padding:const EdgeInsets.all(16)),child:Text(_busy?'Please wait…':_register?'Create my account':'Sign in'))),
+    if(!_register)TextButton(onPressed:_busy?null:_forgot,child:const Text('Forgot password? Enter your email above, then tap here.')),
     TextButton(onPressed:_busy?null:()=>setState(()=>_register=!_register),child:Text(_register?'Already have an account? Sign in':'New here? Create an account')),
   ]))))));
 }

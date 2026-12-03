@@ -153,7 +153,7 @@ document.addEventListener('eco:authenticated', () => {
   }
 
   document.addEventListener('eco:show-recommendations',event=>{
-    activeId=event.detail.garmentId;selected=null;ideas=null;byId('fabric-reserve').value='10';
+    activeId=event.detail.garmentId;selected=null;ideas=null;byId('fabric-reserve').value=String(window.EcoAuth?.user?.preferences?.fabric_reserve??10);
     document.querySelectorAll('.screen').forEach(node=>node.classList.remove('active-screen'));screen.classList.add('active-screen');screen.querySelector('.screen-content').scrollTop=0;loadIdeas(true);
   });
   byId('btn-product-pdf').addEventListener('click',async()=>{

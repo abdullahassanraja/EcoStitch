@@ -61,6 +61,7 @@ class _PanelsScreenState extends State<PanelsScreen> with SingleTickerProviderSt
   @override
   void initState() {
     super.initState();
+    _useInches=AuthService.instance.user?['preferences']?['units']=='in';
     _shimmerController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1400),
