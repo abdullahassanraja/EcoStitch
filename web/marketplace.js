@@ -26,7 +26,7 @@ document.addEventListener('eco:authenticated',()=>{
       for(const listing of result.items){
         const card=node('article',undefined,'market-card'),open=node('button',undefined,'market-card-open');open.type='button';open.setAttribute('aria-label','View '+listing.title);
         const art=node('div',undefined,'market-card-image');if(listing.photos.length)art.append(image(listing.photos[0],listing.title));else art.append(node('span','✳','market-no-photo'));
-        const meta=node('div',undefined,'market-card-meta');meta.append(node('small',listing.category),node('h2',listing.title),node('strong',money(listing.price_minor)),node('p','Made by '+listing.seller.name));open.append(art,meta);open.onclick=()=>showDetail(listing.id);card.append(open);
+        const meta=node('div',undefined,'market-card-meta');meta.append(node('small',listing.category),node('h2',listing.title),node('strong',money(listing.price_minor)),node('p',listing.available_stock>0?listing.available_stock+' available':'Sold out'),node('p','Made by '+listing.seller.name));open.append(art,meta);open.onclick=()=>showDetail(listing.id);card.append(open);
         if(mine){const row=node('div',undefined,'market-owner-actions');row.append(node('span',listing.status,'market-status '+listing.status));
           const edit=node('button','Edit','account-text-button');edit.type='button';edit.disabled=listing.status==='archived';edit.onclick=()=>openEditor(listing);row.append(edit);
           const state=node('button',listing.status==='archived'?'Restore draft':'Archive','account-text-button');state.type='button';state.onclick=async()=>{state.disabled=true;try{await request('/listings/'+listing.id+'/status','POST',{status:listing.status==='archived'?'draft':'archived',version:listing.version});await load();}catch(error){byId('market-error').textContent=error.message;}finally{state.disabled=false;}};row.append(state);card.append(row);
@@ -49,7 +49,7 @@ document.addEventListener('eco:authenticated',()=>{
     if(saving)return;
     editing=listing||null;files=[];byId('listing-form').reset();byId('listing-form-error').textContent='';clearPreviews();
     byId('listing-editor-title').textContent=listing?'Edit your listing':'Create a listing';
-    if(listing){byId('listing-title').value=listing.title;byId('listing-description').value=listing.description;byId('listing-category').value=listing.category;byId('listing-price').value=(listing.price_minor/100).toFixed(2);listing.photos.forEach(photo=>byId('listing-image-previews').append(image(photo,listing.title)));}
+    if(listing){byId('listing-title').value=listing.title;byId('listing-description').value=listing.description;byId('listing-category').value=listing.category;byId('listing-price').value=(listing.price_minor/100).toFixed(2);byId('listing-stock').value=listing.available_stock;byId('listing-delivery').value=(listing.delivery_fee_minor/100).toFixed(2);listing.photos.forEach(photo=>byId('listing-image-previews').append(image(photo,listing.title)));}
     if(!editor.open)editor.showModal();
   }
   byId('market-create').onclick=()=>openEditor();byId('listing-editor-close').onclick=()=>editor.close();editor.addEventListener('close',clearPreviews);editor.addEventListener('cancel',event=>{if(saving)event.preventDefault();});
@@ -66,7 +66,7 @@ document.addEventListener('eco:authenticated',()=>{
     const status=event.submitter?.value||'draft';if(status==='published'&&!files.length&&!editing?.photos.length){byId('listing-form-error').textContent='Add at least one photo before publishing.';return;}
     saving=true;const snapshot=editing;
     byId('listing-editor-close').disabled=true;byId('listing-save-draft').disabled=byId('listing-publish').disabled=true;
-    try{const payload={title:byId('listing-title').value.trim(),description:byId('listing-description').value.trim(),category:byId('listing-category').value,price_minor:price,status,images:await Promise.all(files.map(readFile))};if(snapshot)payload.version=snapshot.version;
+    try{const payload={title:byId('listing-title').value.trim(),description:byId('listing-description').value.trim(),category:byId('listing-category').value,price_minor:price,available_stock:Number(byId('listing-stock').value),delivery_fee_minor:Math.round(Number(byId('listing-delivery').value)*100),status,images:await Promise.all(files.map(readFile))};if(snapshot)payload.version=snapshot.version;
       await request('/listings'+(snapshot?'/'+snapshot.id:''),snapshot?'PUT':'POST',payload);editor.close();mine=true;seller=null;byId('market-status').value='';page=1;await load();
     }catch(error){byId('listing-form-error').textContent=error.message;}finally{saving=false;byId('listing-editor-close').disabled=false;byId('listing-save-draft').disabled=byId('listing-publish').disabled=false;}
   };
@@ -77,10 +77,71 @@ document.addEventListener('eco:authenticated',()=>{
       const info=node('div',undefined,'market-detail-info');info.append(node('small',listing.category),node('h2',listing.title),node('strong',money(listing.price_minor),'market-detail-price'),node('p',listing.description,'market-description'));
       const sellerButton=node('button','Made by '+listing.seller.name+' ↗','market-seller-button');sellerButton.type='button';sellerButton.onclick=async()=>{try{const profile=await request('/sellers/'+listing.seller.id);seller=profile;mine=false;page=1;byId('market-seller-label').textContent=profile.name+' · '+profile.published_listings+' published piece'+(profile.published_listings===1?'':'s');detail.close();await load();}catch(error){info.append(node('p',error.message));}};
       if(listing.status==='published')info.append(sellerButton);else info.append(node('p','Private '+listing.status+' · only you can view this listing.','market-note'));
-      info.append(node('p','Ordering will be available soon.','market-note'));
+      info.append(node('p',listing.available_stock>0?listing.available_stock+' available':'Sold out','market-note'));
+      info.append(node('p','Delivery: '+money(listing.delivery_fee_minor)+' per order','market-note'));
+      if(!listing.is_owner&&listing.status==='published'){
+        const buy=node('button',listing.available_stock>0?'Order · Cash on delivery':'Sold out','market-button');buy.type='button';buy.disabled=listing.available_stock<1;buy.onclick=()=>{detail.close();openCheckout(listing);};info.append(buy);
+      }
       if(listing.is_owner&&listing.status!=='archived'){const edit=node('button','Edit this listing','market-button');edit.type='button';edit.onclick=()=>{detail.close();openEditor(listing);};info.append(edit);}
       content.append(gallery,info);
     }catch(error){if(detailRequest===detailSerial)content.replaceChildren(node('p',error.message));}
   }
   byId('listing-detail-close').onclick=()=>detail.close();detail.addEventListener('close',()=>{detailSerial++;});
+  const checkout=byId('checkout-dialog'),ordersDialog=byId('orders-dialog'),orderDetail=byId('order-detail-dialog');
+  let checkoutListing=null,checkoutKey='',checkoutPayload=null,placing=false,orderView='purchases',orderPage=1,orderSerial=0;
+  const statusLabel=value=>({pending:'Awaiting seller confirmation',confirmed:'Confirmed',dispatched:'Dispatched',delivered:'Delivered',cancelled:'Cancelled',rejected:'Declined by seller'}[value]||value);
+  const paymentLabel=value=>value==='seller_reported_collected'?'Seller reports COD collected':value==='not_due'?'No payment due':'Cash due on delivery';
+  function openCheckout(listing){
+    checkoutListing=listing;checkoutKey=crypto.randomUUID();checkoutPayload=null;byId('checkout-form').reset();byId('checkout-error').textContent='';
+    byId('checkout-name').value=window.EcoAuth.user.name;byId('checkout-product').textContent=listing.title;byId('checkout-quantity').max=Math.min(99,listing.available_stock);updateTotal();checkout.showModal();
+  }
+  function updateTotal(){if(!checkoutListing)return;const qty=Number(byId('checkout-quantity').value)||1;byId('checkout-summary').replaceChildren(node('p',qty+' × '+money(checkoutListing.price_minor)),node('p','Delivery: '+money(checkoutListing.delivery_fee_minor)),node('strong','Total due on delivery: '+money(qty*checkoutListing.price_minor+checkoutListing.delivery_fee_minor)));}
+  byId('checkout-quantity').oninput=updateTotal;byId('checkout-close').onclick=()=>checkout.close();checkout.addEventListener('cancel',event=>{if(placing)event.preventDefault();});
+  byId('checkout-form').addEventListener('input',()=>{if(checkoutPayload&&!placing){checkoutPayload=null;}});
+  byId('checkout-form').onsubmit=async event=>{
+    event.preventDefault();if(placing||!checkoutListing)return;placing=true;byId('checkout-form').querySelectorAll('input,textarea').forEach(el=>el.disabled=true);byId('checkout-submit').disabled=byId('checkout-close').disabled=true;byId('checkout-error').textContent='';
+    if(!checkoutPayload)checkoutPayload={listing_id:checkoutListing.id,listing_version:checkoutListing.version,quantity:Number(byId('checkout-quantity').value),idempotency_key:checkoutKey,delivery:{full_name:byId('checkout-name').value.trim(),phone:byId('checkout-phone').value.trim(),address:byId('checkout-address').value.trim(),city:byId('checkout-city').value.trim(),postal_code:byId('checkout-postal').value.trim(),country:'Pakistan'}};
+    try{const order=await request('/orders','POST',checkoutPayload);checkout.close();await showOrder(order.id);await load();}
+    catch(error){byId('checkout-error').textContent=error.message;}
+    finally{placing=false;byId('checkout-form').querySelectorAll('input,textarea').forEach(el=>el.disabled=false);byId('checkout-submit').disabled=byId('checkout-close').disabled=false;}
+  };
+  byId('market-orders-tab').onclick=()=>{orderPage=1;loadOrders();ordersDialog.showModal();};byId('orders-close').onclick=()=>ordersDialog.close();
+  byId('orders-purchases').onclick=()=>{orderView='purchases';orderPage=1;loadOrders();};byId('orders-sales').onclick=()=>{orderView='sales';orderPage=1;loadOrders();};
+  byId('orders-status').onchange=()=>{orderPage=1;loadOrders();};byId('orders-prev').onclick=()=>{if(orderPage>1){orderPage--;loadOrders();}};byId('orders-next').onclick=()=>{orderPage++;loadOrders();};
+  async function loadOrders(){
+    const current=++orderSerial;byId('orders-list').replaceChildren(node('p','Loading your orders…'));byId('orders-error').textContent='';byId('orders-prev').disabled=byId('orders-next').disabled=true;
+    byId('orders-purchases').classList.toggle('active',orderView==='purchases');byId('orders-sales').classList.toggle('active',orderView==='sales');
+    const params=new URLSearchParams({view:orderView,page:String(orderPage)});if(byId('orders-status').value)params.set('status',byId('orders-status').value);
+    try{const result=await request('/orders?'+params);if(current!==orderSerial)return;byId('orders-list').replaceChildren();
+      for(const order of result.items){const button=node('button',undefined,'order-list-item');button.type='button';button.append(node('strong',order.product.title),node('span',statusLabel(order.status)),node('small',order.quantity+' item(s) · '+money(order.total_minor)+' · '+(orderView==='sales'?order.buyer.name:order.seller.name)));button.onclick=()=>showOrder(order.id);byId('orders-list').append(button);}
+      if(!result.items.length)byId('orders-list').append(node('p','No orders match this view yet.','market-note'));
+      byId('orders-page').textContent='Page '+orderPage;byId('orders-prev').disabled=orderPage===1;byId('orders-next').disabled=!result.has_more;
+    }catch(error){if(current===orderSerial)byId('orders-error').textContent=error.message;}
+  }
+  async function showOrder(identifier){
+    const content=byId('order-detail-content');content.replaceChildren(node('p','Opening order…'));if(!orderDetail.open)orderDetail.showModal();
+    try{const order=await request('/orders/'+identifier);if(!orderDetail.open)return;content.replaceChildren();content.append(node('p','ORDER '+order.id.slice(0,8),'landing-section-label'),node('h2',order.product.title),node('strong',statusLabel(order.status),'order-state'),node('p',paymentLabel(order.payment_status),'market-note'));
+      if(order.product.photo_url){const img=image({url:order.product.photo_url},order.product.title);img.className='order-product-photo';content.append(img);}
+      content.append(node('p',order.quantity+' × '+money(order.unit_price_minor)+' + delivery '+money(order.delivery_fee_minor)),node('h3','Total: '+money(order.total_minor)),node('p',(order.role==='seller'?'Buyer: '+order.buyer.name:'Seller: '+order.seller.name)));
+      const delivery=node('section',undefined,'order-delivery');delivery.append(node('h3','Delivery details'),node('p',order.delivery.full_name),node('p',order.delivery.phone),node('p',order.delivery.address),node('p',order.delivery.city+' '+order.delivery.postal_code+', '+order.delivery.country));content.append(delivery);
+      if(order.tracking.carrier||order.tracking.reference)content.append(node('p','Dispatch reference: '+[order.tracking.carrier,order.tracking.reference].filter(Boolean).join(' · '),'market-note'));
+      if(order.allowed_actions.length){const form=node('form',undefined,'order-action-form');
+        const carrier=node('input');carrier.placeholder='Courier / carrier (optional)';carrier.maxLength=80;carrier.setAttribute('aria-label','Courier or carrier');
+        const tracking=node('input');tracking.placeholder='Tracking reference (optional)';tracking.maxLength=100;tracking.setAttribute('aria-label','Tracking reference');
+        if(order.allowed_actions.includes('dispatch'))form.append(carrier,tracking);
+        const collected=node('input');collected.type='checkbox';if(order.allowed_actions.includes('deliver')){const label=node('label',' I confirm this order was delivered and COD was collected.');label.prepend(collected);form.append(label);}
+        const error=node('p',undefined,'order-action-error');error.setAttribute('role','alert');
+        const labels={confirm:'Confirm order',reject:'Decline order',cancel:'Cancel order',dispatch:'Mark dispatched',deliver:'Mark delivered & COD collected'};
+        for(const action of order.allowed_actions){const button=node('button',labels[action],'market-button '+(['cancel','reject'].includes(action)?'secondary':''));button.type='submit';button.value=action;form.append(button);}
+        form.append(error);form.onsubmit=async event=>{event.preventDefault();const action=event.submitter.value;if(action==='deliver'&&!collected.checked){error.textContent='Confirm delivery and cash collection before continuing.';return;}
+          const buttons=Array.from(form.querySelectorAll('button'));buttons.forEach(b=>b.disabled=true);
+          try{await request('/orders/'+order.id+'/status','POST',{action,version:order.version,carrier:carrier.value,tracking_reference:tracking.value,cod_collected:collected.checked});await showOrder(order.id);if(ordersDialog.open)await loadOrders();await load();}
+          catch(e){error.textContent=e.message;}finally{buttons.forEach(b=>b.disabled=false);}
+        };content.append(form);
+      }
+      const history=node('ol',undefined,'order-history');for(const event of order.events)history.append(node('li',statusLabel(event.status)+' · '+event.actor_role+' · '+new Date(event.created_at).toLocaleString()));content.append(node('h3','Order history'),history);
+    }catch(error){content.replaceChildren(node('p',error.message));}
+  }
+  byId('order-detail-close').onclick=()=>orderDetail.close();
+
 });

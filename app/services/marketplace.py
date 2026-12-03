@@ -11,6 +11,9 @@ CATEGORIES=('Bag','Accessory','Home','Clothing')
 
 def schema(db):
     db.execute("CREATE TABLE IF NOT EXISTS marketplace_listings (id TEXT PRIMARY KEY,seller_id TEXT NOT NULL REFERENCES users(id),title TEXT NOT NULL,description TEXT NOT NULL,category TEXT NOT NULL,price_minor INTEGER NOT NULL CHECK(price_minor>0),currency TEXT NOT NULL DEFAULT 'PKR',status TEXT NOT NULL,version INTEGER NOT NULL DEFAULT 1,created_at TEXT NOT NULL,updated_at TEXT NOT NULL)")
+    columns={row[1] for row in db.execute('PRAGMA table_info(marketplace_listings)')}
+    if 'available_stock' not in columns:db.execute('ALTER TABLE marketplace_listings ADD COLUMN available_stock INTEGER NOT NULL DEFAULT 1 CHECK(available_stock>=0)')
+    if 'delivery_fee_minor' not in columns:db.execute('ALTER TABLE marketplace_listings ADD COLUMN delivery_fee_minor INTEGER NOT NULL DEFAULT 0 CHECK(delivery_fee_minor>=0)')
     db.execute('CREATE TABLE IF NOT EXISTS marketplace_photos (id TEXT PRIMARY KEY,listing_id TEXT NOT NULL REFERENCES marketplace_listings(id),path TEXT NOT NULL,position INTEGER NOT NULL)')
     db.execute('CREATE INDEX IF NOT EXISTS marketplace_published ON marketplace_listings(status,created_at)')
     db.execute('CREATE INDEX IF NOT EXISTS marketplace_seller ON marketplace_listings(seller_id,status)')
@@ -93,9 +96,9 @@ def save(payload,identifier=None):
             if payload['status']=='published' and photo_count==0:raise ValueError('Add at least one photo before publishing')
             now=local_store.now()
             if creating:
-                db.execute('INSERT INTO marketplace_listings VALUES (?,?,?,?,?,?,?,?,?,?,?)',(identifier,viewer,title,description,payload['category'],payload['price_minor'],'PKR',payload['status'],1,now,now))
+                db.execute('INSERT INTO marketplace_listings (id,seller_id,title,description,category,price_minor,currency,status,version,created_at,updated_at,available_stock,delivery_fee_minor) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',(identifier,viewer,title,description,payload['category'],payload['price_minor'],'PKR',payload['status'],1,now,now,payload['available_stock'] if payload.get('available_stock') is not None else 1,payload['delivery_fee_minor'] if payload.get('delivery_fee_minor') is not None else 0))
             else:
-                db.execute('UPDATE marketplace_listings SET title=?,description=?,category=?,price_minor=?,status=?,version=version+1,updated_at=? WHERE id=?',(title,description,payload['category'],payload['price_minor'],payload['status'],now,identifier))
+                db.execute('UPDATE marketplace_listings SET title=?,description=?,category=?,price_minor=?,status=?,available_stock=?,delivery_fee_minor=?,version=version+1,updated_at=? WHERE id=?',(title,description,payload['category'],payload['price_minor'],payload['status'],payload['available_stock'] if payload.get('available_stock') is not None else existing['available_stock'],payload['delivery_fee_minor'] if payload.get('delivery_fee_minor') is not None else existing['delivery_fee_minor'],now,identifier))
             if stored:
                 db.execute('DELETE FROM marketplace_photos WHERE listing_id=?',(identifier,))
                 db.executemany('INSERT INTO marketplace_photos VALUES (?,?,?,?)',[(pid,identifier,path,index) for pid,path,index in stored])

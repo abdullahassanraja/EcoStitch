@@ -3,7 +3,7 @@
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Listings, browsing, product details, seller collections, owner management | Complete for local web; Flutter build pending |
-| 2 | Orders, stock/reservations, delivery information, cash on delivery and order status | Pending |
+| 2 | Orders, stock/reservations, delivery information, cash on delivery and order status | Implemented; 80 tests pass, final browser and native verification pending |
 | 3 | Admin moderation, reporting, seller controls and release verification | Pending |
 
 ## Phase 1
@@ -65,3 +65,19 @@ checks verified draft creation, photo upload, publish, product detail, seller
 collection, shopper/owner separation, archive and restore-to-draft. No horizontal
 overflow at 320/390/768/1440 px and no browser errors were recorded. The test
 catalogue is stored only under ignored runtime files, never in the live database.
+
+## Phase 2
+
+Stock is reserved atomically at checkout. Prices and photos are snapshotted;
+retries use an idempotency key. Only buyer and seller see delivery details.
+Pending orders can be confirmed/rejected, dispatched and marked delivered by
+the seller. Buyer cancellation and seller rejection restore stock once.
+COD collection is seller-reported; there is no online payment or courier service.
+Twelve additional API tests pass (80 regression tests total). Native compilation
+and final end-to-end browser verification remain pending.
+
+## Phase 3 implementation order
+
+1. Listing reports and authenticated admin access.
+2. Admin review queue with recorded review decisions.
+3. Hide/restore listing controls last. Reports alone never hide listings.

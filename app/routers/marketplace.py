@@ -14,6 +14,8 @@ class ListingInput(BaseModel):
     description:str=Field(min_length=10,max_length=2000)
     category:Category
     price_minor:int=Field(gt=0,le=100_000_000,strict=True)
+    available_stock:int|None=Field(default=None,ge=0,le=10000,strict=True)
+    delivery_fee_minor:int|None=Field(default=None,ge=0,le=100_000_000,strict=True)
     status:Literal['draft','published']='draft'
     images:list[Annotated[str,Field(max_length=8_100_000)]]=Field(default_factory=list,max_length=4)
     version:int|None=Field(default=None,ge=1)
@@ -68,3 +70,63 @@ def media(identifier:str):return FileResponse(invoke(store.photo,identifier),med
 
 @router.get('/sellers/{identifier}')
 def seller(identifier:str):return invoke(store.seller,identifier)
+
+
+class DeliveryAddress(BaseModel):
+    full_name:str=Field(min_length=2,max_length=80)
+    phone:str=Field(min_length=7,max_length=24,pattern=r'^\+?[0-9 ()-]+$')
+    address:str=Field(min_length=10,max_length=300)
+    city:str=Field(min_length=2,max_length=80)
+    postal_code:str=Field(default='',max_length=12,pattern=r'^[A-Za-z0-9 -]*$')
+    country:Literal['Pakistan']='Pakistan'
+
+
+class Checkout(BaseModel):
+    listing_id:str=Field(min_length=1,max_length=80)
+    listing_version:int=Field(ge=1)
+    quantity:int=Field(default=1,ge=1,le=99,strict=True)
+    idempotency_key:str=Field(min_length=16,max_length=100)
+    delivery:DeliveryAddress
+
+
+@router.post('/orders',status_code=201)
+def checkout(payload:Checkout):
+    from app.services.orders import create
+    data=payload.model_dump()
+    data['delivery']={key:' '.join(value.split()) for key,value in data['delivery'].items()}
+    if len(data['delivery']['full_name'])<2 or len(data['delivery']['address'])<10 or len(data['delivery']['city'])<2:
+        raise HTTPException(422,'Enter a complete delivery name, address and city')
+    if not 7<=sum(c.isdigit() for c in data['delivery']['phone'])<=15:raise HTTPException(422,'Enter a valid contact phone number')
+    return invoke(create,data)
+
+
+@router.get('/orders')
+def my_orders(view:Literal['purchases','sales']='purchases',status:Literal['pending','confirmed','dispatched','delivered','cancelled','rejected']|None=None,page:int=Query(default=1,ge=1),page_size:int=Query(default=12,ge=1,le=24)):
+    from app.services.orders import orders
+    return invoke(orders,view,status,page,page_size)
+
+
+@router.get('/orders/{identifier}')
+def order_detail(identifier:str):
+    from app.services.orders import get_order
+    return invoke(get_order,identifier)
+
+
+class OrderAction(BaseModel):
+    action:Literal['confirm','reject','cancel','dispatch','deliver']
+    version:int=Field(ge=1)
+    carrier:str=Field(default='',max_length=80)
+    tracking_reference:str=Field(default='',max_length=100)
+    cod_collected:bool=False
+
+
+@router.post('/orders/{identifier}/status')
+def order_action(identifier:str,payload:OrderAction):
+    from app.services.orders import transition
+    return invoke(transition,identifier,payload.model_dump())
+
+
+@router.get('/orders/{identifier}/photo')
+def order_photo(identifier:str):
+    from app.services.orders import photo
+    return FileResponse(invoke(photo,identifier),media_type='image/jpeg')

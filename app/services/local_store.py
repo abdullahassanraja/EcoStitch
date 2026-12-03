@@ -35,10 +35,12 @@ def connection():
         schema(db)
         from app.services.marketplace import schema as marketplace_schema
         marketplace_schema(db)
+        from app.services.orders import schema as orders_schema
+        orders_schema(db)
         from app.services.green_meter import DEFAULT_WEIGHTS
         db.executemany('INSERT OR IGNORE INTO garment_weights VALUES (?,?)', DEFAULT_WEIGHTS.items())
         db.commit()
-        db.execute('PRAGMA user_version=6')
+        db.execute('PRAGMA user_version=7')
         yield db
         db.commit()
     except Exception:

@@ -1,3 +1,4 @@
+import '../widgets/brand_logo.dart';
 import '../services/auth_service.dart';
 import '../services/impact_service.dart';
 import 'dart:convert';
@@ -125,39 +126,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ],
         ),
-        // Brand Mark (leaf/needle circular badge) + "EcoStitch" in Fraunces
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: AppTheme.greenDeep,
-                boxShadow: [
-                  BoxShadow(
-                    color: AppTheme.greenDeep.withOpacity(0.2),
-                    offset: const Offset(0, 2),
-                    blurRadius: 6,
-                  ),
-                ],
-              ),
-              child: const Center(
-                child: Icon(
-                  Icons.eco_rounded,
-                  size: 18,
-                  color: AppTheme.cream,
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Text(
-              'EcoStitch',
-              style: AppTheme.brandWordmark(color: AppTheme.greenDeep),
-            ),
-          ],
-        ),
+        const BrandLogo(width:110),
       ],
     );
   }

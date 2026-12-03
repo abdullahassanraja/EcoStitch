@@ -1,3 +1,4 @@
+import '../widgets/brand_logo.dart';
 import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 
@@ -24,7 +25,7 @@ class _AuthScreenState extends State<AuthScreen> {
   }
   @override
   Widget build(BuildContext context)=>Scaffold(backgroundColor:const Color(0xFFF7F6EF),body:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:460),child:SingleChildScrollView(padding:const EdgeInsets.all(28),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-    const Text('Ec✳Stitch',style:TextStyle(fontSize:27,color:Color(0xFF193E30))),
+    const BrandLogo(),
     const SizedBox(height:32),const Text('Your clothes.\nA second chance.',style:TextStyle(fontSize:43,height:1.05,fontWeight:FontWeight.w800,color:Color(0xFF193E30))),
     const SizedBox(height:18),const Text('Turn the clothes you love into something you’ll love again. Sign in for your own projects and Green Meter.'),
     const SizedBox(height:28),Text(_register?'A fresh beginning.':'Welcome back.',style:const TextStyle(fontSize:25,fontWeight:FontWeight.w700)),

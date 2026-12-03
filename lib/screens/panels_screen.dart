@@ -1,3 +1,4 @@
+import '../widgets/brand_logo.dart';
 import '../services/auth_service.dart';
 import 'recommendations_screen.dart';
 import 'package:pdf/pdf.dart';
@@ -193,7 +194,7 @@ class _PanelsScreenState extends State<PanelsScreen> with SingleTickerProviderSt
           const Text('Preview and download your sewing pattern.', style: TextStyle(color: Color(0xFF697386))),
           const SizedBox(height: 18),
           Container(padding: const EdgeInsets.all(16), decoration: BoxDecoration(border: Border.all(color: const Color(0xFFE4E7EC)), borderRadius: BorderRadius.circular(14)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('Ec*Stitch', style: TextStyle(color: Color(0xFF123E2D), fontSize: 18)),
+            const BrandLogo(width:110),
             Text('$_garmentDisplayName Pattern', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 19)),
             Text('Size ${widget.sizeLabel}  |  ${_letterPaper ? "Letter" : "A4"}  |  ${_panels.length} panels'),
             SizedBox(height: MediaQuery.of(context).size.height * .32, child: CustomPaint(size: Size.infinite, painter: PanelDiagramPainter(panels: _panels, useInches: _useInches, outlineOnly: true))),
