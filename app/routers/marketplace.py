@@ -130,3 +130,45 @@ def order_action(identifier:str,payload:OrderAction):
 def order_photo(identifier:str):
     from app.services.orders import photo
     return FileResponse(invoke(photo,identifier),media_type='image/jpeg')
+
+
+class ListingReport(BaseModel):
+    reason:Literal['misleading','prohibited','harassment','other']
+    details:str=Field(default='',max_length=1000)
+
+
+@router.post('/listings/{identifier}/reports',status_code=201)
+def report_listing(identifier:str,payload:ListingReport):
+    from app.services import moderation
+    return invoke(moderation.create,identifier,payload.reason,payload.details)
+
+
+def admin_invoke(action,*args):
+    try:return action(*args)
+    except PermissionError as exc:raise HTTPException(403,str(exc)) from exc
+    except LookupError as exc:raise HTTPException(404,str(exc)) from exc
+    except ValueError as exc:raise HTTPException(409,str(exc)) from exc
+
+
+@router.get('/moderation/access')
+def moderation_access():
+    from app.services import moderation
+    return {'is_admin':moderation.is_admin()}
+
+
+@router.get('/moderation/reports')
+def reports(status:Literal['open','reviewed','dismissed']='open',page:int=Query(default=1,ge=1)):
+    from app.services import moderation
+    return admin_invoke(moderation.queue,status,page)
+
+
+class ReportReview(BaseModel):
+    status:Literal['reviewed','dismissed']
+    note:str=Field(min_length=3,max_length=1000)
+    version:int=Field(ge=1)
+
+
+@router.post('/moderation/reports/{identifier}/review')
+def review_report(identifier:str,payload:ReportReview):
+    from app.services import moderation
+    return admin_invoke(moderation.review,identifier,payload.status,payload.note,payload.version)

@@ -83,6 +83,7 @@ document.addEventListener('eco:authenticated',()=>{
         const buy=node('button',listing.available_stock>0?'Order · Cash on delivery':'Sold out','market-button');buy.type='button';buy.disabled=listing.available_stock<1;buy.onclick=()=>{detail.close();openCheckout(listing);};info.append(buy);
       }
       if(listing.is_owner&&listing.status!=='archived'){const edit=node('button','Edit this listing','market-button');edit.type='button';edit.onclick=()=>{detail.close();openEditor(listing);};info.append(edit);}
+      if(!listing.is_owner&&listing.status==='published'){const report=node('button','Report listing','account-text-button');report.type='button';report.onclick=()=>openReport(listing);info.append(report);}
       content.append(gallery,info);
     }catch(error){if(detailRequest===detailSerial)content.replaceChildren(node('p',error.message));}
   }
@@ -144,4 +145,21 @@ document.addEventListener('eco:authenticated',()=>{
   }
   byId('order-detail-close').onclick=()=>orderDetail.close();
 
+
+  function modal(title){const d=node('dialog',undefined,'market-dialog');const close=node('button','Close','market-button secondary');close.type='button';close.onclick=()=>d.close();d.append(close,node('h2',title));d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal();return d;}
+  function openReport(listing){
+    const d=modal('Report '+listing.title),form=node('form'),label=node('label','Reason'),reason=node('select');
+    [['misleading','Misleading listing'],['prohibited','Prohibited content'],['harassment','Harassment'],['other','Other']].forEach(([v,t])=>{const o=node('option',t);o.value=v;reason.append(o);});label.append(reason);
+    const detailLabel=node('label','Details (optional)'),details=node('textarea');details.maxLength=1000;detailLabel.append(details);
+    const message=node('p');message.setAttribute('role','status');const send=node('button','Send report','market-button');send.type='submit';form.append(label,detailLabel,message,send);d.append(form);
+    form.onsubmit=async e=>{e.preventDefault();send.disabled=true;try{const result=await request('/listings/'+listing.id+'/reports','POST',{reason:reason.value,details:details.value});form.replaceChildren(node('p',result.message));}catch(error){message.textContent=error.message;send.disabled=false;}};
+  }
+  async function openReviewQueue(){
+    const d=modal('Listing reports'),filter=node('select'),list=node('div'),message=node('p'),nav=node('div'),prev=node('button','Previous','market-button secondary'),next=node('button','Next','market-button secondary');let reportPage=1;
+    filter.setAttribute('aria-label','Report status');['open','reviewed','dismissed'].forEach(v=>{const o=node('option',v);o.value=v;filter.append(o);});nav.append(prev,next);d.append(filter,message,list,nav);
+    async function refresh(){prev.disabled=next.disabled=true;list.replaceChildren();message.textContent='Loading reports…';try{const result=await request('/moderation/reports?status='+filter.value+'&page='+reportPage);message.textContent=result.total+' reports · Page '+reportPage;for(const report of result.items){const card=node('section',undefined,'order-delivery');card.append(node('h3',report.title_snapshot),node('p',report.reason),node('p',report.details),node('small',report.created_at));const view=node('button','View listing','account-text-button');view.onclick=()=>showDetail(report.listing_id);card.append(view);
+      if(report.status==='open'){const f=node('form'),label=node('label','Review note'),note=node('textarea'),decision=node('select'),submit=node('button','Save review','market-button'),error=node('p');note.required=true;note.minLength=3;note.maxLength=1000;label.append(note);decision.setAttribute('aria-label','Review decision');[['reviewed','Reviewed — follow-up needed'],['dismissed','Dismiss report']].forEach(([v,t])=>{const o=node('option',t);o.value=v;decision.append(o);});submit.type='submit';f.append(label,decision,error,submit);f.onsubmit=async e=>{e.preventDefault();submit.disabled=true;try{await request('/moderation/reports/'+report.id+'/review','POST',{status:decision.value,note:note.value,version:report.version});await refresh();}catch(ex){error.textContent=ex.message;submit.disabled=false;}};card.append(f);}else card.append(node('p',report.review_note));list.append(card);}prev.disabled=reportPage===1;next.disabled=!result.has_more;}catch(error){message.textContent=error.message;}}
+    filter.onchange=()=>{reportPage=1;refresh();};prev.onclick=()=>{reportPage--;refresh();};next.onclick=()=>{reportPage++;refresh();};refresh();
+  }
+  request('/moderation/access').then(access=>{if(access.is_admin){const button=node('button','Review reports','market-button secondary');button.type='button';button.onclick=openReviewQueue;byId('market-orders-tab').parentElement.append(button);}}).catch(()=>{});
 });

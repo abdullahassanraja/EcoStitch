@@ -81,3 +81,30 @@ and final end-to-end browser verification remain pending.
 1. Listing reports and authenticated admin access.
 2. Admin review queue with recorded review decisions.
 3. Hide/restore listing controls last. Reports alone never hide listings.
+
+## Reports and review queue (Phase 3, first steps)
+
+Web product details offer Report listing for another seller's published piece.
+Reasons: misleading, prohibited content, harassment, other. Optional text is
+limited to 1000 characters. One report per user/listing and 20 reports per day.
+Reports never change listing visibility.
+
+Admin access is denied by default. Set ECOSTITCH_ADMIN_USER_IDS in the local
+.env to comma-separated existing account UUIDs, then restart the API. The local
+database operator can obtain IDs from the users table. Never commit real IDs.
+No signup, profile or browser request can assign this role. Review reports
+appears only for admins; API access checks are independent of button visibility.
+Reporter IDs/emails are excluded from the queue. Sellers cannot access reports.
+
+Admins mark an open report reviewed (follow-up needed) or dismissed with a
+required note. Reviewer ID/time are stored; version checks prevent clobbering
+another review. Closed decisions cannot be overwritten. Hide/restore controls
+will be implemented last. Native moderation screens are still pending.
+
+API: POST /marketplace/listings/{id}/reports; GET /marketplace/moderation/access;
+GET /marketplace/moderation/reports (status/page); POST
+/marketplace/moderation/reports/{id}/review (status/note/version).
+
+Reports/review verification: all 85 API regression tests pass, including five
+moderation tests. JavaScript syntax check passes. Browser interaction verification
+and native moderation screens remain pending.
