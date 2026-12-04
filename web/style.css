@@ -3061,3 +3061,5 @@ body.signed-in #account-bar { flex-shrink:0; }
 
 #account-bar #account-name { color:#f1f4eb; }
 #account-bar::after { inset:0; }
+
+@media(max-width:600px) { .hero-campaign-image { object-position:90% center; } }
