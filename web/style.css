@@ -2993,3 +2993,11 @@ html { overflow-x:clip; }
 .landing-hero-stage .landing-login:hover { background:#e0ff66; color:#10160a; border-color:#e0ff66; }
 .landing-hero-stage .landing-nav :is(a,button):focus-visible { outline-color:#ccff00; }
 @supports not (backdrop-filter:blur(1px)) { .landing-hero-stage .landing-nav { background:rgba(12,17,14,.94); } }
+
+/* Compact floating glass capsule. */
+.landing-hero-stage .landing-nav { width:calc(100% - 96px); max-width:860px; padding:12px 20px; border-radius:999px; background:linear-gradient(120deg,#ffffff22,#ffffff0a 45%,#ffffff1c),rgba(20,28,23,.24); border:1px solid #ffffff54; box-shadow:0 10px 35px #00000026,inset 0 1px 0 #ffffff70,inset 0 -1px 0 #ffffff12; backdrop-filter:blur(38px) saturate(175%); -webkit-backdrop-filter:blur(38px) saturate(175%); }
+.landing-hero-stage .hero-glass-logo { width:128px; }
+.landing-hero-stage .landing-nav-links { gap:28px; font-size:11px; }
+.landing-hero-stage .landing-login { padding:10px 17px; }
+@media(max-width:600px) { .landing-hero-stage .landing-nav { width:calc(100% - 48px); max-width:400px; padding:10px 15px; border-radius:999px; margin-top:18px; }.landing-hero-stage .hero-glass-logo { width:108px; }.landing-hero-stage .landing-login { padding:9px 14px; } }
+@supports not (backdrop-filter:blur(1px)) { .landing-hero-stage .landing-nav { background:rgba(24,34,28,.9); } }
