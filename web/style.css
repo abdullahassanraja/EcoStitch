@@ -2983,3 +2983,13 @@ html { overflow-x:clip; }
 @supports not (backdrop-filter:blur(1px)) { .landing-hero-stage .landing-nav { background:rgba(248,250,244,.94); } }
 @media(max-width:600px) { .landing-hero-stage .landing-nav { width:calc(100% - 28px); margin-top:14px; padding:12px 16px; border-radius:20px; }.landing-hero-stage .hero-glass-logo { width:116px; }.landing-hero-stage .landing-login { padding:10px 15px; }.green-meter-empty .hero-stat-number { font-size:35px; } }
 @media(max-width:360px) { .green-meter-empty .hero-stat-number { font-size:29px; }.landing-hero-stage .hero-glass-logo { width:104px; } }
+
+/* Smoked glass header: stronger translucency and luminous brand contrast. */
+.landing-hero-stage .landing-nav { background:rgba(12,17,14,.58); border-color:rgba(255,255,255,.24); box-shadow:0 12px 36px #00000032,inset 0 1px 0 #ffffff1f; backdrop-filter:blur(28px) saturate(155%); -webkit-backdrop-filter:blur(28px) saturate(155%); }
+.landing-hero-stage .hero-glass-logo { filter:none; }
+.landing-hero-stage .landing-nav-links { color:#f0f4e9; }
+.landing-hero-stage .landing-nav-links a:hover { color:#ccff00; }
+.landing-hero-stage .landing-login { background:#ccff00; color:#10160a; border-color:#ccff00; }
+.landing-hero-stage .landing-login:hover { background:#e0ff66; color:#10160a; border-color:#e0ff66; }
+.landing-hero-stage .landing-nav :is(a,button):focus-visible { outline-color:#ccff00; }
+@supports not (backdrop-filter:blur(1px)) { .landing-hero-stage .landing-nav { background:rgba(12,17,14,.94); } }
