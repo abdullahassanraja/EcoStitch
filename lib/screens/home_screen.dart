@@ -149,9 +149,9 @@ class _HomeScreenState extends State<HomeScreen> {
           Container(padding:const EdgeInsets.symmetric(horizontal:12,vertical:7),decoration:BoxDecoration(color:const Color(0xFF101610),borderRadius:BorderRadius.circular(24)),child:const Text('Completed upcycles',style:TextStyle(color:Colors.white,fontSize:10,fontWeight:FontWeight.w700))),
         ]),
         const SizedBox(height:18),
-        Text('${total?.toStringAsFixed(2)??'—'} kg',style:const TextStyle(fontSize:48,fontWeight:FontWeight.w800,letterSpacing:-2)),
+        Text(total!=null&&total.toStringAsFixed(2)=='0.00'?'Start greener.':'${total?.toStringAsFixed(2)??'—'} kg',style:const TextStyle(fontSize:40,fontWeight:FontWeight.w800,letterSpacing:-2)),
         const SizedBox(height:8),
-        Text(count==0?'Finish an upcycle to start tracking clothing waste diverted.':'$count completed upcycles. Impact uses estimated or reported garment weights.',style:const TextStyle(fontSize:13,height:1.5)),
+        Text(count==0?'Help make the world greener. Give one garment a second life and watch your contribution grow.':'$count completed upcycles. Impact uses estimated or reported garment weights.',style:const TextStyle(fontSize:13,height:1.5)),
         const SizedBox(height:18),const DashedDivider(color:Color(0xFF7C9F16)),
       ]),
     ));
@@ -163,7 +163,7 @@ class _HomeScreenState extends State<HomeScreen> {
       await showModalBottomSheet<void>(context:context,isScrollControlled:true,builder:(sheetContext)=>SafeArea(child:SingleChildScrollView(padding:const EdgeInsets.all(24),child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.start,children:[
         Text('${(data['total_kg'] as num).toStringAsFixed(2)} kg clothing waste diverted',style:const TextStyle(fontSize:24,fontWeight:FontWeight.w800)),
         const SizedBox(height:12),const Text('Only completed upcycles count. Default weights are project estimates; a reported garment weight overrides them.'),
-        if((data['events'] as List).isEmpty)const Padding(padding:EdgeInsets.only(top:20),child:Text('No completed upcycles yet.')),
+        if((data['events'] as List).isEmpty)const Padding(padding:EdgeInsets.only(top:20),child:Text('Your greener chapter starts with one garment. Complete your first upcycle to see your contribution here.')),
         ...(data['events'] as List).map((event)=>ListTile(contentPadding:EdgeInsets.zero,title:Text(event['product_name'] as String),subtitle:Text('${event['weight_kg']} kg • ${event['weight_basis']=='seeded_estimate'?'Default estimate':'Reported weight'}'),trailing:TextButton(onPressed:()async{await ImpactService.undo(event['garment_id'] as String);if(sheetContext.mounted)Navigator.pop(sheetContext);await _loadProjects();},child:const Text('Undo')))),
       ]))));
     }catch(error){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(error.toString())));}

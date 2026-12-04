@@ -48,3 +48,14 @@ Final CTA: Give my garment a second life.
 
 Visual check: desktop hero, mobile FAQ, 390/320 px overflow checks; contribution
 FAQ expanded successfully. JavaScript syntax and git diff checks pass.
+
+## Glass header and encouraging Green Meter
+
+Landing navigation uses a centered frosted-glass capsule with a black-filtered
+transparent logo and dark sign-in button. Desktop and 390px mobile appearance
+verified; no overflow. At a displayed 0.00 kg, the web card shows Start greener.
+and an invitation to complete a first upcycle. Positive totals retain kilogram
+values and normal impact labels. Both states were checked against the actual
+refreshGreen renderer. Flutter source receives the same invitation; native
+compilation remains pending. Recorded weights and Green Meter calculations are
+unchanged.

@@ -20,13 +20,16 @@ document.addEventListener('eco:authenticated', () => {
     const card=byId('hero-impact-card');
     try {
       summary=await request('/local/green-meter');
-      card.querySelector('.hero-stat-number').textContent=`${summary.total_kg.toFixed(2)} kg`;
-      card.querySelector('.impact-pill-badge span').textContent=summary.estimated_events?'Estimated impact':'Completed upcycles';
-      card.querySelector('.hero-stat-subtitle').textContent=summary.completed_upcycles
+      const empty=summary.total_kg.toFixed(2)==='0.00';
+      card.classList.toggle('green-meter-empty',empty);
+      card.querySelector('.hero-stat-number').textContent=empty?'Start greener.':`${summary.total_kg.toFixed(2)} kg`;
+      card.querySelector('.impact-pill-badge span').textContent=empty?'Your first chapter':summary.estimated_events?'Estimated impact':'Completed upcycles';
+      card.querySelector('.hero-stat-subtitle').textContent=!empty&&summary.completed_upcycles
         ? `${summary.completed_upcycles} completed upcycle${summary.completed_upcycles===1?'':'s'}. Clothing waste diverted, based on ${summary.estimated_events?'estimated and reported':'reported'} garment weights.`
-        : 'Finish an upcycle to start tracking clothing waste diverted.';
+        : 'Help make the world greener. Give one garment a second life and watch your contribution grow.';
       return summary;
     } catch (error) {
+      card.classList.remove('green-meter-empty');
       card.querySelector('.hero-stat-number').textContent='— kg';
       card.querySelector('.hero-stat-subtitle').textContent='Green Meter unavailable. Open this card to retry.';
       throw error;
@@ -43,7 +46,7 @@ document.addEventListener('eco:authenticated', () => {
       const count=document.createElement('span');count.textContent=`Clothing waste diverted • ${data.completed_upcycles} completed upcycles`;
       total.append(mass,count);content.append(total);
       const method=document.createElement('p');method.textContent='Only completed upcycles count. Default garment weights are project estimates; enter your own weighed value when completing a project.';content.append(method);
-      if(!data.events.length){const empty=document.createElement('p');empty.textContent='Your completed projects will appear here.';content.append(empty);}
+      if(!data.events.length){const empty=document.createElement('p');empty.textContent='Your greener chapter starts with one garment. Complete your first upcycle to see your contribution here.';content.append(empty);}
       for(const event of data.events){
         const row=document.createElement('div');row.className='green-event';
         const info=document.createElement('div');const title=document.createElement('strong');title.textContent=event.product_name;

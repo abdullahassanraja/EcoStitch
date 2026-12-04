@@ -2970,3 +2970,16 @@ html { overflow-x:clip; }
 .future-question-list details p { font-size:12px; line-height:1.9; color:#59634f; padding:0 24px 22px 0; }
 .future-question-list summary:focus-visible { outline:2px solid #86a800; outline-offset:4px; }
 @media(max-width:700px) { .future-questions { grid-template-columns:1fr; padding:42px 22px; gap:28px; }.future-questions h2 { font-size:39px; }.future-question-list summary { font-size:12px; }.future-final h2 em { font-size:1.05em; } }
+
+/* A floating glass navigation capsule, with a dark transparent wordmark. */
+.landing-hero-stage .landing-nav { width:calc(100% - 64px); max-width:1100px; margin:22px auto 0; padding:15px 24px; border:1px solid #ffffffa6; border-radius:24px; background:rgba(248,250,244,.74); box-shadow:0 8px 32px #0b160e1a,inset 0 1px 0 #ffffffb3; backdrop-filter:blur(24px) saturate(150%); -webkit-backdrop-filter:blur(24px) saturate(150%); }
+.landing-hero-stage .hero-glass-logo { filter:brightness(0); width:142px; }
+.landing-hero-stage .landing-nav-links { color:#151b12; }.landing-hero-stage .landing-nav-links a:hover { color:#43591b; }
+.landing-hero-stage .landing-login { background:#151b12; color:#f8faf2; border-color:#151b12; padding:11px 19px; }
+.landing-hero-stage .landing-login:hover { background:#ccff00; color:#151b12; border-color:#a2c800; }
+.landing-hero-stage .landing-nav :is(a,button):focus-visible { outline:2px solid #314315; outline-offset:5px; }
+.green-meter-empty .hero-stat-number { font-size:clamp(30px,3.8vw,46px); letter-spacing:-1.5px; line-height:1.12; }
+.green-meter-empty .hero-stat-row { align-items:center; gap:16px; }.green-meter-empty .hero-stat-subtitle { max-width:370px; }
+@supports not (backdrop-filter:blur(1px)) { .landing-hero-stage .landing-nav { background:rgba(248,250,244,.94); } }
+@media(max-width:600px) { .landing-hero-stage .landing-nav { width:calc(100% - 28px); margin-top:14px; padding:12px 16px; border-radius:20px; }.landing-hero-stage .hero-glass-logo { width:116px; }.landing-hero-stage .landing-login { padding:10px 15px; }.green-meter-empty .hero-stat-number { font-size:35px; } }
+@media(max-width:360px) { .green-meter-empty .hero-stat-number { font-size:29px; }.landing-hero-stage .hero-glass-logo { width:104px; } }
