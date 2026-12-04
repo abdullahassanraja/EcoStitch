@@ -59,3 +59,18 @@ values and normal impact labels. Both states were checked against the actual
 refreshGreen renderer. Flutter source receives the same invitation; native
 compilation remains pending. Recorded weights and Green Meter calculations are
 unchanged.
+
+## Motion and matching dashboard header
+
+Added progressive IntersectionObserver reveals (one-time, staggered), hero entry
+and image settling, native smooth anchor navigation, animated conic edge tracing
+on glass headers and the process workbench, a slow studio scan and button hover
+feedback. Scrolling is native; no wheel/touch interception. Reduced-motion CSS
+and preference-change handling disable decorative movement and show all content.
+No-JavaScript content remains visible. Dashboard account controls now share a
+centered glass capsule with the landing header.
+
+Browser checks confirmed anchor navigation, visible revealed process content,
+edge animation registration, no landing overflow and mobile account header
+appearance. Account-name contrast was corrected after inspection. Light/dark
+dashboard theme is a separate next step and has not been implemented.
