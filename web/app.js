@@ -273,8 +273,8 @@ document.addEventListener('eco:authenticated', () => {
   // Bottom Navigation Bar tabs
   navItems.forEach(item => {
     item.addEventListener('click', () => {
-      navItems.forEach(nav => nav.classList.remove('active'));
-      item.classList.add('active');
+      navItems.forEach(nav => {nav.classList.remove('active');nav.removeAttribute('aria-current');});
+      item.classList.add('active');item.setAttribute('aria-current','page');
     });
   });
 

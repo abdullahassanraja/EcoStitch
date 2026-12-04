@@ -294,76 +294,16 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildBottomNavigationBar() {
-    final navItems = [
-      {'icon': Icons.home_outlined, 'activeIcon': Icons.home_rounded, 'label': 'Home'},
-      {'icon': Icons.content_cut_outlined, 'activeIcon': Icons.content_cut_rounded, 'label': 'Projects'},
-      {'icon': Icons.storefront_outlined, 'activeIcon': Icons.storefront_rounded, 'label': 'Marketplace'},
-      {'icon': Icons.person_outline_rounded, 'activeIcon': Icons.person_rounded, 'label': 'Profile'},
-    ];
-
-    return Container(
-      decoration: BoxDecoration(
-        color: AppTheme.cream,
-        border: Border(
-          top: BorderSide(
-            color: AppTheme.greenSoft.withOpacity(0.2),
-            width: 1,
-          ),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.04),
-            offset: const Offset(0, -3),
-            blurRadius: 10,
-          ),
-        ],
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: List.generate(navItems.length, (index) {
-              final isSelected = _selectedNavIndex == index;
-              final item = navItems[index];
-              return InkWell(
-                onTap: () {
-                  if(index==3){context.push('/profile');return;}
-                  if(index==2){context.push('/marketplace');return;}
-                  setState(() {
-                    _selectedNavIndex = index;
-                  });
-                },
-                borderRadius: BorderRadius.circular(12),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        isSelected ? (item['activeIcon'] as IconData) : (item['icon'] as IconData),
-                        size: 22,
-                        color: isSelected ? AppTheme.greenDeep : AppTheme.inkSoft,
-                      ),
-                      const SizedBox(height: 3),
-                      Text(
-                        item['label'] as String,
-                        style: AppTheme.bodySmall(
-                          color: isSelected ? AppTheme.greenDeep : AppTheme.inkSoft,
-                        ).copyWith(
-                          fontSize: 10.5,
-                          fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              );
-            }),
-          ),
-        ),
-      ),
-    );
+    final items=[(Icons.home_outlined,'Home'),(Icons.content_cut_outlined,'Projects'),(Icons.storefront_outlined,'Marketplace'),(Icons.person_outline_rounded,'Profile')];
+    return SafeArea(top:false,child:Padding(padding:const EdgeInsets.fromLTRB(18,8,18,18),child:Center(heightFactor:1,child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:420),child:Container(
+      height:60,padding:const EdgeInsets.all(7),decoration:BoxDecoration(color:const Color(0xFF20211F),borderRadius:BorderRadius.circular(100),boxShadow:const [BoxShadow(color:Color(0x2610150C),blurRadius:28,offset:Offset(0,12))]),
+      child:Row(children:List.generate(items.length,(index){
+        final selected=_selectedNavIndex==index;final item=items[index];
+        return Expanded(flex:selected?27:10,child:Semantics(button:true,selected:selected,label:item.$2,child:Tooltip(message:item.$2,child:Material(color:selected?const Color(0xFFCCFF00):Colors.transparent,borderRadius:BorderRadius.circular(100),child:InkWell(
+          borderRadius:BorderRadius.circular(100),onTap:(){if(index==3){context.push('/profile');return;}if(index==2){context.push('/marketplace');return;}setState(()=>_selectedNavIndex=index);},
+          child:Padding(padding:const EdgeInsets.symmetric(horizontal:6),child:Row(mainAxisAlignment:MainAxisAlignment.center,children:[Icon(item.$1,size:23,color:selected?const Color(0xFF14190D):const Color(0xFFC4C8BF)),if(selected)...[const SizedBox(width:7),Flexible(child:Text(item.$2,maxLines:1,style:const TextStyle(fontSize:12,fontWeight:FontWeight.w700,color:Color(0xFF14190D))))]])),
+        )))));
+      })),
+    )))));
   }
 }

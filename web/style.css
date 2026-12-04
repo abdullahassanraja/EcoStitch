@@ -3001,3 +3001,27 @@ html { overflow-x:clip; }
 .landing-hero-stage .landing-login { padding:10px 17px; }
 @media(max-width:600px) { .landing-hero-stage .landing-nav { width:calc(100% - 48px); max-width:400px; padding:10px 15px; border-radius:999px; margin-top:18px; }.landing-hero-stage .hero-glass-logo { width:108px; }.landing-hero-stage .landing-login { padding:9px 14px; } }
 @supports not (backdrop-filter:blur(1px)) { .landing-hero-stage .landing-nav { background:rgba(24,34,28,.9); } }
+
+/* Floating dashboard dock, inspired by the selected-tab capsule reference. */
+#home-screen .bottom-nav-bar { left:50%; right:auto; bottom:max(18px,env(safe-area-inset-bottom)); transform:translateX(-50%); width:calc(100% - 36px); max-width:490px; height:76px; box-sizing:border-box; display:flex; gap:6px; padding:9px; border:1px solid #ffffff10; border-radius:999px; background:#20211f; box-shadow:0 16px 32px #10150c26; backdrop-filter:none; -webkit-backdrop-filter:none; }
+#home-screen .bottom-nav-bar .nav-item { flex:1; min-width:0; height:100%; padding:0 10px; border-radius:999px; flex-direction:row; justify-content:center; gap:0; color:#c4c8bf; transition:background .22s,color .22s,flex .25s; font:700 14px var(--font-main); }
+#home-screen .bottom-nav-bar .nav-item svg { width:25px; height:25px; flex-shrink:0; stroke-width:1.9; }
+#home-screen .bottom-nav-bar .nav-item>span { display:none; white-space:nowrap; }
+#home-screen .bottom-nav-bar .nav-item.active { flex:2.7; color:#14190d; background:#ccff00; gap:10px; }
+#home-screen .bottom-nav-bar .nav-item.active>span { display:block; }
+#home-screen .bottom-nav-bar .nav-item.active svg { stroke:#14190d; stroke-width:2.1; }
+#home-screen .bottom-nav-bar .nav-item:not(.active):hover { background:#ffffff12; color:#fff; }
+#home-screen .bottom-nav-bar .nav-item:focus-visible { outline:2px solid #ccff00; outline-offset:3px; }
+#home-screen .bottom-nav-bar .nav-item.active:focus-visible { outline-color:#fff; }
+#home-screen .screen-content { padding-bottom:122px; }
+@media(max-width:600px) { #home-screen .bottom-nav-bar { height:68px; padding:8px; gap:3px; } #home-screen .bottom-nav-bar .nav-item { padding:0 7px; font-size:12px; } #home-screen .bottom-nav-bar .nav-item.active { gap:7px; } #home-screen .bottom-nav-bar .nav-item svg { width:23px; height:23px; } }
+@media(max-width:360px) { #home-screen .bottom-nav-bar { width:calc(100% - 24px); } #home-screen .bottom-nav-bar .nav-item { font-size:11px; padding:0 5px; } }
+@media(prefers-reduced-motion:reduce) { #home-screen .bottom-nav-bar .nav-item { transition:none; } }
+
+/* Smaller dock, preserving comfortable touch targets. */
+#home-screen .bottom-nav-bar { max-width:420px; height:64px; padding:7px; bottom:max(16px,env(safe-area-inset-bottom)); }
+#home-screen .bottom-nav-bar .nav-item { font-size:12px; }
+#home-screen .bottom-nav-bar .nav-item svg { width:22px; height:22px; }
+@media(max-width:600px) { #home-screen .bottom-nav-bar { width:calc(100% - 48px); max-width:360px; height:60px; padding:7px; }.bottom-nav-bar .nav-item.active { gap:6px; } }
+#home-screen .green-meter-empty .hero-stat-number { font-size:clamp(28px,3.8vw,44px); letter-spacing:-1.4px; }
+@media(max-width:600px) { #home-screen .green-meter-empty .hero-stat-number { font-size:30px; } }
