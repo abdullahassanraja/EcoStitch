@@ -31,3 +31,20 @@ Browser verification: desktop impact/process/closing sections inspected visually
 390 px mobile process inspected visually; 390/320 px page and section overflow
 checks pass. Preview tabs switch the displayed visual and title correctly.
 No browser errors recorded. JavaScript syntax and git diff checks pass.
+
+## Value-formula copy
+
+Dream outcome: make a new favourite from clothes already owned, and keep fabric
+in use. Perceived likelihood: explain the photo/type/size-to-ideas-to-PDF flow,
+with clear answers about fabric estimates and sewing requirements. Time/effort:
+make the first step concrete (one garment/photo), and replace vague navigation
+with personal action labels. No guaranteed outcomes, unsupported time savings,
+financial savings, or emissions claims were introduced. Existing cited waste
+statistics are unchanged. FAQ explains how estimated Green Meter weight works.
+
+Hero: New favourites. Less waste. Made by you.
+Primary CTA: Find my next project.
+Final CTA: Give my garment a second life.
+
+Visual check: desktop hero, mobile FAQ, 390/320 px overflow checks; contribution
+FAQ expanded successfully. JavaScript syntax and git diff checks pass.
