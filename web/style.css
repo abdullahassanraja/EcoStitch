@@ -3063,3 +3063,7 @@ body.signed-in #account-bar { flex-shrink:0; }
 #account-bar::after { inset:0; }
 
 @media(max-width:600px) { .hero-campaign-image { object-position:90% center; } }
+
+/* Analog campaign crops: keep the portrait and the community scene in view. */
+.future-market-photo img { object-position:50% 40%; }
+@media(max-width:600px) { .hero-campaign-image { object-position:75% center; }.future-market-photo { min-height:0; aspect-ratio:3 / 2; }.future-market-photo img { object-position:center; } }
