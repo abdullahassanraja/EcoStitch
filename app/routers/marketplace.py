@@ -196,3 +196,9 @@ class VisibilityChange(BaseModel):
 def listing_visibility(identifier:str,payload:VisibilityChange):
     from app.services import moderation
     return admin_invoke(moderation.visibility,identifier,payload.hidden,payload.note,payload.version)
+
+
+@router.get('/order-summary')
+def order_summary():
+    from app.services.orders import summary
+    return invoke(summary)

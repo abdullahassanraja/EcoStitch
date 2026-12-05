@@ -111,3 +111,11 @@ def photo(identifier):
     target=local_store.file_path(path)
     if not target.is_file():raise LookupError('Order photo not found')
     return target
+
+
+def summary():
+    viewer=marketplace._viewer()
+    with local_store.connection() as db:
+        return {'purchases':db.execute('SELECT COUNT(*) FROM marketplace_orders WHERE buyer_id=?',(viewer,)).fetchone()[0],
+                'sales':db.execute('SELECT COUNT(*) FROM marketplace_orders WHERE seller_id=?',(viewer,)).fetchone()[0],
+                'pending_sales':db.execute("SELECT COUNT(*) FROM marketplace_orders WHERE seller_id=? AND status='pending'",(viewer,)).fetchone()[0]}

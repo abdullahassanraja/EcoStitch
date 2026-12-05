@@ -45,14 +45,15 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 }
 
 class MarketplaceOrdersScreen extends StatefulWidget {
-  const MarketplaceOrdersScreen({super.key});
+  final String initialView;
+  const MarketplaceOrdersScreen({super.key,this.initialView='purchases'});
   @override
   State<MarketplaceOrdersScreen> createState()=>_MarketplaceOrdersScreenState();
 }
 class _MarketplaceOrdersScreenState extends State<MarketplaceOrdersScreen> {
   Map<String,dynamic>? _data;bool _busy=true;String _view='purchases';String? _filter,_error;int _page=1,_serial=0;
   @override
-  void initState(){super.initState();_load();}
+  void initState(){super.initState();_view=widget.initialView;_load();}
   Future<void> _load() async {
     final serial=++_serial;setState((){_busy=true;_error=null;});
     final params={'view':_view,'page':'$_page',if(_filter!=null)'status':_filter!};
@@ -61,8 +62,8 @@ class _MarketplaceOrdersScreenState extends State<MarketplaceOrdersScreen> {
     finally{if(mounted&&serial==_serial)setState(()=>_busy=false);}
   }
   @override
-  Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('Orders')),body:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:720),child:ListView(padding:const EdgeInsets.all(20),children:[
-    Wrap(spacing:12,children:[ChoiceChip(selectedColor:const Color(0xFFCCFF00),label:const Text('My purchases'),selected:_view=='purchases',onSelected:_busy?null:(_){_view='purchases';_page=1;_load();}),ChoiceChip(selectedColor:const Color(0xFFCCFF00),label:const Text('My sales'),selected:_view=='sales',onSelected:_busy?null:(_){_view='sales';_page=1;_load();})]),
+  Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:Text(_view=='sales'?'Orders for your listings':'Your purchases'),actions:[IconButton(onPressed:_busy?null:_load,icon:const Icon(Icons.refresh),tooltip:'Refresh orders')]),body:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:720),child:ListView(padding:const EdgeInsets.all(20),children:[
+    Wrap(spacing:12,children:[ChoiceChip(selectedColor:const Color(0xFFCCFF00),label:const Text('My purchases'),selected:_view=='purchases',onSelected:_busy?null:(_){_view='purchases';_page=1;_filter=null;_load();}),ChoiceChip(selectedColor:const Color(0xFFCCFF00),label:const Text('My sales'),selected:_view=='sales',onSelected:_busy?null:(_){_view='sales';_page=1;_filter=null;_load();})]),
     DropdownButton<String>(value:_filter,hint:const Text('All statuses'),items:[const DropdownMenuItem<String>(value:null,child:Text('All statuses')),for(final s in ['pending','confirmed','dispatched','delivered','cancelled','rejected'])DropdownMenuItem(value:s,child:Text(_status(s)))],onChanged:_busy?null:(v){_filter=v;_page=1;_load();}),
     if(_busy)const LinearProgressIndicator(),if(_error!=null)Text(_error!),
     if(_data!=null&&(_data!['items'] as List).isEmpty&&!_busy)const Padding(padding:EdgeInsets.all(30),child:Text('No orders match this view yet.')),

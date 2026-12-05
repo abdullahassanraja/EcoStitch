@@ -28,3 +28,6 @@ html[data-workspace-theme=dark] body.signed-in .stat-num { color:#eef2e9; }
 html[data-workspace-theme=dark] body.signed-in .market-button:not(.secondary) { background:#ccff00;color:#10160a;border-color:#ccff00; }
 html[data-workspace-theme=dark] body.signed-in .checkout-summary { color:#10160a; }
 html[data-workspace-theme=dark] body.signed-in .checkout-summary strong { color:#10160a; }
+
+.market-tabs { flex-wrap:wrap; }
+#market-sales-notice { flex-basis:100%; margin:4px 0 0; line-height:1.6; }

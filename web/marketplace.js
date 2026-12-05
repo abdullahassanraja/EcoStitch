@@ -13,7 +13,7 @@ document.addEventListener('eco:authenticated',()=>{
   function image(photo,alt){const img=document.createElement('img');img.src=api+photo.url;img.alt=alt;img.loading='lazy';return img;}
   function controls(){byId('market-browse-tab').classList.toggle('active',!mine);byId('market-mine-tab').classList.toggle('active',mine);byId('market-status-filter').hidden=!mine;byId('market-seller-filter').hidden=!seller;}
   async function load(){
-    const current=++serial;loading=true;controls();byId('market-error').textContent='';byId('market-count').textContent='Finding pieces with a second story…';byId('market-grid').replaceChildren();
+    const current=++serial;loading=true;controls();refreshOrderSummary();byId('market-error').textContent='';byId('market-count').textContent='Finding pieces with a second story…';byId('market-grid').replaceChildren();
     byId('market-prev').disabled=byId('market-next').disabled=true;
     const query=new URLSearchParams({query:byId('market-query').value.trim(),sort:byId('market-sort').value,page:String(page),mine:String(mine)});
     if(byId('market-category').value)query.set('category',byId('market-category').value);
@@ -107,11 +107,17 @@ document.addEventListener('eco:authenticated',()=>{
     catch(error){byId('checkout-error').textContent=error.message;}
     finally{placing=false;byId('checkout-form').querySelectorAll('input,textarea').forEach(el=>el.disabled=false);byId('checkout-submit').disabled=byId('checkout-close').disabled=false;}
   };
-  byId('market-orders-tab').onclick=()=>{orderPage=1;loadOrders();ordersDialog.showModal();};byId('orders-close').onclick=()=>ordersDialog.close();
-  byId('orders-purchases').onclick=()=>{orderView='purchases';orderPage=1;loadOrders();};byId('orders-sales').onclick=()=>{orderView='sales';orderPage=1;loadOrders();};
+  function openOrders(view){orderView=view;orderPage=1;byId('orders-status').value='';loadOrders();ordersDialog.showModal();}
+  byId('market-orders-tab').onclick=()=>openOrders('purchases');byId('market-sales-tab').onclick=()=>openOrders('sales');
+  byId('orders-refresh').onclick=()=>{refreshOrderSummary();loadOrders();};
+  async function refreshOrderSummary(){try{const counts=await request('/order-summary');byId('market-sales-tab').textContent='My sales'+(counts.pending_sales?' · '+counts.pending_sales+' awaiting':'');byId('market-sales-notice').textContent=counts.pending_sales?counts.pending_sales+' order'+(counts.pending_sales===1?'':'s')+' awaiting your confirmation. Open My sales to respond.':'';}catch(_){/* Order views remain available when a summary refresh fails. */}}
+  window.addEventListener('focus',()=>{if(screen.classList.contains('active-screen')){refreshOrderSummary();if(ordersDialog.open)loadOrders();}});
+  setInterval(()=>{if(!document.hidden&&screen.classList.contains('active-screen'))refreshOrderSummary();},30000);
+byId('orders-close').onclick=()=>ordersDialog.close();
+  byId('orders-purchases').onclick=()=>{orderView='purchases';orderPage=1;byId('orders-status').value='';loadOrders();};byId('orders-sales').onclick=()=>{orderView='sales';orderPage=1;byId('orders-status').value='';loadOrders();};
   byId('orders-status').onchange=()=>{orderPage=1;loadOrders();};byId('orders-prev').onclick=()=>{if(orderPage>1){orderPage--;loadOrders();}};byId('orders-next').onclick=()=>{orderPage++;loadOrders();};
   async function loadOrders(){
-    const current=++orderSerial;byId('orders-list').replaceChildren(node('p','Loading your orders…'));byId('orders-error').textContent='';byId('orders-prev').disabled=byId('orders-next').disabled=true;
+    const current=++orderSerial;byId('orders-heading').textContent=orderView==='sales'?'Orders for your listings':'Your purchases';byId('orders-list').replaceChildren(node('p','Loading your orders…'));byId('orders-error').textContent='';byId('orders-prev').disabled=byId('orders-next').disabled=true;
     byId('orders-purchases').classList.toggle('active',orderView==='purchases');byId('orders-sales').classList.toggle('active',orderView==='sales');
     const params=new URLSearchParams({view:orderView,page:String(orderPage)});if(byId('orders-status').value)params.set('status',byId('orders-status').value);
     try{const result=await request('/orders?'+params);if(current!==orderSerial)return;byId('orders-list').replaceChildren();

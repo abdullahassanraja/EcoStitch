@@ -114,4 +114,12 @@ class OrderTests(unittest.TestCase):
         self.assertEqual(self.buyer.get('/marketplace/orders?page=0').status_code,422)
         self.assertEqual(self.buyer.get('/marketplace/orders?page_size=100').status_code,422)
 
+    def test_order_summary_is_private_and_tracks_awaiting_seller_confirmation(self):
+        order=self.place()
+        self.assertEqual(self.seller.get('/marketplace/order-summary').json(),{'purchases':0,'sales':1,'pending_sales':1})
+        self.assertEqual(self.buyer.get('/marketplace/order-summary').json(),{'purchases':1,'sales':0,'pending_sales':0})
+        self.assertEqual(self.other.get('/marketplace/order-summary').json(),{'purchases':0,'sales':0,'pending_sales':0})
+        self.action(order,'confirm')
+        self.assertEqual(self.seller.get('/marketplace/order-summary').json()['pending_sales'],0)
+
 if __name__=='__main__':unittest.main()
