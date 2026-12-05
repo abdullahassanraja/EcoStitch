@@ -42,7 +42,7 @@ def connection():
         from app.services.green_meter import DEFAULT_WEIGHTS
         db.executemany('INSERT OR IGNORE INTO garment_weights VALUES (?,?)', DEFAULT_WEIGHTS.items())
         db.commit()
-        db.execute('PRAGMA user_version=8')
+        db.execute('PRAGMA user_version=9')
         yield db
         db.commit()
     except Exception:

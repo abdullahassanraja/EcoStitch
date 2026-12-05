@@ -51,7 +51,7 @@ def create(payload):
         if previous:
             if previous['request_hash']!=fingerprint:raise ValueError('This checkout reference was already used for different order details')
             return _serialize(db,previous)
-        listing=db.execute("SELECT * FROM marketplace_listings WHERE id=? AND status='published'",(payload['listing_id'],)).fetchone()
+        listing=db.execute("SELECT * FROM marketplace_listings WHERE id=? AND status='published' AND moderation_hidden=0",(payload['listing_id'],)).fetchone()
         if not listing:raise LookupError('Listing is no longer available')
         if listing['seller_id']==buyer:raise ValueError('You cannot order your own listing')
         if listing['version']!=payload['listing_version']:raise ValueError('The listing changed. Reopen it and review the current price and stock.')

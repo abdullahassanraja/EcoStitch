@@ -14,6 +14,8 @@ def schema(db):
     columns={row[1] for row in db.execute('PRAGMA table_info(marketplace_listings)')}
     if 'available_stock' not in columns:db.execute('ALTER TABLE marketplace_listings ADD COLUMN available_stock INTEGER NOT NULL DEFAULT 1 CHECK(available_stock>=0)')
     if 'delivery_fee_minor' not in columns:db.execute('ALTER TABLE marketplace_listings ADD COLUMN delivery_fee_minor INTEGER NOT NULL DEFAULT 0 CHECK(delivery_fee_minor>=0)')
+    if 'moderation_hidden' not in columns:db.execute('ALTER TABLE marketplace_listings ADD COLUMN moderation_hidden INTEGER NOT NULL DEFAULT 0')
+    if 'moderation_reason' not in columns:db.execute("ALTER TABLE marketplace_listings ADD COLUMN moderation_reason TEXT NOT NULL DEFAULT ''")
     db.execute('CREATE TABLE IF NOT EXISTS marketplace_photos (id TEXT PRIMARY KEY,listing_id TEXT NOT NULL REFERENCES marketplace_listings(id),path TEXT NOT NULL,position INTEGER NOT NULL)')
     db.execute('CREATE INDEX IF NOT EXISTS marketplace_published ON marketplace_listings(status,created_at)')
     db.execute('CREATE INDEX IF NOT EXISTS marketplace_seller ON marketplace_listings(seller_id,status)')
@@ -42,6 +44,7 @@ def _photo_bytes(value):
 
 def _serialize(db,row):
     data=dict(row);data['is_owner']=data['seller_id']==_viewer()
+    if not data['is_owner']:data.pop('moderation_reason',None)
     data['seller']={'id':data.pop('seller_id'),'name':data.pop('seller_name')}
     data['photos']=[{'id':p['id'],'url':'/marketplace/media/'+p['id']} for p in db.execute('SELECT id FROM marketplace_photos WHERE listing_id=? ORDER BY position',(data['id'],))]
     return data
@@ -54,7 +57,7 @@ def get_listing(identifier):
     viewer=_viewer()
     with local_store.connection() as db:
         row=db.execute(SELECT+' WHERE l.id=?',(identifier,)).fetchone()
-        if not row or (row['status']!='published' and row['seller_id']!=viewer):raise LookupError('Listing not found')
+        if not row or ((row['status']!='published' or row['moderation_hidden']) and row['seller_id']!=viewer):raise LookupError('Listing not found')
         return _serialize(db,row)
 
 
@@ -63,7 +66,7 @@ def listings(query='',category=None,sort='newest',mine=False,status=None,page=1,
     if mine:
         clauses.append('l.seller_id=?');args.append(viewer)
         if status:clauses.append('l.status=?');args.append(status)
-    else:clauses.append("l.status='published'")
+    else:clauses.extend(["l.status='published'","l.moderation_hidden=0"])
     if seller:clauses.append('l.seller_id=?');args.append(seller)
     if category:clauses.append('l.category=?');args.append(category)
     if query.strip():clauses.append("instr(lower(l.title||' '||l.description),lower(?))>0");args.append(query.strip())
@@ -92,6 +95,7 @@ def save(payload,identifier=None):
             if creating and existing:raise ValueError('Listing already exists')
             if not creating and (not existing or existing['seller_id']!=viewer):raise LookupError('Listing not found')
             if existing and existing['version']!=payload['version']:raise ValueError('Listing changed in another window. Reopen it and try again.')
+            if existing and existing['moderation_hidden'] and payload['status']=='published':raise ValueError('This listing is hidden by an administrator. Save changes as draft and contact the review team.')
             photo_count=len(stored) if stored else db.execute('SELECT COUNT(*) FROM marketplace_photos WHERE listing_id=?',(identifier,)).fetchone()[0]
             if payload['status']=='published' and photo_count==0:raise ValueError('Add at least one photo before publishing')
             now=local_store.now()
@@ -124,8 +128,9 @@ def set_status(identifier,status,version):
 def photo(identifier):
     viewer=_viewer()
     with local_store.connection() as db:
-        row=db.execute('SELECT p.path,l.status,l.seller_id FROM marketplace_photos p JOIN marketplace_listings l ON l.id=p.listing_id WHERE p.id=?',(identifier,)).fetchone()
-    if not row or (row['status']!='published' and row['seller_id']!=viewer):raise LookupError('Photo not found')
+        row=db.execute('SELECT p.path,l.status,l.seller_id,l.moderation_hidden FROM marketplace_photos p JOIN marketplace_listings l ON l.id=p.listing_id WHERE p.id=?',(identifier,)).fetchone()
+    from app.services.moderation import is_admin
+    if not row or ((row['status']!='published' or row['moderation_hidden']) and row['seller_id']!=viewer and not is_admin()):raise LookupError('Photo not found')
     path=local_store.file_path(row['path'])
     if not path.is_file():raise LookupError('Photo not found')
     return path
@@ -135,6 +140,6 @@ def seller(identifier):
     _viewer()
     with local_store.connection() as db:
         row=db.execute('SELECT name FROM users WHERE id=?',(identifier,)).fetchone()
-        count=db.execute("SELECT COUNT(*) FROM marketplace_listings WHERE seller_id=? AND status='published'",(identifier,)).fetchone()[0]
+        count=db.execute("SELECT COUNT(*) FROM marketplace_listings WHERE seller_id=? AND status='published' AND moderation_hidden=0",(identifier,)).fetchone()[0]
     if not row or not count:raise LookupError('Seller not found')
     return {'id':identifier,'name':row['name'],'published_listings':count}

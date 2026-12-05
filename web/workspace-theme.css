@@ -1,0 +1,30 @@
+/* Only authenticated screens change; campaign colors and printable canvases remain intact. */
+#theme-toggle { display:grid;place-items:center;flex-shrink:0;width:34px;height:34px;border:1px solid #ffffff40;border-radius:50%;background:#ffffff12;color:#f5f8ec;font-size:19px;cursor:pointer; }
+html[data-workspace-theme=dark] body.signed-in { color-scheme:dark;--pure-white:#181c1e;--surface-gray:#22282b;--surface-subtle:#2b3236;--surface-border:#ffffff22;--text-primary:#eef2e9;--text-secondary:#aeb9ae;--text-muted:#8d9a8f;background:#101416;color:#eef2e9; }
+html[data-workspace-theme=dark] body.signed-in :is(.desktop-stage,.phone-frame,.screen,.screen-content,.market-dialog,.account-dialog,.eco-dialog,.report-dialog) { background:#181c1e;color:#eef2e9;border-color:#39433d; }
+html[data-workspace-theme=dark] body.signed-in :is(.stat-strip,.market-home-cta,.module-progress-card,.project-card,.market-card,.order-list-item,.order-delivery,.report-card,.report-description,.report-product,.report-close,.product-panel-card,.ideas-card,.ideas-controls,.garment-info-card) { background:#242c29;color:#eef2e9;border-color:#3b4940; }
+html[data-workspace-theme=dark] body.signed-in :is(.greeting-text,.stat-label,.module-progress-note,.module-milestones small,.market-note,.market-card-meta p,.market-card-meta small,.market-home-cta small,.report-intro,.report-privacy,.report-category,.report-date,.report-count,.report-reason small,.order-history,.product-panel-card small,.ideas-note,#account-dialog>p) { color:#b0beaf; }
+html[data-workspace-theme=dark] body.signed-in :is(h1,h2,h3,h4,.section-heading,.stat-number,.market-card-open,.market-card-meta strong,.market-back,.market-seller-button,.account-text-button,.text-link-btn) { color:#eef2e9; }
+html[data-workspace-theme=dark] body.signed-in :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { background:#222b26;color:#f0f4ea;border-color:#526055; }
+html[data-workspace-theme=dark] body.signed-in ::placeholder { color:#a7b2a5; }
+html[data-workspace-theme=dark] body.signed-in :is(.market-button.secondary,.market-tabs button,.unit-btn,.auth-close,.circular-back-btn) { background:#26312a;color:#ecf3e4;border-color:#56644e; }
+html[data-workspace-theme=dark] body.signed-in .market-tabs .active { background:#ccff00;color:#10160a;border-color:#ccff00; }
+html[data-workspace-theme=dark] body.signed-in .report-reason:has(input:checked) { background:#33441d;border-color:#a0c500; }
+html[data-workspace-theme=dark] body.signed-in :is(.hero-impact-card,.market-hero) { background:#ccff00;color:#10160a; }
+html[data-workspace-theme=dark] body.signed-in .market-hero :is(h1,h2,p,em),html[data-workspace-theme=dark] body.signed-in .hero-impact-card :is(p,span) { color:inherit; }
+html[data-workspace-theme=dark] body.signed-in .hero-impact-card .impact-pill-badge { color:#fff; }
+html[data-workspace-theme=dark] body.signed-in .milestone-status.done { background:#354c20;color:#d6f99b; }
+html[data-workspace-theme=dark] body.signed-in .report-badge { color:#10160a; }
+@media(max-width:600px) { #account-bar { gap:8px;padding-left:13px;padding-right:13px; } #account-bar>div { gap:6px; } #account-bar #btn-account-settings { max-width:70px; } #theme-toggle { width:30px;height:30px; } }
+@media(max-width:360px) { #account-bar .site-brand-logo { width:76px; } #account-bar #btn-account-settings { max-width:47px; } #account-bar #btn-sign-out { padding:8px; } }
+
+html[data-workspace-theme=dark] body.signed-in :is(.stat-value,.primary-cta-text) { color:#eef2e9; }
+html[data-workspace-theme=dark] body.signed-in #btn-start-transformation { color:#fff; }
+html[data-workspace-theme=dark] body.signed-in #btn-start-transformation :is(span,strong) { color:inherit; }
+.report-card>img { display:block;width:100%;max-height:250px;object-fit:contain;background:#f4f5f7;border-radius:12px;margin:12px 0; }
+
+html[data-workspace-theme=dark] body.signed-in .stat-num { color:#eef2e9; }
+
+html[data-workspace-theme=dark] body.signed-in .market-button:not(.secondary) { background:#ccff00;color:#10160a;border-color:#ccff00; }
+html[data-workspace-theme=dark] body.signed-in .checkout-summary { color:#10160a; }
+html[data-workspace-theme=dark] body.signed-in .checkout-summary strong { color:#10160a; }

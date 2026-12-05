@@ -172,3 +172,27 @@ class ReportReview(BaseModel):
 def review_report(identifier:str,payload:ReportReview):
     from app.services import moderation
     return admin_invoke(moderation.review,identifier,payload.status,payload.note,payload.version)
+
+
+@router.get('/moderation/listings')
+def moderation_listings(hidden:bool=False,page:int=Query(default=1,ge=1)):
+    from app.services import moderation
+    return admin_invoke(moderation.listing_queue,hidden,page)
+
+
+@router.get('/moderation/listings/{identifier}')
+def moderation_listing(identifier:str):
+    from app.services import moderation
+    return admin_invoke(moderation.listing_detail,identifier)
+
+
+class VisibilityChange(BaseModel):
+    hidden:bool
+    note:str=Field(min_length=5,max_length=1000)
+    version:int=Field(ge=1,strict=True)
+
+
+@router.post('/moderation/listings/{identifier}/visibility')
+def listing_visibility(identifier:str,payload:VisibilityChange):
+    from app.services import moderation
+    return admin_invoke(moderation.visibility,identifier,payload.hidden,payload.note,payload.version)

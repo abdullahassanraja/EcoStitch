@@ -1,3 +1,4 @@
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../widgets/brand_logo.dart';
 import '../services/auth_service.dart';
 import '../services/impact_service.dart';
@@ -22,12 +23,19 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedNavIndex = 0;
+  bool _dark=false;
+  static const _appearanceStorage=FlutterSecureStorage();
+  Color get _ink=>_dark?const Color(0xFFEEF2E9):AppTheme.ink;
+  Color get _soft=>_dark?const Color(0xFFB0BEAF):AppTheme.inkSoft;
+  String get _appearanceKey=>'ecostitch_appearance_${AuthService.instance.user?['id']??'local'}';
+  Future<void> _loadAppearance()async{final value=await _appearanceStorage.read(key:_appearanceKey);if(mounted)setState(()=>_dark=value=='dark');}
+  Future<void> _toggleAppearance()async{setState(()=>_dark=!_dark);await _appearanceStorage.write(key:_appearanceKey,value:_dark?'dark':'light');}
   List<Map<String,dynamic>> _projects = [];
   String? _projectsError;
   Map<String,dynamic>? _green;
 
   @override
-  void initState() { super.initState(); _loadProjects(); }
+  void initState() { super.initState(); _loadProjects(); _loadAppearance(); }
 
   Future<void> _loadProjects() async {
     try {
@@ -43,10 +51,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return Theme(data:_dark?ThemeData.dark(useMaterial3:true).copyWith(colorScheme:const ColorScheme.dark(primary:Color(0xFFCCFF00),onPrimary:Color(0xFF10160A),surface:Color(0xFF181C1E),onSurface:Color(0xFFEEF2E9))):AppTheme.lightTheme,child:Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
-          gradient: AppTheme.backgroundGradient,
+        decoration: BoxDecoration(
+          color:_dark?const Color(0xFF181C1E):null,
+          gradient:_dark?null:AppTheme.backgroundGradient,
         ),
         child: SafeArea(
           bottom: false,
@@ -61,7 +70,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       // Top Row: Greeting & Brand Mark
                       _buildTopHeader(),
-                      Align(alignment:Alignment.centerRight,child:TextButton(onPressed:()=>AuthService.instance.signOut(),child:const Text('Sign out'))),
+                      Row(mainAxisAlignment:MainAxisAlignment.end,children:[IconButton(tooltip:_dark?'Switch to light theme':'Switch to dark theme',onPressed:_toggleAppearance,icon:Icon(_dark?Icons.light_mode_outlined:Icons.dark_mode_outlined)),TextButton(onPressed:()=>AuthService.instance.signOut(),child:const Text('Sign out'))]),
 
                       const SizedBox(height: 24),
 
@@ -97,7 +106,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
       ),
-    );
+    ));
   }
 
   /// Top Row: Greeting text left + Brand Mark & "EcoStitch" right
@@ -111,7 +120,7 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             Text(
               'Good afternoon',
-              style: AppTheme.bodySmall(color: AppTheme.inkSoft).copyWith(
+              style: AppTheme.bodySmall(color:_soft).copyWith(
                 fontWeight: FontWeight.w600,
                 letterSpacing: 0.2,
               ),
@@ -119,7 +128,7 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(height: 2),
             Text(
               'Welcome back',
-              style: AppTheme.headlineSmall(color: AppTheme.ink).copyWith(
+              style: AppTheme.headlineSmall(color:_ink).copyWith(
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
               ),
@@ -143,7 +152,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return GestureDetector(onTap:_showGreenDetails,child:Container(
       padding:const EdgeInsets.all(24),
       decoration:BoxDecoration(color:const Color(0xFFCCFF00),borderRadius:BorderRadius.circular(28)),
-      child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+      child:DefaultTextStyle.merge(style:const TextStyle(color:Colors.black),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
         Row(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[
           const Text('GREEN METER',style:TextStyle(fontSize:15,fontWeight:FontWeight.w800)),
           Container(padding:const EdgeInsets.symmetric(horizontal:12,vertical:7),decoration:BoxDecoration(color:const Color(0xFF101610),borderRadius:BorderRadius.circular(24)),child:const Text('Completed upcycles',style:TextStyle(color:Colors.white,fontSize:10,fontWeight:FontWeight.w700))),
@@ -153,7 +162,7 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox(height:8),
         Text(count==0?'Help make the world greener. Give one garment a second life and watch your contribution grow.':'$count completed upcycles. Impact uses estimated or reported garment weights.',style:const TextStyle(fontSize:13,height:1.5)),
         const SizedBox(height:18),const DashedDivider(color:Color(0xFF7C9F16)),
-      ]),
+      ])),
     ));
   }
 
@@ -173,7 +182,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
       decoration: BoxDecoration(
-        color: AppTheme.cream.withOpacity(0.7),
+        color:_dark?const Color(0xFF242C29):AppTheme.cream.withOpacity(0.7),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: AppTheme.greenSoft.withOpacity(0.2),
@@ -220,13 +229,13 @@ class _HomeScreenState extends State<HomeScreen> {
       children: [
         Text(
           value,
-          style: AppTheme.statValue(color: AppTheme.greenDeep),
+          style: AppTheme.statValue(color:_ink),
         ),
         const SizedBox(height: 3),
         Text(
           label,
           textAlign: TextAlign.center,
-          style: AppTheme.statLabel(color: AppTheme.inkSoft).copyWith(
+          style: AppTheme.statLabel(color:_soft).copyWith(
             fontSize: 10.5,
           ),
         ),
