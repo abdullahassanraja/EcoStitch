@@ -40,3 +40,9 @@ Photo sources/licenses are in `assets/sample_catalog/CREDITS.md` and listing tex
 Latest regression run: 91 tests pass. Browser verified three photo listings with
 three sellers, direct sales navigation and stale-filter reset. Seed rerun created
 zero duplicates and preserved the existing real order.
+
+# Virtual try-on implementation update
+
+Phase 1 foundation added: authenticated capabilities endpoint, validated person/product image preparation, owner-only image access and deletion, and a 20-preparation per-account limit. Four isolated API tests cover these behaviours. The module does not yet generate images and has no avatar gallery or Studio UI. Model inference, GPU hosting, queue, marketplace selection and tote evaluation remain pending. See [Virtual Try-On SRS](VIRTUAL_TRY_ON_SRS.md) for scope, architecture, phases and acceptance criteria.
+
+Regression validation after this foundation: 95 tests passed, including the four new try-on tests.
