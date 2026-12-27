@@ -79,7 +79,10 @@
     category.value = selected.category || '';
     const prediction = value.prediction;
     const confidence = prediction.confidence == null ? '' : ` · ${Math.round(prediction.confidence * 100)}% confidence`;
-    byId('segmentation-detection').textContent = `${prediction.method}${confidence}`;
+    const detected = Array.from(category.options).find(option => option.value && option.value === prediction.category);
+    byId('segmentation-detection').textContent = detected
+      ? `AI detected: ${detected.textContent}${confidence}${prediction.fallback ? ' · Foreground fallback used for the mask' : ''}`
+      : 'No AI category detected. Foreground removal cannot classify garments; choose the category below.';
     byId('segmentation-original-prediction').href = new URL(value.original_prediction.overlay_url, api).href;
     const warnings = {low_confidence: 'The garment category is uncertain.', multiple_garments: 'More than one garment was detected.',
       implausible_mask_area: 'The detected area needs checking.', model_unavailable: 'The garment model is unavailable.',
