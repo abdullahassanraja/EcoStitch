@@ -21,7 +21,7 @@
 /* Keep the complete editor image visible without a second full-size preview above it. */
 .preprocessed-result-card:has(.segmentation-review:not([hidden])) > .cutout-preview-canvas,
 .preprocessed-result-card:has(.segmentation-review:not([hidden])) > .result-meta-strip { display: none; }
-.segmentation-review:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .8fr); column-gap: 20px; align-items: start; }
+.segmentation-review:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; align-items: start; }
 .segmentation-review > * { grid-column: 2; min-width: 0; }
 .segmentation-review > .segmentation-editor-wrap { grid-column: 1; grid-row: 1 / span 9; padding: 8px; }
 @media (max-width: 700px) {
