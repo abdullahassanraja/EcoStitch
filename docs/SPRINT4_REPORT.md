@@ -1,6 +1,6 @@
 # Sprint 4 — fabric appearance recognition
 
-Status: PAUSED by user request at the 40% checkpoint on `ai-v1/sprint-4`, following accepted Sprint 3 tag `ai-v1-sprint3-complete` (`aab5d6c`). No Sprint 5 work is authorized or implemented.
+Status: Sprint 4 software acceptance completed on `ai-v1/sprint-4`, following accepted Sprint 3 tag `ai-v1-sprint3-complete` (`aab5d6c`). Completion tag: `ai-v1-sprint4-complete`. No Sprint 5 work is implemented or authorized.
 
 ## Functionality
 
@@ -10,13 +10,13 @@ The persistent offline worker loads components once. Original RGB photos use the
 
 The review screen displays three ranked fabric scores, supports manual selection of any supported class, explicit uncertain/unknown, regeneration and confirmation. Failed inference supplies manual/unknown selection with no invented scores. Original predictions and human confirmations are separate immutable records. Confirmation is required before downstream progression, including unknown. Changing fabric preserves segmentation, landmarks, measurements, damage and source geometry; only derived product selection is invalidated. Confirmed material metadata is available on the owned garment, recommendations and blueprint data for future consumers, without introducing new fabric-based recommendation rules or stitching modules.
 
-## Actual evidence so far
+## Verified evidence
 
 - Exported RGB normalization, center crop and 224 × 224 processor shape passed numerical synthetic pixel checks.
 - Actual repository-shirt inference: cotton blend 0.475148, cotton 0.176336, denim 0.110603. The true composition is unknown; these are not accuracy results.
 - Feature output: 512 float32 values; L2 norm 1.000000119. A second prediction reused the same worker and returned identical scores.
 - Initial targeted fabric suite: 15 tests passed in 73.068 seconds, covering frozen mapping/configuration, ranking, mandatory review at high scores, manual/unknown selection, missing-model/error fallback, invalid output, stale saves, immutable history, ownership, upstream preservation and downstream metadata.
-- Full AI regression, original regression, previous-model compatibility and browser acceptance: pending.
+- Resumed complete AI regression: **176 tests passed in 522.563 seconds**. Resumed original regression: **95 tests passed in 135.410 seconds**. No failed/skipped tests in these final runs. Actual Model 01/02/03 compatibility smokes and browser acceptance passed.
 
 Logs and private evidence remain under ignored `docs/runtime/` and `artifacts/model04-smoke/`.
 
@@ -39,8 +39,20 @@ Install `requirements-model04.txt` into `.venv-model01` (the isolated inference 
 
 Owned routes: GET `/garments/{id}/fabric`; POST `/predict`; POST `/confirm` with `prediction_id`, `selection` (supported class or `unknown`), `review_acknowledged` and `expected_confirmation_id`. Fabric prediction validity follows the immutable original-photo SHA-256, independent of landmark/damage corrections. No paid services, external inference calls or model downloads are used.
 
-Git reference: paused work-in-progress commit on `ai-v1/sprint-4`; no Sprint 4 acceptance/completion tag.
+Git reference: branch `ai-v1/sprint-4`, completion tag `ai-v1-sprint4-complete`. The tag is verified at publication.
 
-## Pause and resume state
+## Checkpoint history
 
-The user explicitly requested stopping and saving all work. Sprint 4 is not complete. Targeted tests passed, but the complete AI regression, final original regression and previous-model compatibility runs were not complete at pause and must be rerun/collected before acceptance. Partial logs were preserved. Browser verification timed out and remains unexecuted. Verification processes were stopped without touching the original or AI application servers. The current UI/API code is saved as a WIP checkpoint. All weights, private data, credentials and generated evidence remain excluded from Git and persist locally. See PROGRESS.md for exact resume tasks. Do not start Sprint 5.
+Work was paused at the user's request and saved as `5cbb311`, then explicitly resumed. Interrupted test runs were not counted. Acceptance results below come from the completed resumed runs; no implementation changes beyond the saved checkpoint were needed.
+
+Resumed browser evidence: the real shirt review displayed Cotton blend 47.5%, Cotton 17.6% and Denim 11.1% as model scores with the composition warning. Ranked-card selection, manual Silk selection, regeneration, explicit Unknown confirmation and progression to usable panels worked. The 390x844 layout showed the full image above controls. Actual persisted Unknown confirmation retained original predictions and all prior segmentation/measurement/damage confirmation IDs. These test interactions do not identify the shirt's true fabric.
+
+Resumed verification: original regression passed 95 tests in 135.410 seconds. Actual Model 01 and Model 02 compatibility smoke logs were complete before the pause; the remaining Model 03 smoke was rerun successfully after resume, with 66 clipped suspected-damage pixels on the repository image. The AI app and isolated inference environments report no broken requirements. No pre-existing inference-package version changed. A restricted-tool Python launch failed, but the established authorized execution mode worked; no interpreter or application repair was required.
+
+## Final resumed acceptance evidence
+
+The real-photo browser flow displayed all three model scores, accepted a ranked choice and a supported manual selection, regenerated predictions, saved explicit Unknown, advanced to usable panels and reloaded the same confirmation after server restart. Phone layout was checked at 390 × 844; the complete image appears above controls. No captured browser console errors remained. The original prediction and all prior segmentation, measurement and damage confirmation IDs stayed unchanged. Live recommendation metadata contained `fabric: null`, `status: unknown`, `composition_verified: false`, as intended; no composition certainty was invented.
+
+The restart initially needed startup/prewarm time; verification was retried after the API reported ready. All four original/AI API and web endpoints returned HTTP 200. No application-source fix or dependency replacement was needed after the saved checkpoint. Models, private photos/data, credentials and generated test logs remain local and ignored by Git. The worktree contains only progress/report changes since the WIP checkpoint; implementation is preserved from `5cbb311`.
+
+Sprint 4 software acceptance is complete. Model accuracy limitations remain: the supplied 59.90% accuracy / 88.32% top-three / 91.47% denim F1 are historical package results, not reproduced measurements. No composition ground truth was available. Stop here: Sprint 5 is not implemented or authorized.

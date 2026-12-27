@@ -2,7 +2,7 @@
 
 - Work only in this AI V1 worktree on `ai-v1/*`. Preserve the original sibling app.
 - Sprint 0 prepares isolation. Obtain explicit Sprint 0 approval before Sprint 1.
-- Sprints 3 and 4 are approved sequentially: frozen Model 03B damage review, then Model 04 CLIP/classifier fabric review only after Sprint 3 acceptance passes. No retraining, paid services or Sprint 5.
+- Sprints 3 and 4 implementation and software acceptance are complete. Stop before Sprint 5; require new user authorization for later modules. No retraining or paid services.
 - Reuse existing code and tests. Keep changes small, readable and scoped.
 - Keep secrets, databases, uploads, generated files and weights out of Git.
 - AI V1 uses API 8001, web 8081, `.venv/`, `.env` and `data/` inside this worktree.

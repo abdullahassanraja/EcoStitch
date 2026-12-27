@@ -149,7 +149,7 @@ Sprint 3 acceptance: full AI regression 160 passed / 401.994s; additional target
 
 ## Sprint 4 — approved after Sprint 3 acceptance
 
-Current: 8/20 = 40%. No Sprint 5 work is authorized.
+Current: 20/20 = 100%. No Sprint 5 work is authorized.
 
 - [x] Audit frozen fabric package and exact feature contract
 - [x] Verify and extract all exported artifact checksums
@@ -159,21 +159,21 @@ Current: 8/20 = 40%. No Sprint 5 work is authorized.
 - [x] Run actual top-three fabric inference
 - [x] Implement manual and unknown fallback on inference failure
 - [x] Persist original predictions and separate confirmations
-- [ ] Preserve upstream segmentation, landmarks and damage state
-- [ ] Expose confirmed fabric to downstream consumers
-- [ ] Add top-three scores and manual/unknown review UI
-- [ ] Connect explicit fabric confirmation to pipeline progression
-- [ ] Test lazy loading and frozen configuration
-- [ ] Test score ordering, mappings and preprocessing
-- [ ] Test missing-model manual and unknown paths
-- [ ] Test corrections, ownership and persistence
-- [ ] Pass complete AI regression suite
-- [ ] Verify original regression and dependency isolation
-- [ ] Complete browser acceptance, report and FYP evidence
-- [ ] Commit and push Sprint 4 completion; stop before Sprint 5
+- [x] Preserve upstream segmentation, landmarks and damage state
+- [x] Expose confirmed fabric to downstream consumers
+- [x] Add top-three scores and manual/unknown review UI
+- [x] Connect explicit fabric confirmation to pipeline progression
+- [x] Test lazy loading and frozen configuration
+- [x] Test score ordering, mappings and preprocessing
+- [x] Test missing-model manual and unknown paths
+- [x] Test corrections, ownership and persistence
+- [x] Pass complete AI regression suite
+- [x] Verify original regression and dependency isolation
+- [x] Complete browser acceptance, report and FYP evidence
+- [x] Commit and push Sprint 4 completion; stop before Sprint 5
 
-PAUSED at the user's explicit request. No further implementation or Sprint 5 work is authorized by this pause. Sprint 3 is accepted and pushed at aab5d6c / ai-v1-sprint3-complete. Sprint 4 is a work-in-progress checkpoint, not accepted or complete.
+Final acceptance evidence: all 17 exported artifact checksums and exact preprocessing verified; actual local CLIP/classifier inference reused one worker and returned normalized 512-float32 features. Targeted fabric suite: 15 passed / 73.068s. Resumed complete AI regression: 176 passed / 522.563s. Resumed original regression: 95 passed / 135.410s. Previous-model actual inference compatibility and both dependency checks passed; no existing inference-package version changed.
 
-Saved Sprint 4 evidence: all 17 exported artifact checksums verified; exact Transformers 4.57.1 and scikit-learn 1.6.1 installed only in the isolated inference environment; no prior package/version entry changed. Frozen preprocessing pixel checks passed. Actual offline CLIP/classifier inference succeeded with persistent worker reuse, 512 float32 normalized features and top-three appearance scores. Targeted fabric tests: 15 passed in 73.068s.
+Browser acceptance passed: ranked scores, supported manual selection, regeneration, explicit Unknown confirmation, usable-panel progression, 390x844 phone layout and saved-state reload after server restart. Current raw prediction and segmentation/measurement/damage confirmation IDs remained unchanged. Owned downstream data exposes Unknown with composition_verified=false. Original main remains clean at fba4479; API/web ports 8000/8080 and 8001/8081 returned HTTP 200. Private data, weights and generated evidence remain local and ignored.
 
-Implementation files for the fabric API, immutable persistence, manual/unknown fallback, independent upstream state, downstream material metadata and review UI are saved. Checklist items after 40% remain unchecked pending final review/verification, even where implementation is present. The final full AI regression, original regression and previous-model compatibility runs were in progress at pause and are not claimed passed. Their partial logs are retained under docs/runtime/sprint4-*. Browser verification was not completed (connection timed out). No Sprint 4 completion tag was created. Resume by inspecting this checkpoint and logs, rerunning incomplete checks, verifying the browser flow, and only then finishing acceptance/reporting. Original and AI app servers are left running.
+Work was paused at user request and saved as 5cbb311, then explicitly resumed. Interrupted runs are not counted; final results above come from completed resumed runs. Report and changed-file inventory: docs/SPRINT4_REPORT.md. Evidence: docs/runtime/sprint4-* and artifacts/model04-smoke/. No new held-out or physical-composition accuracy was evaluated. Stop after Sprint 4; no Sprint 5 modules are authorized.
