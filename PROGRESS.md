@@ -81,3 +81,5 @@ Package-held-out metrics are reported historical results, not reproduced integra
 - Final report: `docs/SPRINT0_REPORT.md`. Sprint 1 requires explicit user approval.
 
 Sprint 1 final evidence: 117 AI tests passed in 166.627 seconds; original 95 tests passed again in 127.569 seconds. Both isolated environments pass pip check. Real YOLO and rembg inference, worker reuse, browser brush/category correction, fallback and confirmation were verified. Confirmation survived an AI server restart; live panel generation returned HTTP 200. Original main remains fba4479 with a clean worktree. API/web ports 8000, 8001, 8080 and 8081 returned HTTP 200. Browser automation upload/final checks timed out; authenticated API checks completed instead. No new accuracy metrics are claimed. See docs/SPRINT1_REPORT.md and docs/MODEL01_INTEGRATION.md. Sprint 2 has not started.
+
+Follow-up: compact segmentation image layout requested by the user; duplicate preview hidden, responsive viewport height limits and stylesheet cache refresh added. Final browser visual check remains unavailable because automation times out.

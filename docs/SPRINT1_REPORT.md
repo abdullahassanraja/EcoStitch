@@ -36,3 +36,7 @@ Browser automation's file upload timed out; the actual upload was completed thro
 ## Recommendation
 
 Review the isolated application at http://127.0.0.1:8081/ and retain the original application as the stable baseline. Back up `data/` and retain the local model package. Validate representative user garments before deployment. Sprint 2 remains pending explicit approval. Installation and API details are in `MODEL01_INTEGRATION.md`.
+
+## Requested display adjustment
+
+After the sprint integration commit, the review layout was compacted: the duplicate cutout preview is hidden during review, desktop controls sit beside the image, and the editor image is limited to the viewport height. On narrow screens the complete image appears before the controls at 30% of viewport height. Only display sizing changes; mask coordinates and saved resolution are unchanged. The stylesheet URL was versioned to refresh cached styles. Browser automation remained unavailable, so the final visual appearance needs user confirmation after reloading.
