@@ -76,6 +76,15 @@ class ProductBlueprintTests(unittest.TestCase):
         self.select()
         self.assertEqual(self.client.get(self.base+'/product-pattern.pdf?paper=A0').status_code,422)
 
+    def test_planned_clothing_is_rejected_for_new_and_legacy_selections(self):
+        self.assertEqual(self.client.post(self.base+'/selection',json={'product_id':'simple_vest'}).status_code,409)
+        from app.services.recommendations import fingerprint
+        source=local_store.get_garment_by_id(self.garment['id'])
+        local_store.update_garment_status(self.garment['id'],{'selected_product':dict(id='simple_vest',loss_percent=10,
+            source_fingerprint=fingerprint(source['computed_panels']))})
+        self.assertEqual(self.client.get(self.base+'/product-blueprint').status_code,409)
+        self.assertEqual(self.client.get(self.base+'/product-pattern.pdf').status_code,409)
+
     def test_category_compatibility_and_explanations(self):
         garment={**self.garment,'garment_type':'jeans','confirmed_fabric':{'fabric':'silk'},'computed_panels':generate_panels_for_garment('jeans','M')}
         result=recommend(garment)

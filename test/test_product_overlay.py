@@ -12,7 +12,7 @@ def stock(width=100,height=100):
 
 class ProductOverlayTests(unittest.TestCase):
     def test_clothing_outlines_are_explicit_prototypes_with_outward_allowances(self):
-        products=[p for p in rec.CATALOGUE if p.get('prototype')]
+        products=[p for p in rec.LIBRARY['products'] if p.get('prototype')]
         self.assertEqual({p['id'] for p in products},{'simple_shorts','child_shirt','simple_vest'})
         for product in products:
             self.assertIn('not a production',product['pattern_notice'])
@@ -27,7 +27,7 @@ class ProductOverlayTests(unittest.TestCase):
                     distance=cv2.pointPolygonTest(cut.astype('float32'),tuple(p),True)
                     self.assertAlmostEqual(distance,1,delta=.2,msg=product['id']+' '+piece['name'])
     def test_mirrored_pair_maps_to_different_nonoverlapping_regions(self):
-        piece=next(p for p in rec.CATALOGUE if p['id']=='simple_shorts')['pieces'][0]
+        piece=next(p for p in rec.LIBRARY['products'] if p['id']=='simple_shorts')['pieces'][0]
         layout=rec.pack([stock()], [piece])
         self.assertIsNotNone(layout)
         a,b=layout[0]['placements']

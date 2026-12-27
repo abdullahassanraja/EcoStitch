@@ -1,0 +1,39 @@
+{
+  "kind": "Live API, not browser screenshot",
+  "source_unchanged": true,
+  "measurement_basis": "approximate_standard_size_template",
+  "available_area_cm2": 1733.39,
+  "candidates": [
+    {
+      "id": "zip_pouch",
+      "family": "zipper_pouch",
+      "size": "Regular"
+    },
+    {
+      "id": "pocket_tote",
+      "family": "tote",
+      "size": "Pocket"
+    },
+    {
+      "id": "coaster",
+      "family": "coaster",
+      "size": "Square"
+    },
+    {
+      "id": "bookmark",
+      "family": "bookmark",
+      "size": "Regular"
+    },
+    {
+      "id": "small_pouch",
+      "family": "zipper_pouch",
+      "size": "Small"
+    },
+    {
+      "id": "patchwork_patch",
+      "family": "patchwork_patch",
+      "size": "Square"
+    }
+  ],
+  "planned_excluded": true
+}

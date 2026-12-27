@@ -1,10 +1,10 @@
 {
-  "version": 3,
+  "version": 4,
   "products": [
     {
       "id": "everyday_tote",
       "name": "Everyday tote",
-      "category": "Bag",
+      "category": "Bags",
       "description": "A simple tote with two fabric handles.",
       "pieces": [
         {
@@ -48,12 +48,39 @@
         ],
         "construction": "Stable woven fabric; check stretch, strength, fraying and grain. Tote handles require strong fabric. Fiber appearance alone cannot establish suitability.",
         "unknown_policy": "conditional_manual_check"
+      },
+      "status": "active",
+      "recommendation_enabled": true,
+      "difficulty": "easy",
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread"
+      ],
+      "validation": {
+        "level": "geometry_specification_checked",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [
+          "complete_panel_dimensions",
+          "edge_allowances",
+          "quantities",
+          "white_panel_renderer",
+          "conservative_damage_aware_fit"
+        ],
+        "pending": [
+          "Physical sewing/material suitability check"
+        ],
+        "note": "Activation is a geometric specification review, not physical product certification."
       }
     },
     {
       "id": "mini_tote",
       "name": "Mini tote",
-      "category": "Bag",
+      "category": "Bags",
       "description": "A compact bag for everyday essentials.",
       "pieces": [
         {
@@ -84,7 +111,7 @@
         }
       ],
       "extras": [],
-      "family": "tote",
+      "family": "mini_tote",
       "size_label": "Mini",
       "version": 2,
       "template_basis": "prototype_cut_dimensions",
@@ -97,12 +124,39 @@
         ],
         "construction": "Stable woven fabric; check stretch, strength, fraying and grain. Tote handles require strong fabric. Fiber appearance alone cannot establish suitability.",
         "unknown_policy": "conditional_manual_check"
+      },
+      "status": "active",
+      "recommendation_enabled": true,
+      "difficulty": "easy",
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread"
+      ],
+      "validation": {
+        "level": "geometry_specification_checked",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [
+          "complete_panel_dimensions",
+          "edge_allowances",
+          "quantities",
+          "white_panel_renderer",
+          "conservative_damage_aware_fit"
+        ],
+        "pending": [
+          "Physical sewing/material suitability check"
+        ],
+        "note": "Activation is a geometric specification review, not physical product certification."
       }
     },
     {
       "id": "zip_pouch",
       "name": "Zip pouch",
-      "category": "Accessory",
+      "category": "Bags",
       "description": "Keep small essentials together.",
       "pieces": [
         {
@@ -122,7 +176,7 @@
       "extras": [
         "20 cm zipper"
       ],
-      "family": "pouch",
+      "family": "zipper_pouch",
       "size_label": "Regular",
       "version": 2,
       "template_basis": "prototype_cut_dimensions",
@@ -138,12 +192,40 @@
         ],
         "construction": "Stable woven fabric; check stretch, strength, fraying and grain. Tote handles require strong fabric. Fiber appearance alone cannot establish suitability.",
         "unknown_policy": "conditional_manual_check"
+      },
+      "status": "active",
+      "recommendation_enabled": true,
+      "difficulty": "medium",
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "20 cm zipper"
+      ],
+      "validation": {
+        "level": "geometry_specification_checked",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [
+          "complete_panel_dimensions",
+          "edge_allowances",
+          "quantities",
+          "white_panel_renderer",
+          "conservative_damage_aware_fit"
+        ],
+        "pending": [
+          "Physical sewing/material suitability check"
+        ],
+        "note": "Activation is a geometric specification review, not physical product certification."
       }
     },
     {
       "id": "cushion_cover",
       "name": "Envelope cushion cover",
-      "category": "Home",
+      "category": "Home accessories",
       "description": "A cover with an overlapping back.",
       "pieces": [
         {
@@ -176,7 +258,7 @@
       "extras": [
         "Cushion insert"
       ],
-      "family": "cushion",
+      "family": "cushion_cover",
       "size_label": "36 cm",
       "version": 2,
       "template_basis": "prototype_cut_dimensions",
@@ -192,12 +274,40 @@
         ],
         "construction": "Stable woven fabric; check stretch, strength, fraying and grain. Tote handles require strong fabric. Fiber appearance alone cannot establish suitability.",
         "unknown_policy": "conditional_manual_check"
+      },
+      "status": "active",
+      "recommendation_enabled": true,
+      "difficulty": "medium",
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Cushion insert"
+      ],
+      "validation": {
+        "level": "geometry_specification_checked",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [
+          "complete_panel_dimensions",
+          "edge_allowances",
+          "quantities",
+          "white_panel_renderer",
+          "conservative_damage_aware_fit"
+        ],
+        "pending": [
+          "Physical sewing/material suitability check"
+        ],
+        "note": "Activation is a geometric specification review, not physical product certification."
       }
     },
     {
       "id": "small_pouch",
       "name": "Small zip pouch",
-      "category": "Accessory",
+      "category": "Bags",
       "description": "A pocket-sized pouch for keys and small essentials.",
       "pieces": [
         {
@@ -217,7 +327,7 @@
       "extras": [
         "10 cm zipper"
       ],
-      "family": "pouch",
+      "family": "zipper_pouch",
       "size_label": "Small",
       "version": 2,
       "template_basis": "prototype_cut_dimensions",
@@ -233,12 +343,40 @@
         ],
         "construction": "Stable woven fabric; check stretch, strength, fraying and grain. Tote handles require strong fabric. Fiber appearance alone cannot establish suitability.",
         "unknown_policy": "conditional_manual_check"
+      },
+      "status": "active",
+      "recommendation_enabled": true,
+      "difficulty": "medium",
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "10 cm zipper"
+      ],
+      "validation": {
+        "level": "geometry_specification_checked",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [
+          "complete_panel_dimensions",
+          "edge_allowances",
+          "quantities",
+          "white_panel_renderer",
+          "conservative_damage_aware_fit"
+        ],
+        "pending": [
+          "Physical sewing/material suitability check"
+        ],
+        "note": "Activation is a geometric specification review, not physical product certification."
       }
     },
     {
       "id": "pocket_tote",
       "name": "Pocket tote",
-      "category": "Bag",
+      "category": "Bags",
       "description": "A small unlined tote for light essentials; finished body about 12 \u00d7 16 cm.",
       "pieces": [
         {
@@ -282,6 +420,33 @@
         ],
         "construction": "Stable woven fabric; check stretch, strength, fraying and grain. Tote handles require strong fabric. Fiber appearance alone cannot establish suitability.",
         "unknown_policy": "conditional_manual_check"
+      },
+      "status": "active",
+      "recommendation_enabled": true,
+      "difficulty": "easy",
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread"
+      ],
+      "validation": {
+        "level": "geometry_specification_checked",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [
+          "complete_panel_dimensions",
+          "edge_allowances",
+          "quantities",
+          "white_panel_renderer",
+          "conservative_damage_aware_fit"
+        ],
+        "pending": [
+          "Physical sewing/material suitability check"
+        ],
+        "note": "Activation is a geometric specification review, not physical product certification."
       }
     },
     {
@@ -699,7 +864,30 @@
         ],
         "construction": "Stable fabric suitable for the wearer; check stretch, thickness, grain, condition and comfort. Prototype geometry only. Body size, seam matching, openings and sewing fit require pattern-maker review; not a production-graded pattern.",
         "unknown_policy": "conditional_manual_check"
-      }
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "difficulty": "easy",
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Elastic or drawstring; verify waist fit"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
     },
     {
       "id": "child_shirt",
@@ -1867,7 +2055,30 @@
         ],
         "construction": "Stable fabric suitable for the wearer; check stretch, thickness, grain, condition and comfort. Prototype geometry only. Body size, seam matching, openings and sewing fit require pattern-maker review; not a production-graded pattern.",
         "unknown_policy": "conditional_manual_check"
-      }
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "difficulty": "easy",
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Suitable opening/fastener; verify neck opening and sleeve/armhole seams"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
     },
     {
       "id": "simple_vest",
@@ -2511,7 +2722,2559 @@
         ],
         "construction": "Stable fabric suitable for the wearer; check stretch, thickness, grain, condition and comfort. Prototype geometry only. Body size, seam matching, openings and sewing fit require pattern-maker review; not a production-graded pattern.",
         "unknown_policy": "conditional_manual_check"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "difficulty": "easy",
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Edge finishing or binding material; optional fasteners"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "placemat",
+      "name": "Placemat",
+      "family": "placemat",
+      "size_label": "Regular",
+      "description": "Turned two-layer mat",
+      "category": "Home accessories",
+      "difficulty": "easy",
+      "version": 4,
+      "template_basis": "reviewed_flat_rectangle_specification",
+      "extras": [
+        "Matching thread"
+      ],
+      "pieces": [
+        {
+          "name": "Front / back",
+          "label": "Front / back",
+          "shape": "rectangle",
+          "finished_width_cm": 40,
+          "finished_height_cm": 28,
+          "width_cm": 42,
+          "height_cm": 30,
+          "quantity": 2,
+          "seam_allowance_cm": 1,
+          "seam_allowance_edges": "all_edges",
+          "edge_finish": "1_cm_joining_allowance",
+          "allow_rotate": true
+        }
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Stable clean fabric; check thickness, drape, grain, fraying and condition. Decorative/general use only; no heat protection or absorbency claim.",
+        "unknown_policy": "conditional_manual_check"
+      },
+      "status": "active",
+      "recommendation_enabled": true,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread"
+      ],
+      "validation": {
+        "level": "geometry_specification_checked",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [
+          "complete_panel_dimensions",
+          "edge_allowances",
+          "quantities",
+          "white_panel_renderer",
+          "conservative_damage_aware_fit"
+        ],
+        "pending": [
+          "Physical sewing/material suitability check"
+        ],
+        "note": "Activation is a geometric specification review, not physical product certification."
       }
+    },
+    {
+      "id": "coaster",
+      "name": "Coaster",
+      "family": "coaster",
+      "size_label": "Square",
+      "description": "Turned two-layer coaster",
+      "category": "Home accessories",
+      "difficulty": "easy",
+      "version": 4,
+      "template_basis": "reviewed_flat_rectangle_specification",
+      "extras": [
+        "Matching thread"
+      ],
+      "pieces": [
+        {
+          "name": "Front / back",
+          "label": "Front / back",
+          "shape": "rectangle",
+          "finished_width_cm": 10,
+          "finished_height_cm": 10,
+          "width_cm": 12,
+          "height_cm": 12,
+          "quantity": 2,
+          "seam_allowance_cm": 1,
+          "seam_allowance_edges": "all_edges",
+          "edge_finish": "1_cm_joining_allowance",
+          "allow_rotate": true
+        }
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Stable clean fabric; check thickness, drape, grain, fraying and condition. Decorative/general use only; no heat protection or absorbency claim.",
+        "unknown_policy": "conditional_manual_check"
+      },
+      "status": "active",
+      "recommendation_enabled": true,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread"
+      ],
+      "validation": {
+        "level": "geometry_specification_checked",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [
+          "complete_panel_dimensions",
+          "edge_allowances",
+          "quantities",
+          "white_panel_renderer",
+          "conservative_damage_aware_fit"
+        ],
+        "pending": [
+          "Physical sewing/material suitability check"
+        ],
+        "note": "Activation is a geometric specification review, not physical product certification."
+      }
+    },
+    {
+      "id": "table_runner",
+      "name": "Table Runner",
+      "family": "table_runner",
+      "size_label": "Short",
+      "description": "Flat runner with double-fold hems",
+      "category": "Home accessories",
+      "difficulty": "easy",
+      "version": 4,
+      "template_basis": "reviewed_flat_rectangle_specification",
+      "extras": [
+        "Matching thread"
+      ],
+      "pieces": [
+        {
+          "name": "Main panel",
+          "label": "Main panel",
+          "shape": "rectangle",
+          "finished_width_cm": 80,
+          "finished_height_cm": 25,
+          "width_cm": 82,
+          "height_cm": 27,
+          "quantity": 1,
+          "seam_allowance_cm": 1,
+          "seam_allowance_edges": "all_edges",
+          "edge_finish": "double_fold_0.5_plus_0.5_cm",
+          "allow_rotate": true
+        }
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Stable clean fabric; check thickness, drape, grain, fraying and condition. Physical suitability must be checked.",
+        "unknown_policy": "conditional_manual_check"
+      },
+      "status": "active",
+      "recommendation_enabled": true,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread"
+      ],
+      "validation": {
+        "level": "geometry_specification_checked",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [
+          "complete_panel_dimensions",
+          "edge_allowances",
+          "quantities",
+          "white_panel_renderer",
+          "conservative_damage_aware_fit"
+        ],
+        "pending": [
+          "Physical sewing/material suitability check"
+        ],
+        "note": "Activation is a geometric specification review, not physical product certification."
+      }
+    },
+    {
+      "id": "scarf",
+      "name": "Scarf",
+      "family": "scarf",
+      "size_label": "Short",
+      "description": "Flat woven scarf with double-fold hems",
+      "category": "Wearable accessories",
+      "difficulty": "easy",
+      "version": 4,
+      "template_basis": "reviewed_flat_rectangle_specification",
+      "extras": [
+        "Matching thread"
+      ],
+      "pieces": [
+        {
+          "name": "Main panel",
+          "label": "Main panel",
+          "shape": "rectangle",
+          "finished_width_cm": 90,
+          "finished_height_cm": 18,
+          "width_cm": 92,
+          "height_cm": 20,
+          "quantity": 1,
+          "seam_allowance_cm": 1,
+          "seam_allowance_edges": "all_edges",
+          "edge_finish": "double_fold_0.5_plus_0.5_cm",
+          "allow_rotate": true
+        }
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "silk",
+          "viscose",
+          "polyester",
+          "wool"
+        ],
+        "construction": "Stable clean fabric; check thickness, drape, grain, fraying and condition. Physical suitability must be checked.",
+        "unknown_policy": "conditional_manual_check"
+      },
+      "status": "active",
+      "recommendation_enabled": true,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread"
+      ],
+      "validation": {
+        "level": "geometry_specification_checked",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [
+          "complete_panel_dimensions",
+          "edge_allowances",
+          "quantities",
+          "white_panel_renderer",
+          "conservative_damage_aware_fit"
+        ],
+        "pending": [
+          "Physical sewing/material suitability check"
+        ],
+        "note": "Activation is a geometric specification review, not physical product certification."
+      }
+    },
+    {
+      "id": "bookmark",
+      "name": "Bookmark",
+      "family": "bookmark",
+      "size_label": "Regular",
+      "description": "Turned two-layer fabric bookmark",
+      "category": "Scrap products",
+      "difficulty": "easy",
+      "version": 4,
+      "template_basis": "reviewed_flat_rectangle_specification",
+      "extras": [
+        "Matching thread"
+      ],
+      "pieces": [
+        {
+          "name": "Front / back",
+          "label": "Front / back",
+          "shape": "rectangle",
+          "finished_width_cm": 5,
+          "finished_height_cm": 18,
+          "width_cm": 7,
+          "height_cm": 20,
+          "quantity": 2,
+          "seam_allowance_cm": 1,
+          "seam_allowance_edges": "all_edges",
+          "edge_finish": "1_cm_joining_allowance",
+          "allow_rotate": true
+        }
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Stable clean fabric; check thickness, drape, grain, fraying and condition. Physical suitability must be checked.",
+        "unknown_policy": "conditional_manual_check"
+      },
+      "status": "active",
+      "recommendation_enabled": true,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread"
+      ],
+      "validation": {
+        "level": "geometry_specification_checked",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [
+          "complete_panel_dimensions",
+          "edge_allowances",
+          "quantities",
+          "white_panel_renderer",
+          "conservative_damage_aware_fit"
+        ],
+        "pending": [
+          "Physical sewing/material suitability check"
+        ],
+        "note": "Activation is a geometric specification review, not physical product certification."
+      }
+    },
+    {
+      "id": "patchwork_patch",
+      "name": "Patchwork Patch",
+      "family": "patchwork_patch",
+      "size_label": "Square",
+      "description": "Square patch with joining allowances",
+      "category": "Scrap products",
+      "difficulty": "easy",
+      "version": 4,
+      "template_basis": "reviewed_flat_rectangle_specification",
+      "extras": [
+        "Matching thread"
+      ],
+      "pieces": [
+        {
+          "name": "Main panel",
+          "label": "Main panel",
+          "shape": "rectangle",
+          "finished_width_cm": 10,
+          "finished_height_cm": 10,
+          "width_cm": 12,
+          "height_cm": 12,
+          "quantity": 1,
+          "seam_allowance_cm": 1,
+          "seam_allowance_edges": "all_edges",
+          "edge_finish": "1_cm_joining_allowance",
+          "allow_rotate": true
+        }
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Stable clean fabric; check thickness, drape, grain, fraying and condition. Physical suitability must be checked.",
+        "unknown_policy": "conditional_manual_check"
+      },
+      "status": "active",
+      "recommendation_enabled": true,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread"
+      ],
+      "validation": {
+        "level": "geometry_specification_checked",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [
+          "complete_panel_dimensions",
+          "edge_allowances",
+          "quantities",
+          "white_panel_renderer",
+          "conservative_damage_aware_fit"
+        ],
+        "pending": [
+          "Physical sewing/material suitability check"
+        ],
+        "note": "Activation is a geometric specification review, not physical product certification."
+      }
+    },
+    {
+      "id": "pencil_case",
+      "name": "Pencil Case",
+      "family": "pencil_case",
+      "category": "Bags",
+      "size_label": "Small stationery case",
+      "difficulty": "medium",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Body",
+          "label": "Body",
+          "shape": "rectangle",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Zipper",
+        "Lining optional"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Zipper",
+        "Lining optional"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "coin_purse",
+      "name": "Coin Purse",
+      "family": "coin_purse",
+      "category": "Bags",
+      "size_label": "Pocket",
+      "difficulty": "medium",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Outer body",
+          "label": "Outer body",
+          "shape": "rectangle",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Lining",
+          "label": "Lining",
+          "shape": "rectangle",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Zipper or clasp"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Zipper or clasp"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "drawstring_bag",
+      "name": "Drawstring Bag",
+      "family": "drawstring_bag",
+      "category": "Bags",
+      "size_label": "Small",
+      "difficulty": "easy",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Body",
+          "label": "Body",
+          "shape": "rectangle",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Casing",
+          "label": "Casing",
+          "shape": "rectangle",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Cord"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Cord"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "sling_bag",
+      "name": "Sling Bag",
+      "family": "sling_bag",
+      "category": "Bags",
+      "size_label": "Small",
+      "difficulty": "medium",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Body",
+          "label": "Body",
+          "shape": "curved",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Gusset",
+          "label": "Gusset",
+          "shape": "strip",
+          "quantity": 1,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Strap",
+          "label": "Strap",
+          "shape": "strip",
+          "quantity": 1,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Closure",
+        "Strap hardware",
+        "Reinforcement"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Closure",
+        "Strap hardware",
+        "Reinforcement"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "phone_sleeve",
+      "name": "Phone Sleeve",
+      "family": "phone_sleeve",
+      "category": "Bags",
+      "size_label": "Device-specific",
+      "difficulty": "easy",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Outer body",
+          "label": "Outer body",
+          "shape": "rectangle",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Lining",
+          "label": "Lining",
+          "shape": "rectangle",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Padding",
+        "Closure optional"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Padding",
+        "Closure optional"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "crop_top",
+      "name": "Crop Top",
+      "family": "crop_top",
+      "category": "Clothing",
+      "size_label": "Body measurements required",
+      "difficulty": "advanced",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Front",
+          "label": "Front",
+          "shape": "bodice",
+          "quantity": 1,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Back",
+          "label": "Back",
+          "shape": "bodice",
+          "quantity": 1,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Edge finishing"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Edge finishing"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "sleeveless_top",
+      "name": "Sleeveless Top",
+      "family": "sleeveless_top",
+      "category": "Clothing",
+      "size_label": "Body measurements required",
+      "difficulty": "advanced",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Front",
+          "label": "Front",
+          "shape": "bodice",
+          "quantity": 1,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Back",
+          "label": "Back",
+          "shape": "bodice",
+          "quantity": 1,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Binding"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Binding"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "mini_skirt",
+      "name": "Mini Skirt",
+      "family": "mini_skirt",
+      "category": "Clothing",
+      "size_label": "Waist/hip measurements required",
+      "difficulty": "advanced",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Front",
+          "label": "Front",
+          "shape": "trapezoid",
+          "quantity": 1,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Back",
+          "label": "Back",
+          "shape": "trapezoid",
+          "quantity": 1,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Waistband",
+          "label": "Waistband",
+          "shape": "strip",
+          "quantity": 1,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Elastic or zipper"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Elastic or zipper"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "cropped_jacket",
+      "name": "Cropped Jacket",
+      "family": "cropped_jacket",
+      "category": "Clothing",
+      "size_label": "Body measurements required",
+      "difficulty": "advanced",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Front",
+          "label": "Front",
+          "shape": "bodice",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Back",
+          "label": "Back",
+          "shape": "bodice",
+          "quantity": 1,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Sleeve",
+          "label": "Sleeve",
+          "shape": "sleeve",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Facing",
+          "label": "Facing",
+          "shape": "curved",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Fasteners",
+        "Interfacing"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Fasteners",
+        "Interfacing"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "bolero_jacket",
+      "name": "Bolero Jacket",
+      "family": "bolero_jacket",
+      "category": "Clothing",
+      "size_label": "Body measurements required",
+      "difficulty": "advanced",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Front",
+          "label": "Front",
+          "shape": "bodice",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Back",
+          "label": "Back",
+          "shape": "bodice",
+          "quantity": 1,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Sleeve",
+          "label": "Sleeve",
+          "shape": "sleeve",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Binding"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Binding"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "apron",
+      "name": "Apron",
+      "family": "apron",
+      "category": "Clothing",
+      "size_label": "Adult adjustable",
+      "difficulty": "medium",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Body",
+          "label": "Body",
+          "shape": "apron",
+          "quantity": 1,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Neck strap",
+          "label": "Neck strap",
+          "shape": "strip",
+          "quantity": 1,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Waist tie",
+          "label": "Waist tie",
+          "shape": "strip",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Strap hardware optional"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Strap hardware optional"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "fingerless_gloves",
+      "name": "Fingerless Gloves",
+      "family": "fingerless_gloves",
+      "category": "Wearable accessories",
+      "size_label": "Hand measurements required",
+      "difficulty": "advanced",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Hand",
+          "label": "Hand",
+          "shape": "hand",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Thumb",
+          "label": "Thumb",
+          "shape": "curved",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Stretch thread"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "required",
+        "minimum_percent": null,
+        "note": "Stretch percentage, direction and recovery need testing."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Stretch thread"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "mittens",
+      "name": "Mittens",
+      "family": "mittens",
+      "category": "Wearable accessories",
+      "size_label": "Hand measurements required",
+      "difficulty": "advanced",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Palm",
+          "label": "Palm",
+          "shape": "mitten",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Back",
+          "label": "Back",
+          "shape": "mitten",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Thumb",
+          "label": "Thumb",
+          "shape": "curved",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Insulating lining",
+        "Cuff"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Insulating lining",
+        "Cuff"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "socks",
+      "name": "Socks",
+      "family": "socks",
+      "category": "Wearable accessories",
+      "size_label": "Foot measurements required",
+      "difficulty": "advanced",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Foot",
+          "label": "Foot",
+          "shape": "sock",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Sole",
+          "label": "Sole",
+          "shape": "curved",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Cuff",
+          "label": "Cuff",
+          "shape": "strip",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Stretch thread"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "required",
+        "minimum_percent": null,
+        "note": "Stretch percentage, direction and recovery need testing."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Stretch thread"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "beanie",
+      "name": "Beanie",
+      "family": "beanie",
+      "category": "Wearable accessories",
+      "size_label": "Head circumference required",
+      "difficulty": "medium",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Crown",
+          "label": "Crown",
+          "shape": "curved",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Band",
+          "label": "Band",
+          "shape": "strip",
+          "quantity": 1,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Stretch thread"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "required",
+        "minimum_percent": null,
+        "note": "Stretch percentage, direction and recovery need testing."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Stretch thread"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "headband",
+      "name": "Headband",
+      "family": "headband",
+      "category": "Wearable accessories",
+      "size_label": "Head circumference required",
+      "difficulty": "easy",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Band",
+          "label": "Band",
+          "shape": "strip",
+          "quantity": 1,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Elastic or stretch fabric"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Elastic or stretch fabric"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "scrunchie",
+      "name": "Scrunchie",
+      "family": "scrunchie",
+      "category": "Wearable accessories",
+      "size_label": "Regular",
+      "difficulty": "easy",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Tube",
+          "label": "Tube",
+          "shape": "rectangle",
+          "quantity": 1,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Elastic"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Elastic"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "bucket_hat",
+      "name": "Bucket Hat",
+      "family": "bucket_hat",
+      "category": "Wearable accessories",
+      "size_label": "Head circumference required",
+      "difficulty": "advanced",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Crown",
+          "label": "Crown",
+          "shape": "circle",
+          "quantity": 1,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Side",
+          "label": "Side",
+          "shape": "curved",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Brim",
+          "label": "Brim",
+          "shape": "annulus",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Interfacing",
+        "Lining"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Interfacing",
+        "Lining"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "fabric_basket",
+      "name": "Fabric Basket",
+      "family": "fabric_basket",
+      "category": "Home accessories",
+      "size_label": "Small",
+      "difficulty": "medium",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Side",
+          "label": "Side",
+          "shape": "rectangle",
+          "quantity": 4,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Base",
+          "label": "Base",
+          "shape": "rectangle",
+          "quantity": 1,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Lining",
+          "label": "Lining",
+          "shape": "set",
+          "quantity": 1,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Stabilizer"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Stabilizer"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "oven_mitt",
+      "name": "Oven Mitt",
+      "family": "oven_mitt",
+      "category": "Home accessories",
+      "size_label": "Adult",
+      "difficulty": "advanced",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Outer",
+          "label": "Outer",
+          "shape": "mitten",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Lining",
+          "label": "Lining",
+          "shape": "mitten",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Insulation",
+          "label": "Insulation",
+          "shape": "mitten",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Certified heat-rated insulation",
+        "Heat-safe binding"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Certified heat-rated insulation",
+        "Heat-safe binding"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "Oven mitt requires certified heat protection tests; garment scraps alone are not safe insulation."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "tissue_holder",
+      "name": "Tissue Holder",
+      "family": "tissue_holder",
+      "category": "Home accessories",
+      "size_label": "Pack-specific",
+      "difficulty": "easy",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Body",
+          "label": "Body",
+          "shape": "rectangle",
+          "quantity": 1,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Thread"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Thread"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "wall_organizer",
+      "name": "Wall Organizer",
+      "family": "wall_organizer",
+      "category": "Home accessories",
+      "size_label": "Small",
+      "difficulty": "medium",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Backing",
+          "label": "Backing",
+          "shape": "rectangle",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Pocket",
+          "label": "Pocket",
+          "shape": "rectangle",
+          "quantity": 3,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Hanging loop",
+          "label": "Hanging loop",
+          "shape": "strip",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Hanging rod",
+        "Reinforcement"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Hanging rod",
+        "Reinforcement"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "keychain",
+      "name": "Keychain",
+      "family": "keychain",
+      "category": "Scrap products",
+      "size_label": "Small",
+      "difficulty": "easy",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Strap",
+          "label": "Strap",
+          "shape": "strip",
+          "quantity": 1,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Key ring",
+        "Load-bearing reinforcement"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Key ring",
+        "Load-bearing reinforcement"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "cardholder",
+      "name": "Cardholder",
+      "family": "cardholder",
+      "category": "Scrap products",
+      "size_label": "Card-specific",
+      "difficulty": "medium",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Outer",
+          "label": "Outer",
+          "shape": "rectangle",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Pocket",
+          "label": "Pocket",
+          "shape": "rectangle",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Interfacing"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Interfacing"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "fabric_bracelet",
+      "name": "Fabric Bracelet",
+      "family": "fabric_bracelet",
+      "category": "Scrap products",
+      "size_label": "Wrist-specific",
+      "difficulty": "easy",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Band",
+          "label": "Band",
+          "shape": "strip",
+          "quantity": 1,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Closure"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Closure"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "glasses_case",
+      "name": "Glasses Case",
+      "family": "glasses_case",
+      "category": "Scrap products",
+      "size_label": "Glasses-specific",
+      "difficulty": "medium",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Outer",
+          "label": "Outer",
+          "shape": "rectangle",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Lining",
+          "label": "Lining",
+          "shape": "rectangle",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Padding",
+        "Closure optional"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Padding",
+        "Closure optional"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "cable_organizer",
+      "name": "Cable Organizer",
+      "family": "cable_organizer",
+      "category": "Scrap products",
+      "size_label": "Small",
+      "difficulty": "easy",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Strap",
+          "label": "Strap",
+          "shape": "rounded_rectangle",
+          "quantity": 2,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Snap or hook-and-loop"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Snap or hook-and-loop"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "denim_flower",
+      "name": "Denim Flower",
+      "family": "denim_flower",
+      "category": "Scrap products",
+      "size_label": "Small",
+      "difficulty": "medium",
+      "version": 4,
+      "description": "Planned template; not available for recommendations.",
+      "pieces": [
+        {
+          "name": "Petal",
+          "label": "Petal",
+          "shape": "petal",
+          "quantity": 5,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        },
+        {
+          "name": "Center",
+          "label": "Center",
+          "shape": "circle",
+          "quantity": 1,
+          "width_cm": null,
+          "height_cm": null,
+          "finished_width_cm": null,
+          "finished_height_cm": null,
+          "seam_allowance_cm": null,
+          "seam_allowance_edges": "pending_validation",
+          "allow_rotate": false
+        }
+      ],
+      "extras": [
+        "Backing",
+        "Thread or suitable adhesive"
+      ],
+      "fabric_requirements": {
+        "supported_appearances": [
+          "denim"
+        ],
+        "construction": "Material, construction and fit requirements need validation.",
+        "unknown_policy": "not_recommendable"
+      },
+      "status": "planned",
+      "recommendation_enabled": false,
+      "stretch_requirements": {
+        "mode": "not_required",
+        "minimum_percent": null,
+        "note": "Use stable fabric; fiber appearance does not verify stretch."
+      },
+      "additional_supplies": [
+        "Matching thread",
+        "Backing",
+        "Thread or suitable adhesive"
+      ],
+      "validation": {
+        "level": "planned",
+        "physical_sample_tested": false,
+        "production_fit_verified": false,
+        "checks": [],
+        "pending": [
+          "Pattern drafting, seam/closure matching and physical prototype validation"
+        ],
+        "note": "No invented dimensions for unfinished templates."
+      },
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
     }
-  ]
+  ],
+  "activation_policy": "Only explicitly active, geometry-reviewed, non-prototype entries with complete panel specifications may be recommended. Physical suitability remains user-confirmed."
 }

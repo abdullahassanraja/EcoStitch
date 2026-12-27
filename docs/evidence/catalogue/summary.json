@@ -1,0 +1,272 @@
+{
+  "scope": "40 requested families plus retained child-shirt family",
+  "counts": {
+    "entries": 43,
+    "active_entries": 12,
+    "planned_entries": 31
+  },
+  "active": [
+    {
+      "id": "everyday_tote",
+      "name": "Everyday tote",
+      "family": "tote",
+      "size": "Regular"
+    },
+    {
+      "id": "mini_tote",
+      "name": "Mini tote",
+      "family": "mini_tote",
+      "size": "Mini"
+    },
+    {
+      "id": "zip_pouch",
+      "name": "Zip pouch",
+      "family": "zipper_pouch",
+      "size": "Regular"
+    },
+    {
+      "id": "cushion_cover",
+      "name": "Envelope cushion cover",
+      "family": "cushion_cover",
+      "size": "36 cm"
+    },
+    {
+      "id": "small_pouch",
+      "name": "Small zip pouch",
+      "family": "zipper_pouch",
+      "size": "Small"
+    },
+    {
+      "id": "pocket_tote",
+      "name": "Pocket tote",
+      "family": "tote",
+      "size": "Pocket"
+    },
+    {
+      "id": "placemat",
+      "name": "Placemat",
+      "family": "placemat",
+      "size": "Regular"
+    },
+    {
+      "id": "coaster",
+      "name": "Coaster",
+      "family": "coaster",
+      "size": "Square"
+    },
+    {
+      "id": "table_runner",
+      "name": "Table Runner",
+      "family": "table_runner",
+      "size": "Short"
+    },
+    {
+      "id": "scarf",
+      "name": "Scarf",
+      "family": "scarf",
+      "size": "Short"
+    },
+    {
+      "id": "bookmark",
+      "name": "Bookmark",
+      "family": "bookmark",
+      "size": "Regular"
+    },
+    {
+      "id": "patchwork_patch",
+      "name": "Patchwork Patch",
+      "family": "patchwork_patch",
+      "size": "Square"
+    }
+  ],
+  "planned": [
+    {
+      "id": "simple_shorts",
+      "name": "Simple shorts",
+      "family": "shorts",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "child_shirt",
+      "name": "Child's shirt",
+      "family": "child_shirt",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "simple_vest",
+      "name": "Simple vest",
+      "family": "vest",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "pencil_case",
+      "name": "Pencil Case",
+      "family": "pencil_case",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "coin_purse",
+      "name": "Coin Purse",
+      "family": "coin_purse",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "drawstring_bag",
+      "name": "Drawstring Bag",
+      "family": "drawstring_bag",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "sling_bag",
+      "name": "Sling Bag",
+      "family": "sling_bag",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "phone_sleeve",
+      "name": "Phone Sleeve",
+      "family": "phone_sleeve",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "crop_top",
+      "name": "Crop Top",
+      "family": "crop_top",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "sleeveless_top",
+      "name": "Sleeveless Top",
+      "family": "sleeveless_top",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "mini_skirt",
+      "name": "Mini Skirt",
+      "family": "mini_skirt",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "cropped_jacket",
+      "name": "Cropped Jacket",
+      "family": "cropped_jacket",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "bolero_jacket",
+      "name": "Bolero Jacket",
+      "family": "bolero_jacket",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "apron",
+      "name": "Apron",
+      "family": "apron",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "fingerless_gloves",
+      "name": "Fingerless Gloves",
+      "family": "fingerless_gloves",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "mittens",
+      "name": "Mittens",
+      "family": "mittens",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "socks",
+      "name": "Socks",
+      "family": "socks",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "beanie",
+      "name": "Beanie",
+      "family": "beanie",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "headband",
+      "name": "Headband",
+      "family": "headband",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "scrunchie",
+      "name": "Scrunchie",
+      "family": "scrunchie",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "bucket_hat",
+      "name": "Bucket Hat",
+      "family": "bucket_hat",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "fabric_basket",
+      "name": "Fabric Basket",
+      "family": "fabric_basket",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "oven_mitt",
+      "name": "Oven Mitt",
+      "family": "oven_mitt",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "tissue_holder",
+      "name": "Tissue Holder",
+      "family": "tissue_holder",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "wall_organizer",
+      "name": "Wall Organizer",
+      "family": "wall_organizer",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "keychain",
+      "name": "Keychain",
+      "family": "keychain",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "cardholder",
+      "name": "Cardholder",
+      "family": "cardholder",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "fabric_bracelet",
+      "name": "Fabric Bracelet",
+      "family": "fabric_bracelet",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "glasses_case",
+      "name": "Glasses Case",
+      "family": "glasses_case",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "cable_organizer",
+      "name": "Cable Organizer",
+      "family": "cable_organizer",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    },
+    {
+      "id": "denim_flower",
+      "name": "Denim Flower",
+      "family": "denim_flower",
+      "reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+    }
+  ],
+  "physical_product_validation": "not performed; active means reviewed geometric specification, not sewn-fit certification",
+  "images": "renderer exports, not browser screenshots"
+}

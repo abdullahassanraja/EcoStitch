@@ -8,7 +8,7 @@ const code=fs.readFileSync(path.join(__dirname,'../web/impact.js'),'utf8');
 const render=code.match(/  function renderProductPanels\(product\)\{[\s\S]*?\n  function showSelected/)[0].replace(/\n  function showSelected$/,'');
 const trace=code.match(/  function tracePattern[\s\S]*?\n  function drawLayout/)[0].replace(/\n  function drawLayout$/,'');
 const overlay=code.match(/  function drawLayout[\s\S]*?\n  function renderProductPanels/)[0].replace(/\n  function renderProductPanels$/,'');
-const products=JSON.parse(fs.readFileSync(path.join(__dirname,'../config/product_panels.json'),'utf8')).products;
+const products=JSON.parse(fs.readFileSync(path.join(__dirname,'../config/product_panels.json'),'utf8')).products.filter(p=>p.status==='active');
 function context(){return {rectangles:[],paths:[],fills:[],labels:[],beginPath(){this.path=[];},moveTo(x,y){this.path.push([x,y]);},lineTo(x,y){this.path.push([x,y]);},closePath(){},stroke(){this.paths.push(this.path);},fill(){this.fills.push({color:this.fillStyle,path:this.path});},setLineDash(){},fillRect(...r){this.fills.push({color:this.fillStyle,r});},strokeRect(...r){this.rectangles.push(r);},fillText(text){this.labels.push(text);},save(){},translate(){},rotate(){},restore(){}};}
 
 test('all product sizes render labelled white target patterns at one shared scale',()=>{

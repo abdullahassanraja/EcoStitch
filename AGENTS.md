@@ -1,7 +1,7 @@
 # EcoStitch AI V1
 
 - Work only in this AI V1 worktree on `ai-v1/*`. Preserve the original sibling app.
-- Current authorization: user follow-up adds a 50/50 target-pattern/source-placement preview plus shorts, child's shirt and vest prototypes. Preserve the Sprint 5 review snapshot. No unrelated stitching, retraining or paid services.
+- Current authorization: expand the product knowledge base with the requested families and active/planned validation gates. Prioritize simple geometry; unfinished clothing stays planned. Preserve existing overlay, damage avoidance and measurement provenance. No unrelated work, retraining or paid services.
 - Sprint 0 prepares isolation. Obtain explicit Sprint 0 approval before Sprint 1.
 - Sprints 3 and 4 are accepted. Sprint 5 software review is published; mobile acceptance is outstanding. Only the explicitly requested overlay/catalogue extension is authorized next.
 - Reuse existing code and tests. Keep changes small, readable and scoped.

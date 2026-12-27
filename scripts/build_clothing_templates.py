@@ -65,7 +65,8 @@ def build():
     ids={p['id'] for p in products}
     for p in products:
         p.update(category='Clothing',version=3,template_basis='unvalidated_clothing_prototype',
-                 prototype=True,pattern_notice=notice,fabric_requirements=requirements)
+                 prototype=True,pattern_notice=notice,fabric_requirements=requirements,
+                 status='planned',recommendation_enabled=False)
     library.update(version=3,products=[p for p in library['products'] if p['id'] not in ids]+products)
     path.write_text(json.dumps(library,indent=2)+'\n',encoding='utf-8')
     print('Saved three explicitly labelled clothing prototypes; no physical fit validation claimed.')

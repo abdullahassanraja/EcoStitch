@@ -23,7 +23,7 @@ class Sprint5Tests(unittest.TestCase):
         return dict(id='test',garment_type='pants',size_label='M',computed_panels=panels or [stock()],
                     confirmed_fabric=dict(fabric=fabric,status='confirmed' if fabric else 'unknown'))
     def test_library_has_consistent_cut_dimensions_for_all_families(self):
-        self.assertEqual({p['family'] for p in rec.CATALOGUE},{'tote','pouch','cushion','shorts','child_shirt','vest'})
+        self.assertTrue({'tote','mini_tote','zipper_pouch','cushion_cover','coaster','bookmark'}<={p['family'] for p in rec.CATALOGUE})
         self.assertEqual(len({p['id'] for p in rec.CATALOGUE}),len(rec.CATALOGUE))
         for product in rec.CATALOGUE:
             self.assertTrue(product['size_label']);self.assertTrue(product['fabric_requirements']['construction'])
@@ -53,7 +53,7 @@ class Sprint5Tests(unittest.TestCase):
         result=rec.recommend(self.garment(panels=[stock(3,500)]))
         self.assertEqual(result['candidates'],[])
         self.assertEqual(len(result['excluded']),len(rec.CATALOGUE))
-        self.assertTrue(all(p['reason'] in ('insufficient_area','no_layout_found') for p in result['excluded']))
+        self.assertTrue(all(p['reason'] in ('insufficient_area','no_layout_found','fabric_suitability') for p in result['excluded']))
     def test_small_sizes_fit_narrow_leg_stock_without_forcing_regular_sizes(self):
         panels=[stock(18,64),{**stock(19,64),'id':'V2'}]
         result=rec.recommend(self.garment(panels=panels))

@@ -129,7 +129,7 @@ document.addEventListener('eco:authenticated', () => {
     byId('selected-fit-explanation').textContent=product.fit_explanation || 'All cut pieces fit within the estimated source panels.';
     const pieces=byId('selected-idea-pieces');pieces.replaceChildren();
     product.pieces.forEach(piece=>{const row=document.createElement('div');row.className='idea-piece';const title=document.createElement('strong');title.textContent=`${piece.name} × ${piece.quantity}`;const dims=document.createElement('span');dims.textContent=`${piece.width_cm} × ${piece.height_cm} cm (cut)`;row.append(title,dims);pieces.append(row);});
-    byId('selected-idea-extras').textContent='Tools: thread, needle or sewing machine, scissors and ruler.'+(product.extras.length?' Also needed: '+product.extras.join(', '):'');
+    byId('selected-idea-extras').textContent='Difficulty: '+product.difficulty+'. Tools: needle or sewing machine, scissors and ruler. Supplies: '+(product.additional_supplies||product.extras).join(', ')+'. '+product.fabric_requirements.construction;
     byId('btn-complete-upcycle').disabled=ideas.completed;
     byId('idea-completion-status').textContent=ideas.completed?'Completed and recorded in your Green Meter. You can undo this from the meter.':'Mark complete only after you finish making the product.';
   }
@@ -151,7 +151,7 @@ document.addEventListener('eco:authenticated', () => {
         const card=document.createElement('article');card.className='idea-card'+(current?.id===product.id?' selected':'');
         const top=document.createElement('div');top.className='idea-card-top';const icon=document.createElement('div');icon.className='idea-icon';icon.append(productIcon(product));
         const heading=document.createElement('div');const category=document.createElement('div');category.className='idea-category';category.textContent=(rank===0?`Best fabric use • ${product.category}`:product.category)+' · '+product.size_label;const title=document.createElement('h2');title.textContent=product.name;heading.append(category,title);top.append(icon,heading);
-        const description=document.createElement('p');description.textContent=product.description;
+        const description=document.createElement('p');description.textContent=product.description+' · '+product.difficulty+' difficulty';
         const fit=document.createElement('span');fit.className='idea-fit';fit.textContent=product.prototype?'Prototype · geometry fit only':'Geometry fits · check fabric condition';
         const stats=document.createElement('div');stats.className='idea-stats';const required=document.createElement('span');required.textContent=`${number(product.required_area_cm2)} cm² needed`;const use=document.createElement('strong');use.textContent=`${product.utilization_percent}% use`;stats.append(required,use);
         const choose=document.createElement('button');choose.type='button';choose.className='idea-choose';choose.textContent=current?.id===product.id?'Selected ✓':'Choose '+product.name;choose.disabled=data.completed;

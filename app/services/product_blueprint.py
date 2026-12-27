@@ -55,8 +55,8 @@ def pattern_pdf(data, paper='A4'):
     lines=[f"Source: {data['garment_type'].replace('_',' ').title()} / {data['size_label']}",
            f"Estimated source area: {data['source_area_cm2']:g} cm2 | Reserve: {data['loss_percent']:g}%",
            f"Usable budget: {data['available_area_cm2']:g} cm2 | Required cut area: {data['required_area_cm2']:g} cm2",
-           'All cut dimensions include 1 cm seam allowance on EACH edge.',
-           'Solid line = cut. Dashed line = seam allowance reference.',
+           'All cut dimensions include 1 cm edge allowance on EACH edge (seam or specified hem).',
+           'Solid line = cut. Dashed line = finished edge / seam reference.',
            'Use one master per panel type; cut the stated quantity.',
            'Sewing instructions are optional and are not included in this phase.']
     c.setFont('Helvetica',10)
@@ -66,6 +66,8 @@ def pattern_pdf(data, paper='A4'):
         c.setFont('Helvetica-Bold',11);c.drawString(36,y,f"{p['id']} - {p['name']} | Cut {p['quantity']}");y-=19
         c.setFont('Helvetica',10)
         c.drawString(36,y,f"Cut: {p['width_cm']:g} x {p['height_cm']:g} cm | Finished: {p['finished_width_cm']:g} x {p['finished_height_cm']:g} cm");y-=27
+        if p.get('edge_finish')=='double_fold_0.5_plus_0.5_cm':
+            c.setFont('Helvetica',9);c.drawString(36,y,'Edge finish: fold 0.5 cm, then 0.5 cm on each edge.');y-=18
     c.drawString(36,y,'Also needed: '+', '.join(['Matching thread, needle or sewing machine, scissors, ruler']));y-=18
     c.drawString(36,y,', '.join(data['extras']) if data['extras'] else 'No additional fasteners required by this template.');y-=32
     c.setFont('Helvetica-Bold',10);c.drawString(36,y,'PRINT CHECK: 100% / actual size. Disable fit-to-page.');y-=18

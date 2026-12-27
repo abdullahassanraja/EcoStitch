@@ -6,9 +6,9 @@ supplied geometry/scale only; actual seams, grain, strength and sewing fit need 
 import hashlib
 import json
 import math
-from pathlib import Path
 from app.services import local_store
 from app.services.panel_geometry import summarize_area
+from app.services.product_library import CATALOGUE, LIBRARY, activation_errors
 
 
 def piece(name, width, height, quantity=1, rotate=False):
@@ -17,16 +17,14 @@ def piece(name, width, height, quantity=1, rotate=False):
             'quantity':quantity, 'allow_rotate':rotate}
 
 
-CATALOGUE = json.loads((Path(__file__).resolve().parents[2] / 'config/product_panels.json').read_text(encoding='utf-8'))['products']
-
-
 def products():
     with local_store.connection() as db:
         for product in CATALOGUE:
             db.execute('INSERT INTO product_templates VALUES (?,?) ON CONFLICT(id) DO UPDATE SET document=excluded.document', (product['id'],json.dumps(product)))
         rows = db.execute('SELECT document FROM product_templates ORDER BY id').fetchall()
     active={p['id'] for p in CATALOGUE}
-    return [json.loads(row['document']) for row in rows if json.loads(row['document'])['id'] in active]
+    values=[json.loads(row['document']) for row in rows]
+    return [p for p in values if p['id'] in active and not activation_errors(p)]
 
 
 def fingerprint(panels):
