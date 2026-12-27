@@ -80,7 +80,7 @@ def overlaps_hole(holes,x,y,w,h):
     return False
 
 
-def pack(panels,pieces):
+def pack(panels,pieces,reverse=False):
     require_cutting_stock(panels)
     stocks=[]
     for panel in panels:
@@ -99,7 +99,7 @@ def pack(panels,pieces):
     targets.sort(key=lambda p: (-p['width_cm']*p['height_cm'],p['piece_id']))
     for target in targets:
         found=False
-        for stock in stocks:
+        for stock in (list(reversed(stocks)) if reverse else stocks):
             orientations=[(target['width_cm'],target['height_cm'],False)]
             if target['allow_rotate'] and target['width_cm']!=target['height_cm']:
                 orientations.append((target['height_cm'],target['width_cm'],True))
@@ -109,6 +109,7 @@ def pack(panels,pieces):
                 # Integer-centimetre search plus exact edges of already placed pieces.
                 xs=sorted(set(range(math.floor(stock['width_cm']-width)+1)) | {round(p['x_cm']+p['width_cm'],6) for p in stock['placements']})
                 ys=sorted(set(range(math.floor(stock['height_cm']-height)+1)) | {round(p['y_cm']+p['height_cm'],6) for p in stock['placements']})
+                if reverse:xs.reverse();ys.reverse()
                 for y in ys:
                     for x in xs:
                         if x+width>stock['width_cm']+1e-7 or y+height>stock['height_cm']+1e-7:

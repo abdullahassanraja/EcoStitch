@@ -4,6 +4,7 @@ import math
 from pathlib import Path
 
 LIBRARY=json.loads((Path(__file__).resolve().parents[2]/'config/product_panels.json').read_text(encoding='utf-8'))
+MOCKUPS=json.loads((Path(__file__).resolve().parents[2]/'config/product_mockups.json').read_text(encoding='utf-8'))['products']
 
 
 def activation_errors(product):
@@ -30,6 +31,15 @@ def activation_errors(product):
         for axis in ('width','height'):
             if not math.isclose(p[axis+'_cm'],p['finished_'+axis+'_cm']+2*p['seam_allowance_cm'],abs_tol=.001):
                 errors.append('allowance_mismatch')
+    scene=MOCKUPS.get(product.get('id'),{})
+    components=scene.get('components',[])
+    expected={f'{i}:{q}' for i,p in enumerate(pieces,1)
+              if type(p.get('quantity')) is int and 0<p['quantity']<=100 for q in range(1,p['quantity']+1)}
+    if not components or {c.get('patch') for c in components}!=expected:errors.append('mockup_mapping_missing')
+    for c in components:
+        quad=c.get('quad',[])
+        if len(quad)!=4 or any(len(point)!=2 or not all(type(v) in (int,float) and math.isfinite(v) for v in point) for point in quad):
+            errors.append('mockup_coordinates_invalid')
     return sorted(set(errors))
 
 

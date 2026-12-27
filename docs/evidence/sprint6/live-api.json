@@ -1,0 +1,302 @@
+{
+  "evidence": "Existing repository-shirt test account, live API; not browser screenshot",
+  "source_reviews_unchanged": true,
+  "previews": [
+    {
+      "product": "small_pouch",
+      "patches": 2,
+      "measurement_mode": "quick",
+      "mapping": [
+        {
+          "component": "Rear body",
+          "patch_id": "1:2",
+          "texture_uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "quad": [
+            [
+              185,
+              305
+            ],
+            [
+              680,
+              280
+            ],
+            [
+              720,
+              630
+            ],
+            [
+              190,
+              650
+            ]
+          ]
+        },
+        {
+          "component": "Front body",
+          "patch_id": "1:1",
+          "texture_uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "quad": [
+            [
+              180,
+              330
+            ],
+            [
+              695,
+              310
+            ],
+            [
+              710,
+              655
+            ],
+            [
+              165,
+              670
+            ]
+          ]
+        }
+      ],
+      "scale_note": "Approximate size-based estimate; not a physically verified cutting pattern."
+    },
+    {
+      "product": "pocket_tote",
+      "patches": 4,
+      "measurement_mode": "quick",
+      "mapping": [
+        {
+          "component": "Handle left",
+          "patch_id": "2:1",
+          "texture_uv": [
+            0,
+            0,
+            1,
+            0.4
+          ],
+          "quad": [
+            [
+              280,
+              330
+            ],
+            [
+              308,
+              330
+            ],
+            [
+              316,
+              115
+            ],
+            [
+              290,
+              115
+            ]
+          ]
+        },
+        {
+          "component": "Handle crown",
+          "patch_id": "2:1",
+          "texture_uv": [
+            0,
+            0.4,
+            1,
+            0.6
+          ],
+          "quad": [
+            [
+              290,
+              115
+            ],
+            [
+              316,
+              115
+            ],
+            [
+              560,
+              115
+            ],
+            [
+              580,
+              140
+            ]
+          ]
+        },
+        {
+          "component": "Handle right",
+          "patch_id": "2:1",
+          "texture_uv": [
+            0,
+            0.6,
+            1,
+            1
+          ],
+          "quad": [
+            [
+              552,
+              135
+            ],
+            [
+              580,
+              140
+            ],
+            [
+              600,
+              330
+            ],
+            [
+              571,
+              330
+            ]
+          ]
+        },
+        {
+          "component": "Handle left",
+          "patch_id": "2:2",
+          "texture_uv": [
+            0,
+            0,
+            1,
+            0.4
+          ],
+          "quad": [
+            [
+              312,
+              330
+            ],
+            [
+              340,
+              330
+            ],
+            [
+              348,
+              115
+            ],
+            [
+              322,
+              115
+            ]
+          ]
+        },
+        {
+          "component": "Handle crown",
+          "patch_id": "2:2",
+          "texture_uv": [
+            0,
+            0.4,
+            1,
+            0.6
+          ],
+          "quad": [
+            [
+              322,
+              115
+            ],
+            [
+              348,
+              115
+            ],
+            [
+              592,
+              115
+            ],
+            [
+              612,
+              140
+            ]
+          ]
+        },
+        {
+          "component": "Handle right",
+          "patch_id": "2:2",
+          "texture_uv": [
+            0,
+            0.6,
+            1,
+            1
+          ],
+          "quad": [
+            [
+              584,
+              135
+            ],
+            [
+              612,
+              140
+            ],
+            [
+              632,
+              330
+            ],
+            [
+              603,
+              330
+            ]
+          ]
+        },
+        {
+          "component": "Rear body",
+          "patch_id": "1:2",
+          "texture_uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "quad": [
+            [
+              235,
+              285
+            ],
+            [
+              674,
+              300
+            ],
+            [
+              710,
+              730
+            ],
+            [
+              200,
+              730
+            ]
+          ]
+        },
+        {
+          "component": "Front body",
+          "patch_id": "1:1",
+          "texture_uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "quad": [
+            [
+              210,
+              320
+            ],
+            [
+              650,
+              310
+            ],
+            [
+              680,
+              750
+            ],
+            [
+              180,
+              750
+            ]
+          ]
+        }
+      ],
+      "scale_note": "Approximate size-based estimate; not a physically verified cutting pattern."
+    }
+  ]
+}

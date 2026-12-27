@@ -124,6 +124,7 @@ document.addEventListener('eco:authenticated', () => {
     byId('selected-idea').hidden=!product;
     if(!product)return;
     byId('selected-idea-title').textContent=product.name;
+    window.EcoCutting?.open(activeId,product);
     drawLayout(product);
     renderProductPanels(product);
     byId('selected-fit-explanation').textContent=product.fit_explanation || 'All cut pieces fit within the estimated source panels.';

@@ -1,6 +1,8 @@
 """Selected-product blueprint and true-size tiled cutting pattern export."""
 import io
 import math
+import textwrap
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4, letter
 from reportlab.lib.units import cm
@@ -51,16 +53,20 @@ def pattern_pdf(data, paper='A4'):
         c.drawString(36,23,'Source geometry estimate | Verify actual fabric before cutting | Page '+str(c.getPageNumber()))
         c.showPage()
     header('Selected product cutting specifications')
+    full_size=data.get('full_size_patterns',True)
     y=page_h-95
     lines=[f"Source: {data['garment_type'].replace('_',' ').title()} / {data['size_label']}",
+           'Measurement basis: '+data.get('measurement_basis','unknown').replace('_',' '),
+           data.get('measurement_note','Estimated source geometry; verify actual cutting dimensions.'),
            f"Estimated source area: {data['source_area_cm2']:g} cm2 | Reserve: {data['loss_percent']:g}%",
            f"Usable budget: {data['available_area_cm2']:g} cm2 | Required cut area: {data['required_area_cm2']:g} cm2",
            'All cut dimensions include 1 cm edge allowance on EACH edge (seam or specified hem).',
            'Solid line = cut. Dashed line = finished edge / seam reference.',
-           'Use one master per panel type; cut the stated quantity.',
+           'Use one master per panel type; cut the stated quantity.' if full_size else 'ESTIMATED OVERVIEW ONLY: no physically scaled pattern masters are included.',
            'Sewing instructions are optional and are not included in this phase.']
     c.setFont('Helvetica',10)
-    for line in lines:c.drawString(36,y,line);y-=19
+    for line in lines:
+        for part in textwrap.wrap(line,92):c.drawString(36,y,part);y-=17
     y-=12
     for p in data['panels']:
         c.setFont('Helvetica-Bold',11);c.drawString(36,y,f"{p['id']} - {p['name']} | Cut {p['quantity']}");y-=19
@@ -68,12 +74,20 @@ def pattern_pdf(data, paper='A4'):
         c.drawString(36,y,f"Cut: {p['width_cm']:g} x {p['height_cm']:g} cm | Finished: {p['finished_width_cm']:g} x {p['finished_height_cm']:g} cm");y-=27
         if p.get('edge_finish')=='double_fold_0.5_plus_0.5_cm':
             c.setFont('Helvetica',9);c.drawString(36,y,'Edge finish: fold 0.5 cm, then 0.5 cm on each edge.');y-=18
+    for reference in data.get('assembly_references',[]):
+        c.setFont('Helvetica',9)
+        for line in textwrap.wrap(reference,98):c.drawString(36,y,line);y-=14
     c.drawString(36,y,'Also needed: '+', '.join(['Matching thread, needle or sewing machine, scissors, ruler']));y-=18
     c.drawString(36,y,', '.join(data['extras']) if data['extras'] else 'No additional fasteners required by this template.');y-=32
     c.setFont('Helvetica-Bold',10);c.drawString(36,y,'PRINT CHECK: 100% / actual size. Disable fit-to-page.');y-=18
     c.setFont('Helvetica',9);c.drawString(36,y,'This square must measure exactly 5 x 5 cm after printing.')
     c.rect(36,y-12-5*cm,5*cm,5*cm)
     footer()
+    if data.get('cutting_overlay'):
+        header('Reviewed placements on original garment photograph')
+        c.drawImage(ImageReader(io.BytesIO(data['cutting_overlay'])),40,90,width=page_w-80,height=page_h-200,preserveAspectRatio=True,anchor='c')
+        c.setFont('Helvetica',9);c.drawString(36,55,'Labels match the target panel IDs. Visible confirmed material only; damage/clearance excluded.')
+        footer()
     for stock in data['layout']:
         header('Source layout '+stock['id']+' | Placement overview (scaled)')
         w,h=stock['width_cm'],stock['height_cm']
@@ -87,9 +101,11 @@ def pattern_pdf(data, paper='A4'):
             x=x0+p['x_cm']*scale;y=y0-(p['y_cm']+p['height_cm'])*scale
             c.setFillColorRGB(.8,1,.1);c.rect(x,y,p['width_cm']*scale,p['height_cm']*scale,fill=1)
             c.setFillColorRGB(*green);c.setFont('Helvetica',7)
-            c.drawString(x+3,y+5,p['piece_id']+' '+p['name'][:16])
-        c.setFont('Helvetica',9);c.drawString(36,45,'Use the full-size masters on the following pages, not this scaled layout.')
+            c.drawString(x+3,y+5,'P'+p['piece_id']+' '+p['name'][:16])
+        c.setFont('Helvetica',9);c.drawString(36,45,'Use the following full-size masters, not this scaled layout.' if full_size else 'Estimated overview only. Verify measurements before generating physical cutting masters.')
         footer()
+    if not full_size:
+        c.save();return out.getvalue()
     left,bottom=36,64
     tile_w=(page_w-72)/cm;tile_h=(page_h-160)/cm
     overlap=1.0
@@ -100,6 +116,8 @@ def pattern_pdf(data, paper='A4'):
         for row in range(rows):
             for col in range(cols):
                 header(f"{p['id']} {p['name']} | Cut {p['quantity']} | {w:g} x {h:g} cm | 1 cm allowance")
+                if data.get('measurement_mode')=='quick':
+                    c.setFont('Helvetica-Bold',8);c.drawString(36,page_h-91,'QUICK MODE ESTIMATE - verify actual garment dimensions before cutting.')
                 c.setFont('Helvetica',9)
                 c.drawString(36,page_h-79,f'Tile row {row+1}/{rows}, column {col+1}/{cols} | {paper} | 100% scale | 1 cm tile overlap')
                 ox=col*(tile_w-overlap);oy=row*(tile_h-overlap)

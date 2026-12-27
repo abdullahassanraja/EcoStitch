@@ -1,0 +1,2 @@
+# Preserve PDF byte offsets and checksums in Sprint 6 evidence on Windows.
+docs/evidence/sprint6/*.pdf binary

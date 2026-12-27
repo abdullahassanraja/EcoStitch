@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="workspace-theme.css?v=20261205_01">
   <link rel="stylesheet" href="segmentation-review.css?v=sprint4">
   <link rel="stylesheet" href="panel-review.css?v=pattern5">
-  <link rel="stylesheet" href="recommendations.css?v=catalogue4">
+  <link rel="stylesheet" href="recommendations.css?v=sprint6">
 </head>
 <body class="auth-pending">
   <div id="public-site">
@@ -809,17 +809,34 @@
                 </section>
                 <section class="product-source-window" aria-label="Target pieces over confirmed source regions">
                   <h3 class="product-section-title">2. Where they come from</h3>
-                  <p class="ideas-note">Blue: confirmed usable source regions. Green: numbered product pieces. White holes remain excluded. Visible fabric only.</p>
-                  <canvas id="idea-layout" width="640" height="440" aria-label="Numbered product pieces placed inside confirmed usable garment regions"></canvas>
+                  <p class="ideas-note">Generate the cutting preview below to see numbered target pieces on your original photograph. Damage and clearance stay excluded. Visible fabric only.</p>
+                  <canvas hidden id="idea-layout" width="640" height="440" aria-label="Numbered product pieces placed inside confirmed usable garment regions"></canvas>
+                  <img id="cutting-photo" hidden alt="Verified target panels over the original garment photograph">
                   <div id="source-placement-list" class="ideas-note"></div>
                   <p class="ideas-note">Geometric fit preview, not physical cutting instructions. Check scale, seams, grain and condition. Views use independent display scales.</p>
                 </section>
               </div>
+              <section class="cutting-workspace" aria-label="Verified cutting and actual fabric product preview">
+                <h3>From your fabric</h3>
+                <p id="cutting-status" role="status"></p>
+                <div class="cutting-actions"><button type="button" id="cutting-generate">Generate cutting preview</button><button type="button" id="cutting-alternate">Try another layout</button></div>
+                <details id="cutting-adjustments" hidden><summary>Adjust a placement</summary>
+                  <div class="cutting-form"><label>Target panel<select id="cutting-piece"></select></label><label>Source region<select id="cutting-stock"></select></label>
+                    <label>X position (cm)<input id="cutting-x" type="number" min="0" max="500" step="0.1"></label><label>Y position (cm)<input id="cutting-y" type="number" min="0" max="500" step="0.1"></label>
+                    <label><input id="cutting-rotate" type="checkbox"> Rotate 90° (only if permitted)</label><button type="button" id="cutting-apply">Validate and apply</button></div>
+                  <p>Coordinates use the selected source region's flat measurement plane. Damage, clearance, overlap and required quantities are checked automatically.</p>
+                </details>
+                <div class="cutting-results"><article><h4>Actual extracted panels</h4><img id="cutting-patches" hidden alt="Actual garment fabric patches with target labels and dimensions"></article>
+                  <article><h4>Illustrative product preview</h4><img id="cutting-mockup" hidden alt="Illustrative finished product using only the extracted garment fabric"></article></div>
+                <p id="cutting-provenance" class="ideas-note"></p>
+                <div class="cutting-actions"><button type="button" id="cutting-confirm">Confirm cutting review</button><label>Print paper<select id="cutting-paper"><option>A4</option><option>Letter</option></select></label><button type="button" id="cutting-pdf">Download reviewed cutting PDF</button></div>
+                <p class="ideas-note">Quick mode remains approximate. Verify actual garment dimensions and the 5 cm print square. No hidden fabric, guaranteed fit or sewing instructions are implied.</p>
+              </section>
               <details><summary>Panel cutting list</summary><div id="selected-idea-pieces"></div></details>
               <p id="selected-fit-explanation" class="ideas-note"></p>
               <div class="product-export-controls" hidden><label for="product-paper">Print paper</label><select id="product-paper"><option value="A4">A4</option><option value="Letter">Letter</option></select></div>
               <button type="button" class="recommend-primary" id="btn-product-pdf" hidden>Download product panels PDF <span>↓</span></button>
-              <p class="ideas-note">Source mapping and cutting are not part of this stage.</p>
+              <p class="ideas-note">Reviewed source mapping and exports are available above. Product patterns still require physical checks.</p>
               <p id="selected-idea-extras" class="ideas-note"></p>
               <button type="button" class="recommend-primary" id="btn-complete-upcycle">I’ve completed this upcycle <span>✓</span></button>
               <p id="idea-completion-status" class="ideas-note" role="status"></p>
@@ -948,7 +965,8 @@
   <script src="fabric-review.js?v=sprint4"></script>
   <script src="pattern-view.js?v=pattern5"></script>
   <script src="panel-review.js?v=sprint5"></script>
-  <script src="impact.js?v=catalogue4"></script>
+  <script src="impact.js?v=sprint6"></script>
+  <script src="cutting-review.js?v=sprint6"></script>
   <script src="marketplace.js?v=20261205_seller_orders_02"></script>
 </body>
 </html>

@@ -75,7 +75,16 @@
           "Physical sewing/material suitability check"
         ],
         "note": "Activation is a geometric specification review, not physical product certification."
-      }
+      },
+      "mockup": {
+        "template_id": "everyday_tote",
+        "status": "ready",
+        "engine": "opencv_perspective_v1"
+      },
+      "assembly_references": [
+        "P1 body pair: sides and bottom; upper edges remain the opening.",
+        "P2 handle pair: reference attachments on P1 upper edges; verify strength before making."
+      ]
     },
     {
       "id": "mini_tote",
@@ -151,7 +160,16 @@
           "Physical sewing/material suitability check"
         ],
         "note": "Activation is a geometric specification review, not physical product certification."
-      }
+      },
+      "mockup": {
+        "template_id": "mini_tote",
+        "status": "ready",
+        "engine": "opencv_perspective_v1"
+      },
+      "assembly_references": [
+        "P1 body pair: sides and bottom; upper edges remain the opening.",
+        "P2 handle pair: reference attachments on P1 upper edges; verify strength before making."
+      ]
     },
     {
       "id": "zip_pouch",
@@ -220,7 +238,15 @@
           "Physical sewing/material suitability check"
         ],
         "note": "Activation is a geometric specification review, not physical product certification."
-      }
+      },
+      "mockup": {
+        "template_id": "zip_pouch",
+        "status": "ready",
+        "engine": "opencv_perspective_v1"
+      },
+      "assembly_references": [
+        "P1 body pair: zipper opening at upper edges; remaining perimeter joins."
+      ]
     },
     {
       "id": "cushion_cover",
@@ -302,7 +328,15 @@
           "Physical sewing/material suitability check"
         ],
         "note": "Activation is a geometric specification review, not physical product certification."
-      }
+      },
+      "mockup": {
+        "template_id": "cushion_cover",
+        "status": "ready",
+        "engine": "opencv_perspective_v1"
+      },
+      "assembly_references": [
+        "P1 front to P2 overlapping envelope backs; verify overlap and finished insert fit."
+      ]
     },
     {
       "id": "small_pouch",
@@ -371,7 +405,15 @@
           "Physical sewing/material suitability check"
         ],
         "note": "Activation is a geometric specification review, not physical product certification."
-      }
+      },
+      "mockup": {
+        "template_id": "small_pouch",
+        "status": "ready",
+        "engine": "opencv_perspective_v1"
+      },
+      "assembly_references": [
+        "P1 body pair: zipper opening at upper edges; remaining perimeter joins."
+      ]
     },
     {
       "id": "pocket_tote",
@@ -447,7 +489,16 @@
           "Physical sewing/material suitability check"
         ],
         "note": "Activation is a geometric specification review, not physical product certification."
-      }
+      },
+      "mockup": {
+        "template_id": "pocket_tote",
+        "status": "ready",
+        "engine": "opencv_perspective_v1"
+      },
+      "assembly_references": [
+        "P1 body pair: sides and bottom; upper edges remain the opening.",
+        "P2 handle pair: reference attachments on P1 upper edges; verify strength before making."
+      ]
     },
     {
       "id": "simple_shorts",
@@ -887,7 +938,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "child_shirt",
@@ -2078,7 +2134,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "simple_vest",
@@ -2745,7 +2806,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "placemat",
@@ -2811,7 +2877,15 @@
           "Physical sewing/material suitability check"
         ],
         "note": "Activation is a geometric specification review, not physical product certification."
-      }
+      },
+      "mockup": {
+        "template_id": "placemat",
+        "status": "ready",
+        "engine": "opencv_perspective_v1"
+      },
+      "assembly_references": [
+        "P1 front/back pair: perimeter joining reference; verify edge finish."
+      ]
     },
     {
       "id": "coaster",
@@ -2877,7 +2951,15 @@
           "Physical sewing/material suitability check"
         ],
         "note": "Activation is a geometric specification review, not physical product certification."
-      }
+      },
+      "mockup": {
+        "template_id": "coaster",
+        "status": "ready",
+        "engine": "opencv_perspective_v1"
+      },
+      "assembly_references": [
+        "P1 front/back pair: perimeter joining reference; verify edge finish."
+      ]
     },
     {
       "id": "table_runner",
@@ -2943,7 +3025,15 @@
           "Physical sewing/material suitability check"
         ],
         "note": "Activation is a geometric specification review, not physical product certification."
-      }
+      },
+      "mockup": {
+        "template_id": "table_runner",
+        "status": "ready",
+        "engine": "opencv_perspective_v1"
+      },
+      "assembly_references": [
+        "P1 perimeter: specified double-fold hem reference."
+      ]
     },
     {
       "id": "scarf",
@@ -3011,7 +3101,15 @@
           "Physical sewing/material suitability check"
         ],
         "note": "Activation is a geometric specification review, not physical product certification."
-      }
+      },
+      "mockup": {
+        "template_id": "scarf",
+        "status": "ready",
+        "engine": "opencv_perspective_v1"
+      },
+      "assembly_references": [
+        "P1 perimeter: specified double-fold hem reference."
+      ]
     },
     {
       "id": "bookmark",
@@ -3077,7 +3175,15 @@
           "Physical sewing/material suitability check"
         ],
         "note": "Activation is a geometric specification review, not physical product certification."
-      }
+      },
+      "mockup": {
+        "template_id": "bookmark",
+        "status": "ready",
+        "engine": "opencv_perspective_v1"
+      },
+      "assembly_references": [
+        "P1 front/back pair: perimeter joining reference; verify edge finish."
+      ]
     },
     {
       "id": "patchwork_patch",
@@ -3143,7 +3249,15 @@
           "Physical sewing/material suitability check"
         ],
         "note": "Activation is a geometric specification review, not physical product certification."
-      }
+      },
+      "mockup": {
+        "template_id": "patchwork_patch",
+        "status": "ready",
+        "engine": "opencv_perspective_v1"
+      },
+      "assembly_references": [
+        "P1 joining allowances: retain for later patchwork seams."
+      ]
     },
     {
       "id": "pencil_case",
@@ -3205,7 +3319,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "coin_purse",
@@ -3278,7 +3397,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "drawstring_bag",
@@ -3351,7 +3475,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "sling_bag",
@@ -3441,7 +3570,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "phone_sleeve",
@@ -3516,7 +3650,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "crop_top",
@@ -3589,7 +3728,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "sleeveless_top",
@@ -3662,7 +3806,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "mini_skirt",
@@ -3748,7 +3897,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "cropped_jacket",
@@ -3849,7 +4003,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "bolero_jacket",
@@ -3935,7 +4094,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "apron",
@@ -4021,7 +4185,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "fingerless_gloves",
@@ -4094,7 +4263,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "mittens",
@@ -4182,7 +4356,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "socks",
@@ -4268,7 +4447,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "beanie",
@@ -4341,7 +4525,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "headband",
@@ -4401,7 +4590,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "scrunchie",
@@ -4461,7 +4655,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "bucket_hat",
@@ -4549,7 +4748,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "fabric_basket",
@@ -4635,7 +4839,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "oven_mitt",
@@ -4723,7 +4932,12 @@
         ],
         "note": "Oven mitt requires certified heat protection tests; garment scraps alone are not safe insulation."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "tissue_holder",
@@ -4783,7 +4997,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "wall_organizer",
@@ -4871,7 +5090,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "keychain",
@@ -4933,7 +5157,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "cardholder",
@@ -5006,7 +5235,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "fabric_bracelet",
@@ -5066,7 +5300,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "glasses_case",
@@ -5141,7 +5380,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "cable_organizer",
@@ -5201,7 +5445,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     },
     {
       "id": "denim_flower",
@@ -5273,7 +5522,12 @@
         ],
         "note": "No invented dimensions for unfinished templates."
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection."
+      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
+      "mockup": {
+        "template_id": null,
+        "status": "planned",
+        "engine": "opencv_perspective_v1"
+      }
     }
   ],
   "activation_policy": "Only explicitly active, geometry-reviewed, non-prototype entries with complete panel specifications may be recommended. Physical suitability remains user-confirmed."

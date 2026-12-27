@@ -346,3 +346,36 @@ Actual tests: 34 targeted Python tests passed (7 catalogue gate, 7 existing cata
 
 Catalogue checklist: 18/20 = 90%; audit, metadata, requested family coverage, retained/simple templates, active/planned gates, material/stretch policies, damage-aware fit, white rendering, persistence/API regression, source isolation, live API and report/evidence complete. Remaining: commit/push and remote verification. No browser control requested or physical certification claimed.
 Catalogue expansion publication verified: 670cc4622c6e5fd1966d715febc7e25eed5d5545 on origin/ai-v1/hybrid-panels and tag ai-v1-catalogue-expansion-review. Both worktrees clean at verification. Catalogue task 20/20 = 100% for the requested knowledge-base expansion, activation policy, scoped testing, report and publication. This does not claim physical product certification or complete earlier outstanding browser checks.
+
+## Updated Sprint 6 — approved catalogue/cutting/mockup scope
+
+Sprint 5 is approved. Sprint 6 adds reviewed original-photograph placements, real patch extraction, one reusable OpenCV mockup engine, explicit cutting confirmation and measurement-aware exports. Stop before stitching-guide integration. All 40 requested families remain in the knowledge base; 12 active sizes across 10 simple families have working original scene mappings, while 31 unverified entries remain planned. Protective/fitted/stretch-dependent designs stay deferred. No model retraining, paid services, new dependencies or original-app changes.
+
+Current Sprint 6: 18/20 = 90% before publication.
+- [x] Audit relevant catalogue, packing, geometry and export contracts
+- [x] Preserve catalogue active/planned and material/stretch gates
+- [x] Define original blank scenes for all 12 active sizes
+- [x] Reuse verified Sprint 5 stock placements and target IDs
+- [x] Map component centimetres to original photograph via confirmed homography
+- [x] Reject any extracted pixel outside confirmed usable source masks
+- [x] Validate numeric source/X/Y/rotation corrections and non-overlap
+- [x] Support alternative packing with preserved last-valid result on failure
+- [x] Display actual labelled fabric patches on white
+- [x] Render product components from those real patches with perspective, masks, shadows and stitches
+- [x] Persist immutable original/corrected preview lineage and separate confirmation
+- [x] Bind records to source/reviews/selection/templates and enforce ownership/stale-write guards
+- [x] Export reviewed A4/Letter layouts with photograph, provenance, allowances, assembly references and print check
+- [x] Gate physical masters to confirmed ArUco scale; Quick/manual export estimated overviews only
+- [x] Pass full AI regression (235 tests / 911.670 s)
+- [x] Pass full original regression (95 / 140.955 s; clean sibling source)
+- [x] Verify desktop and 375×667 mobile-emulation flow with screenshots
+- [x] Finalize report, live evidence and final focused refinements
+- [ ] Commit and push Sprint 6
+- [ ] Verify remote reference and saved final state
+
+Final focused cutting/API/perspective/PDF run: 12 passed / 62.610 s; final export-race test: 1 passed / 11.265 s. Final Node UI/render/interaction run: 12 passed / 435.394 ms. Full AI suite ran before the narrow final lineage/specification/PDF-scope refinements; those changes were covered by the final focused checks rather than a fabricated second full-suite result. Source fixture texture pixels, all product quantities/mappings, mask/damage rejection, perspective truth, rotated/alternate layouts, persistence, ownership, invalidation, confirmation and PDF paper/scope handling verified. No physical sewing or measurement-accuracy result claimed.
+
+Browser: minimized-window/embedded-bridge blockers resolved when the user restored regular Edge. Observed real garment selection, original-photo overlay, extracted patches, illustrative mockup, explicit review and A4 download prompt. Invalid X=400 edit was rejected, last confirmed layout/export retained, original input X=8 restored. Desktop and iPhone SE emulation 375×667 show equal desktop columns and mobile stacking/controls. Developer tools closed and desktop restored. Physical phone test not performed.
+
+Evidence: docs/evidence/sprint6/ contains inspected browser screenshots, 12 original blank scenes, all-size synthetic pixel-truth renders, real repository-shirt pouch/tote overlays/patches/mockups, both PDF papers and mapping/provenance manifests. Renderer exports are distinct from screenshots. Live API extraction/PDF examples are regenerated against final export rules. Report: docs/SPRINT6_REPORT.md. Quick/manual remain estimates; mockups are illustrative 2.5D composites, not physically verified drape, seam matching or sewn appearance.
+Final packaging check: Sprint 6 PDF evidence is marked binary in scoped .gitattributes to prevent Windows line-ending conversion from corrupting PDF offsets. All four staged PDF hashes match the generated files byte-for-byte. Final stale-export guard passed 1 / 11.265 s. No unresolved test or browser blocker remains.
