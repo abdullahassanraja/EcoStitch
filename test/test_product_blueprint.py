@@ -74,9 +74,9 @@ class ProductBlueprintTests(unittest.TestCase):
         self.assertEqual(self.client.get(self.base+'/product-pattern.pdf?paper=A0').status_code,422)
 
     def test_category_compatibility_and_explanations(self):
-        garment={**self.garment,'garment_type':'jeans','computed_panels':generate_panels_for_garment('jeans','M')}
+        garment={**self.garment,'garment_type':'jeans','confirmed_fabric':{'fabric':'silk'},'computed_panels':generate_panels_for_garment('jeans','M')}
         result=recommend(garment)
-        self.assertTrue(any(p['id']=='scrunchie' and p['reason']=='garment_compatibility' for p in result['excluded']))
+        self.assertTrue(any(p['id']=='mini_tote' and p['reason']=='fabric_suitability' for p in result['excluded']))
         self.assertTrue(all(p['fit_explanation'] and p['material_note'] for p in result['candidates']))
         self.assertEqual(result['dimension_source'],'sqlite_size_panel_templates')
 
@@ -91,8 +91,8 @@ class ProductBlueprintTests(unittest.TestCase):
         self.assertEqual(updated[0]['dimensions_cm']['width'],stored[0]['dimensions_cm']['width'])
 
     def test_current_rules_reject_a_legacy_incompatible_selection(self):
-        self.select('scrunchie')
-        local_store.update_garment_status(self.garment['id'],{'garment_type':'jeans'})
+        self.select('mini_tote')
+        local_store.update_garment_status(self.garment['id'],{'confirmed_fabric':{'fabric':'silk'}})
         self.assertEqual(self.client.get(self.base+'/product-pattern.pdf').status_code,409)
 
 

@@ -1,0 +1,282 @@
+{
+  "short_sleeve_top": {
+    "kind": "renderer export, not a browser screenshot",
+    "panels": [
+      {
+        "id": "A1",
+        "name": "Body \u00b7 front",
+        "dimensions_cm": {
+          "width": 52.0,
+          "height": 70.0
+        },
+        "area_cm2": 3065.24,
+        "measurement_mode": "standard_size_fallback"
+      },
+      {
+        "id": "A2",
+        "name": "Body \u00b7 back",
+        "dimensions_cm": {
+          "width": 52.0,
+          "height": 70.0
+        },
+        "area_cm2": 3158.14,
+        "measurement_mode": "standard_size_fallback"
+      },
+      {
+        "id": "B1",
+        "name": "Sleeve A",
+        "dimensions_cm": {
+          "width": 24.0,
+          "height": 22.0
+        },
+        "area_cm2": 419.77,
+        "measurement_mode": "standard_size_fallback"
+      },
+      {
+        "id": "B2",
+        "name": "Sleeve B",
+        "dimensions_cm": {
+          "width": 24.0,
+          "height": 22.0
+        },
+        "area_cm2": 419.77,
+        "measurement_mode": "standard_size_fallback"
+      }
+    ],
+    "texture": {
+      "available": false,
+      "style": "plain",
+      "warning": ""
+    }
+  },
+  "long_sleeve_top": {
+    "kind": "renderer export, not a browser screenshot",
+    "panels": [
+      {
+        "id": "A1",
+        "name": "Body \u00b7 front",
+        "dimensions_cm": {
+          "width": 52.0,
+          "height": 70.0
+        },
+        "area_cm2": 3065.24,
+        "measurement_mode": "standard_size_fallback"
+      },
+      {
+        "id": "A2",
+        "name": "Body \u00b7 back",
+        "dimensions_cm": {
+          "width": 52.0,
+          "height": 70.0
+        },
+        "area_cm2": 3158.14,
+        "measurement_mode": "standard_size_fallback"
+      },
+      {
+        "id": "B1",
+        "name": "Sleeve A",
+        "dimensions_cm": {
+          "width": 24.0,
+          "height": 58.0
+        },
+        "area_cm2": 979.71,
+        "measurement_mode": "standard_size_fallback"
+      },
+      {
+        "id": "B2",
+        "name": "Sleeve B",
+        "dimensions_cm": {
+          "width": 24.0,
+          "height": 58.0
+        },
+        "area_cm2": 979.71,
+        "measurement_mode": "standard_size_fallback"
+      }
+    ],
+    "texture": {
+      "available": false,
+      "style": "plain",
+      "warning": ""
+    }
+  },
+  "trousers": {
+    "kind": "renderer export, not a browser screenshot",
+    "panels": [
+      {
+        "id": "A1",
+        "name": "Leg A \u00b7 front",
+        "dimensions_cm": {
+          "width": 23.1,
+          "height": 78.0
+        },
+        "area_cm2": 1519.01,
+        "measurement_mode": "standard_size_fallback"
+      },
+      {
+        "id": "A2",
+        "name": "Leg B \u00b7 front",
+        "dimensions_cm": {
+          "width": 23.1,
+          "height": 78.0
+        },
+        "area_cm2": 1519.01,
+        "measurement_mode": "standard_size_fallback"
+      },
+      {
+        "id": "B1",
+        "name": "Leg A \u00b7 back",
+        "dimensions_cm": {
+          "width": 23.1,
+          "height": 78.0
+        },
+        "area_cm2": 1488.07,
+        "measurement_mode": "standard_size_fallback"
+      },
+      {
+        "id": "B2",
+        "name": "Leg B \u00b7 back",
+        "dimensions_cm": {
+          "width": 23.1,
+          "height": 78.0
+        },
+        "area_cm2": 1488.07,
+        "measurement_mode": "standard_size_fallback"
+      },
+      {
+        "id": "C1",
+        "name": "Waistband",
+        "dimensions_cm": {
+          "width": 84.0,
+          "height": 5.0
+        },
+        "area_cm2": 420.0,
+        "measurement_mode": "standard_size_fallback"
+      }
+    ],
+    "texture": {
+      "available": false,
+      "style": "plain",
+      "warning": ""
+    }
+  },
+  "sleeved_dress": {
+    "kind": "renderer export, not a browser screenshot",
+    "panels": [
+      {
+        "id": "A1",
+        "name": "Bodice \u00b7 front",
+        "dimensions_cm": {
+          "width": 48.0,
+          "height": 40.0
+        },
+        "area_cm2": 1504.7,
+        "measurement_mode": "standard_size_fallback"
+      },
+      {
+        "id": "A2",
+        "name": "Bodice \u00b7 back",
+        "dimensions_cm": {
+          "width": 48.0,
+          "height": 40.0
+        },
+        "area_cm2": 1553.71,
+        "measurement_mode": "standard_size_fallback"
+      },
+      {
+        "id": "B1",
+        "name": "Skirt \u00b7 front",
+        "dimensions_cm": {
+          "width": 85.0,
+          "height": 88.0
+        },
+        "area_cm2": 6058.8,
+        "measurement_mode": "standard_size_fallback"
+      },
+      {
+        "id": "B2",
+        "name": "Skirt \u00b7 back",
+        "dimensions_cm": {
+          "width": 85.0,
+          "height": 88.0
+        },
+        "area_cm2": 6058.8,
+        "measurement_mode": "standard_size_fallback"
+      },
+      {
+        "id": "C1",
+        "name": "Sleeve A",
+        "dimensions_cm": {
+          "width": 24.0,
+          "height": 22.0
+        },
+        "area_cm2": 419.77,
+        "measurement_mode": "standard_size_fallback"
+      },
+      {
+        "id": "C2",
+        "name": "Sleeve B",
+        "dimensions_cm": {
+          "width": 24.0,
+          "height": 22.0
+        },
+        "area_cm2": 419.77,
+        "measurement_mode": "standard_size_fallback"
+      }
+    ],
+    "texture": {
+      "available": false,
+      "style": "plain",
+      "warning": ""
+    }
+  },
+  "sleeveless_dress": {
+    "kind": "renderer export, not a browser screenshot",
+    "panels": [
+      {
+        "id": "A1",
+        "name": "Bodice \u00b7 front",
+        "dimensions_cm": {
+          "width": 48.0,
+          "height": 40.0
+        },
+        "area_cm2": 1497.56,
+        "measurement_mode": "standard_size_fallback"
+      },
+      {
+        "id": "A2",
+        "name": "Bodice \u00b7 back",
+        "dimensions_cm": {
+          "width": 48.0,
+          "height": 40.0
+        },
+        "area_cm2": 1546.57,
+        "measurement_mode": "standard_size_fallback"
+      },
+      {
+        "id": "B1",
+        "name": "Skirt \u00b7 front",
+        "dimensions_cm": {
+          "width": 85.0,
+          "height": 88.0
+        },
+        "area_cm2": 6058.8,
+        "measurement_mode": "standard_size_fallback"
+      },
+      {
+        "id": "B2",
+        "name": "Skirt \u00b7 back",
+        "dimensions_cm": {
+          "width": 85.0,
+          "height": 88.0
+        },
+        "area_cm2": 6058.8,
+        "measurement_mode": "standard_size_fallback"
+      }
+    ],
+    "texture": {
+      "available": false,
+      "style": "plain",
+      "warning": ""
+    }
+  }
+}

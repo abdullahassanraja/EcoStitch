@@ -110,6 +110,8 @@ def select_product(garment_id: str, payload: ProductSelection):
         db.execute('BEGIN IMMEDIATE')
         current=json.loads(db.execute('SELECT document FROM garments WHERE id=?',(garment_id,)).fetchone()['document'])
         if current.get('status')=='upcycled':raise HTTPException(status_code=409,detail='Undo completion before changing the product')
+        if any(current.get(key)!=garment.get(key) for key in ('segmentation_confirmation_id','measurement_confirmation_id','damage_confirmation_id','fabric_confirmation_id','panel_confirmation_id')):
+            raise HTTPException(status_code=409,detail='Garment review changed; refresh recommendations')
         if fingerprint(current['computed_panels'])!=result['source_fingerprint']:raise HTTPException(status_code=409,detail='Source changed; refresh recommendations')
         current.update(selected_product=selected,updated_at=local_store.now())
         db.execute('UPDATE garments SET document=?,updated_at=? WHERE id=?',(json.dumps(current),current['updated_at'],garment_id))

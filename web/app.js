@@ -954,6 +954,7 @@ document.addEventListener('eco:authenticated', () => {
   }
 
   let panelsRequestVersion = 0;
+  document.addEventListener('eco:panels-confirmed', event => {currentCanonicalPanels=event.detail.panels;});
   let currentCanonicalPanels = [];
   const panelStatus = document.createElement('div');
   panelStatus.className = 'panel-area-summary';
@@ -1002,8 +1003,14 @@ document.addEventListener('eco:authenticated', () => {
       panelStatus.textContent = `Estimated panel area: ${area.total_panel_area_cm2.toLocaleString()} cm² (${area.total_panel_area_m2.toFixed(3)} m²). ${area.note} Basis: ${area.measurement_basis.replaceAll("_", " ")}.`;
       if (['failed','unavailable'].includes(data.persistence_status)) panelStatus.textContent += ' Local database save failed; please retry before closing the app.';
       drawPanelsDiagram(currentPanelsData); renderPanelBreakdown();
-      document.getElementById('btn-find-products').disabled = false;
-      btnExportPdf.disabled = false; toggleMockupBtn.disabled = false;
+      if (activeGarmentId && window.EcoPanels) {
+        document.getElementById('hybrid-panel-actions').append(panelsScreen.querySelector('.panels-bottom-bar'));
+        await window.EcoPanels.open(activeGarmentId);
+      } else {
+        document.getElementById('btn-find-products').disabled = false;
+        btnExportPdf.disabled = false;
+      }
+      toggleMockupBtn.disabled = false;
     } catch (error) {
       if (requestVersion !== panelsRequestVersion) return;
       panelStatus.textContent = 'Could not generate panels. Check the backend connection and retry.';
@@ -1121,11 +1128,12 @@ document.addEventListener('eco:authenticated', () => {
       const selectPiece = () => { highlightedPanel = highlightedPanel === p.id ? null : p.id; drawPanelsDiagram(panels); renderPanelsList(panels); };
       item.addEventListener('click', selectPiece);
       item.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectPiece(); } });
+      const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
       item.innerHTML = `
         <div class="panel-badge-circle">${p.id}</div>
         <div class="panel-info-col">
-          <div class="panel-title">${p.name}</div>
-          <div class="panel-sub">${p.area_cm2.toLocaleString()} cm² × ${p.quantity || 1} · ${p.notes}</div>
+          <div class="panel-title">${escape(p.name)}</div>
+          <div class="panel-sub">${p.area_cm2.toLocaleString()} cm² × ${p.quantity || 1} · ${escape(p.notes)}</div>
         </div>
         <div class="panel-dim-tag">${dimStr}</div>
       `;

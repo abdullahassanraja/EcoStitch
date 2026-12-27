@@ -25,6 +25,8 @@
   <link rel="stylesheet" href="style.css?v=20261204_analog_campaign_01">
   <link rel="stylesheet" href="workspace-theme.css?v=20261205_01">
   <link rel="stylesheet" href="segmentation-review.css?v=sprint4">
+  <link rel="stylesheet" href="panel-review.css?v=pattern5">
+  <link rel="stylesheet" href="recommendations.css?v=sprint5">
 </head>
 <body class="auth-pending">
   <div id="public-site">
@@ -674,7 +676,55 @@
               </div>
             </header>
 
-            <!-- Mode Switcher: Diagram | Fabric preview -->
+            <section id="hybrid-panel-review" aria-label="Garment part review">
+              <div class="hybrid-visual">
+                <div class="panel-view-tabs" role="group" aria-label="Panel representation">
+                  <button type="button" id="show-pattern-view" aria-pressed="true">Pattern View</button>
+                  <button type="button" id="show-cutting-view" aria-pressed="false">Cutting View</button>
+                </div>
+                <section id="pattern-view-panel" aria-label="Illustrative pattern view">
+                  <div class="pattern-zoom" role="group" aria-label="Pattern sheet zoom">
+                    <button id="pattern-zoom-out" type="button" aria-label="Zoom out pattern sheet">−</button>
+                    <button id="pattern-fit" type="button">Fit entire sheet</button>
+                    <button id="pattern-zoom-in" type="button" aria-label="Zoom in pattern sheet">+</button>
+                  </div>
+                  <div id="pattern-stage"><svg id="pattern-preview" xmlns="http://www.w3.org/2000/svg" aria-label="Illustrative sewing-pattern pieces"></svg><div id="pattern-tooltip" role="tooltip" hidden></div></div>
+                  <p id="pattern-warning"></p>
+                </section>
+                <section id="cutting-view-panel" aria-label="Confirmed visible cutting geometry" hidden>
+                  <p class="cutting-view-note">Available fabric · confirmed usable geometry only</p>
+                  <canvas id="hybrid-preview" width="1400" height="780" aria-label="Actual fabric panels and boundary editor"></canvas><div id="hybrid-panel-legend" aria-label="Visible panel dimensions and usable areas"></div><p id="panel-view-caption"></p>
+                </section>
+              </div>
+              <aside class="hybrid-controls">
+                <div class="hybrid-fields">
+                <span id="panel-provenance"></span><h2>Your fabric, mapped</h2>
+                <p class="pattern-separation-note">Pattern View illustrates the pieces. Review and confirm actual available fabric in Cutting View.</p>
+                <div id="pattern-controls">
+                  <div id="pattern-piece-list" aria-label="Inspect pattern pieces"></div>
+                  <p id="pattern-selection" aria-live="polite"></p>
+                  <button id="pattern-retry" type="button">Reload pattern preview</button>
+                </div>
+                <div id="cutting-controls" hidden>
+                <details><summary>Review notes</summary><p id="panel-review-message" role="status"></p></details>
+                <label for="panel-part">Cutting region<select id="panel-part"></select></label>
+                <p id="panel-metrics"></p>
+                <button id="panel-edit" type="button">Adjust boundaries</button>
+                <label id="panel-brush-controls" for="panel-brush" hidden>Brush size (image pixels)<input id="panel-brush" type="range" min="2" max="100" value="18"></label>
+                <details class="panel-settings"><summary>Part settings</summary>
+                  <label for="panel-label">Part label<input id="panel-label" maxlength="80"></label>
+                  <button id="panel-reset" type="button">Reset template cuts</button>
+                </details>
+                </div>
+                </div>
+                <div class="hybrid-confirm-actions">
+                <p id="panel-save-status" role="status"></p>
+                <button id="panel-confirm" type="button">Confirm panels →</button>
+                <div id="hybrid-panel-actions"></div>
+                </div>
+              </aside>
+            </section>
+            <!-- Legacy direct-session preview -->
             <div class="panels-control-bar">
               <button type="button" class="control-segment active" id="toggle-diagram-btn">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
@@ -730,7 +780,7 @@
             <button class="recommend-primary" id="btn-find-products" type="button">Find upcycling ideas <span>→</span></button>
             <button class="primary-cta-button" id="btn-export-pdf" type="button">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-              <span>Export Pattern PDF</span>
+              <span>Size-template PDF</span>
             </button>
           </div>
         </div>
@@ -742,7 +792,7 @@
             <header class="ideas-header"><button type="button" id="btn-ideas-back" aria-label="Back to garment panels">‹</button><span class="landing-wordmark"><img src="assets/ecostitch_logo_neon.png" alt="EcoStitch" class="site-brand-logo"></span><span class="ideas-leaf">✳</span></header>
             <p class="ideas-eyebrow">A SECOND LIFE STARTS HERE</p>
             <h1 class="ideas-title">What will you make?</h1>
-            <p class="ideas-intro">Ideas that fit the estimated fabric in your garment.</p>
+            <p class="ideas-intro">Tote bags, pouches and cushion covers checked against your confirmed usable fabric.</p>
             <div class="ideas-area" id="ideas-area" role="status">Calculating available fabric…</div>
             <div class="ideas-controls"><label for="fabric-reserve">Fabric reserve</label><select id="fabric-reserve"><option value="0">0%</option><option value="10" selected>10%</option><option value="15">15%</option><option value="20">20%</option><option value="30">30%</option><option value="50">50%</option></select><button type="button" id="btn-refresh-ideas">Update</button></div>
             <p class="ideas-note">The reserve leaves room for loss. Prototype templates include 1 cm seam allowance. Check actual fabric, grain, suitability and damage before cutting.</p>
@@ -751,16 +801,16 @@
             <p id="ideas-excluded" class="ideas-note"></p>
             <section id="selected-idea" hidden>
               <div class="selected-heading"><span>YOUR NEXT PROJECT</span><h2 id="selected-idea-title"></h2></div>
-              <canvas id="idea-layout" width="640" height="440" aria-label="Target pieces placed within source template panels"></canvas>
-              <p class="ideas-note">Conservative template fit check • Actual garment fit still needs verification.</p>
-              <h3 class="product-section-title">Your product cutting panels</h3>
-              <p class="ideas-note">Solid edge: cut line. Dashed inset: 1 cm seam allowance. Panel illustrations are scaled; use the PDF for actual-size printing.</p>
+              <canvas hidden id="idea-layout" width="640" height="440" aria-label="Target pieces placed within source template panels"></canvas>
+              <p class="ideas-note">Target product panels only. Your source garment is unchanged; source cutting layouts belong to the next stage.</p>
+              <h3 class="product-section-title">Target product panels</h3>
+              <p class="ideas-note">Solid edge: cut line. Dashed inset: 1 cm seam allowance. Illustrative patterns, not a source cutting layout. Verify measurements before making.</p>
               <div id="product-panel-grid" class="product-panel-grid"></div>
               <div id="selected-idea-pieces"></div>
               <p id="selected-fit-explanation" class="ideas-note"></p>
-              <div class="product-export-controls"><label for="product-paper">Print paper</label><select id="product-paper"><option value="A4">A4</option><option value="Letter">Letter</option></select></div>
-              <button type="button" class="recommend-primary" id="btn-product-pdf">Download product panels PDF <span>↓</span></button>
-              <p class="ideas-note">Includes source layout, cutting list, 1:1 tiled masters and a 5 cm print check. Print at 100% / actual size. Stitching instructions are optional and on hold.</p>
+              <div class="product-export-controls" hidden><label for="product-paper">Print paper</label><select id="product-paper"><option value="A4">A4</option><option value="Letter">Letter</option></select></div>
+              <button type="button" class="recommend-primary" id="btn-product-pdf" hidden>Download product panels PDF <span>↓</span></button>
+              <p class="ideas-note">Source mapping and cutting are not part of this stage.</p>
               <p id="selected-idea-extras" class="ideas-note"></p>
               <button type="button" class="recommend-primary" id="btn-complete-upcycle">I’ve completed this upcycle <span>✓</span></button>
               <p id="idea-completion-status" class="ideas-note" role="status"></p>
@@ -882,12 +932,14 @@
 
   <script src="landing.js?v=20261204_motion_01"></script>
   <script src="auth.js?v=20261203_accounts_01"></script>
-  <script src="app.js?v=sprint4"></script>
+  <script src="app.js?v=sprint5"></script>
   <script src="segmentation-review.js?v=sprint2"></script>
   <script src="measurement-review.js?v=sprint4"></script>
   <script src="damage-review.js?v=sprint3"></script>
   <script src="fabric-review.js?v=sprint4"></script>
-  <script src="impact.js?v=20261204_empty_01"></script>
+  <script src="pattern-view.js?v=pattern5"></script>
+  <script src="panel-review.js?v=sprint5"></script>
+  <script src="impact.js?v=sprint5"></script>
   <script src="marketplace.js?v=20261205_seller_orders_02"></script>
 </body>
 </html>

@@ -1,8 +1,9 @@
 # EcoStitch AI V1
 
 - Work only in this AI V1 worktree on `ai-v1/*`. Preserve the original sibling app.
+- Current authorization: Sprint 5 recommendation review/completion for tote, pouch and cushion cover, target patterns and verification. Stop before Sprint 6 source cutting layouts.
 - Sprint 0 prepares isolation. Obtain explicit Sprint 0 approval before Sprint 1.
-- Sprints 3 and 4 implementation and software acceptance are complete. Stop before Sprint 5; require new user authorization for later modules. No retraining or paid services.
+- Sprints 3 and 4 are accepted. Sprint 5 is now explicitly authorized; stop before Sprint 6. No retraining or paid services.
 - Reuse existing code and tests. Keep changes small, readable and scoped.
 - Keep secrets, databases, uploads, generated files and weights out of Git.
 - AI V1 uses API 8001, web 8081, `.venv/`, `.env` and `data/` inside this worktree.

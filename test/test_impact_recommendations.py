@@ -29,6 +29,10 @@ class ImpactRecommendationTests(unittest.TestCase):
         if generate:
             panels=generate_panels_for_garment('jeans','M')
             garment=local_store.update_garment_status(garment['id'],{'computed_panels':panels})
+        else:
+            # The shared fixture now exercises panel confirmation; remove its
+            # generated geometry to preserve this test's missing-source scenario.
+            garment=local_store.update_garment_status(garment['id'],{'computed_panels':None})
         return garment
 
     def selected(self):

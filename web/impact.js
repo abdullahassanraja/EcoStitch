@@ -85,14 +85,15 @@ document.addEventListener('eco:authenticated', () => {
 
   function renderProductPanels(product){
     const grid=byId('product-panel-grid');grid.replaceChildren();
+    const scale=Math.min(240/Math.max(...product.pieces.map(p=>p.width_cm)),140/Math.max(...product.pieces.map(p=>p.height_cm)));
     product.pieces.forEach((piece,index)=>{
       const card=document.createElement('article');card.className='product-panel-card';
       const title=document.createElement('strong');title.textContent=`P${index+1} · ${piece.name} × ${piece.quantity}`;
       const preview=document.createElement('canvas');preview.width=320;preview.height=220;
-      preview.setAttribute('role','img');preview.setAttribute('aria-label',`${piece.name}, cut ${piece.quantity}, ${piece.width_cm} by ${piece.height_cm} cm, includes 1 cm seam allowance`);
-      const ctx=preview.getContext('2d'),scale=Math.min(240/piece.width_cm,140/piece.height_cm);
+      preview.setAttribute('role','img');preview.setAttribute('aria-label',`${piece.name}, cut ${piece.quantity}, ${piece.width_cm} by ${piece.height_cm} cm, includes ${piece.seam_allowance_cm} cm seam allowance`);
+      const ctx=preview.getContext('2d');
       const w=piece.width_cm*scale,h=piece.height_cm*scale,x=(320-w)/2,y=(220-h)/2,sa=piece.seam_allowance_cm*scale;
-      ctx.fillStyle='#f6f8f1';ctx.fillRect(0,0,320,220);ctx.fillStyle='#e7f3d4';ctx.fillRect(x,y,w,h);
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,320,220);
       ctx.strokeStyle='#244a31';ctx.lineWidth=2;ctx.strokeRect(x,y,w,h);
       ctx.setLineDash([5,4]);ctx.lineWidth=1;ctx.strokeRect(x+sa,y+sa,w-2*sa,h-2*sa);ctx.setLineDash([]);
       ctx.fillStyle='#173d2b';ctx.font='bold 13px sans-serif';ctx.textAlign='center';ctx.fillText(`${piece.width_cm} cm`,160,y-12);
@@ -107,7 +108,6 @@ document.addEventListener('eco:authenticated', () => {
     byId('selected-idea').hidden=!product;
     if(!product)return;
     byId('selected-idea-title').textContent=product.name;
-    drawLayout(product);
     renderProductPanels(product);
     byId('selected-fit-explanation').textContent=product.fit_explanation || 'All cut pieces fit within the estimated source panels.';
     const pieces=byId('selected-idea-pieces');pieces.replaceChildren();
@@ -135,18 +135,19 @@ document.addEventListener('eco:authenticated', () => {
         const top=document.createElement('div');top.className='idea-card-top';const icon=document.createElement('div');icon.className='idea-icon';icon.append(productIcon(product));
         const heading=document.createElement('div');const category=document.createElement('div');category.className='idea-category';category.textContent=rank===0?`Best fabric use • ${product.category}`:product.category;const title=document.createElement('h2');title.textContent=product.name;heading.append(category,title);top.append(icon,heading);
         const description=document.createElement('p');description.textContent=product.description;
-        const fit=document.createElement('span');fit.className='idea-fit';fit.textContent='✓ Template fit checked';
+        const fit=document.createElement('span');fit.className='idea-fit';fit.textContent='Geometry fits · check fabric condition';
         const stats=document.createElement('div');stats.className='idea-stats';const required=document.createElement('span');required.textContent=`${number(product.required_area_cm2)} cm² needed`;const use=document.createElement('strong');use.textContent=`${product.utilization_percent}% use`;stats.append(required,use);
         const choose=document.createElement('button');choose.type='button';choose.className='idea-choose';choose.textContent=current?.id===product.id?'Selected ✓':'Choose '+product.name;choose.disabled=data.completed;
         choose.addEventListener('click',async()=>{choose.disabled=true;try{const choice=await request(`/local/garments/${id}/selection`,'POST',{product_id:product.id,loss_percent:reserve});if(activeId===id&&version===requestVersion){ideas.selected_product=choice;await loadIdeas();byId('selected-idea').scrollIntoView({behavior:'smooth',block:'start'});}}catch(error){byId('ideas-error').textContent=error.message;}finally{choose.disabled=Boolean(ideas?.completed);}});
         const explanation=document.createElement('p');explanation.textContent=product.fit_explanation;
-        card.append(top,description,fit,explanation,stats,choose);list.append(card);
+        const material=document.createElement('p');material.textContent=product.material_note;
+        card.append(top,description,fit,explanation,material,stats,choose);list.append(card);
       }
-      if(!data.candidates.length)list.textContent='No prototype passed both checks. Try a smaller reserve, a different garment, or more fabric.';
+      if(!data.candidates.length)list.textContent='No supported product passes the current fabric, area and geometric-fit checks. See the reasons below. A smaller reserve cannot fix damage or a piece that is too narrow.';
       const excluded=byId('ideas-excluded');excluded.replaceChildren();
       if(data.excluded.length){
         const details=document.createElement('details'),title=document.createElement('summary');title.textContent=`Why ${data.excluded.length} other products weren't suggested`;details.append(title);
-        const reasons={insufficient_area:'Not enough fabric after reserve.',no_layout_found:'The layout search could not fit every cut piece.',garment_compatibility:'Not recommended for this garment category.'};
+        const reasons={insufficient_area:'Not enough confirmed usable fabric after reserve.',no_layout_found:'The conservative search could not fit every required piece without crossing boundaries or damage; this is not proof that no layout exists.',garment_compatibility:'Not recommended for this garment category.',fabric_suitability:'The confirmed fabric appearance is not supported by this product template.'};
         data.excluded.forEach(item=>{const row=document.createElement('p');row.textContent=`${item.name}: ${reasons[item.reason]||item.reason}`;details.append(row);});excluded.append(details);
       }
       const freshCurrent=current ? data.candidates.find(p=>p.id===current.id) : null;

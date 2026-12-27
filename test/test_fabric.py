@@ -93,7 +93,9 @@ class FabricTests(unittest.TestCase):
 
     def test_persistence_history_and_downstream_availability(self):
         state=self.prediction();first=self.client.post(self.url+'/confirm',json=self.payload(state,'denim')).json();self.assertEqual(self.client.get(self.url).json()['confirmed'],first['confirmed'])
-        self.client.post(f'/garments/{self.gid}/generate-panels');recommendation=self.client.get(f'/local/garments/{self.gid}/recommendations').json()
+        from auth_test_support import confirm_panel_fixture
+        confirm_panel_fixture(self.client,self.gid)
+        recommendation=self.client.get(f'/local/garments/{self.gid}/recommendations').json()
         self.assertEqual(recommendation['confirmed_fabric']['fabric'],'denim')
         self.client.post(self.url+'/confirm',json=self.payload(first,'silk'))
         with local_store.connection() as db:self.assertEqual(db.execute('select count(*) from fabric_confirmations where garment_id=?',(self.gid,)).fetchone()[0],2)

@@ -1,0 +1,288 @@
+{
+  "version": 2,
+  "products": [
+    {
+      "id": "everyday_tote",
+      "name": "Everyday tote",
+      "category": "Bag",
+      "description": "A simple tote with two fabric handles.",
+      "pieces": [
+        {
+          "name": "Body",
+          "finished_width_cm": 28,
+          "finished_height_cm": 32,
+          "seam_allowance_cm": 1,
+          "width_cm": 30,
+          "height_cm": 34,
+          "quantity": 2,
+          "allow_rotate": false,
+          "shape": "rectangle",
+          "label": "Body",
+          "seam_allowance_edges": "all_edges"
+        },
+        {
+          "name": "Handle",
+          "finished_width_cm": 4,
+          "finished_height_cm": 44,
+          "seam_allowance_cm": 1,
+          "width_cm": 6,
+          "height_cm": 46,
+          "quantity": 2,
+          "allow_rotate": false,
+          "shape": "rectangle",
+          "label": "Handle",
+          "seam_allowance_edges": "all_edges"
+        }
+      ],
+      "extras": [],
+      "family": "tote",
+      "size_label": "Regular",
+      "version": 2,
+      "template_basis": "prototype_cut_dimensions",
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Stable woven fabric; check stretch, strength, fraying and grain. Tote handles require strong fabric. Fiber appearance alone cannot establish suitability.",
+        "unknown_policy": "conditional_manual_check"
+      }
+    },
+    {
+      "id": "mini_tote",
+      "name": "Mini tote",
+      "category": "Bag",
+      "description": "A compact bag for everyday essentials.",
+      "pieces": [
+        {
+          "name": "Body",
+          "finished_width_cm": 20,
+          "finished_height_cm": 24,
+          "seam_allowance_cm": 1,
+          "width_cm": 22,
+          "height_cm": 26,
+          "quantity": 2,
+          "allow_rotate": false,
+          "shape": "rectangle",
+          "label": "Body",
+          "seam_allowance_edges": "all_edges"
+        },
+        {
+          "name": "Handle",
+          "finished_width_cm": 4,
+          "finished_height_cm": 28,
+          "seam_allowance_cm": 1,
+          "width_cm": 6,
+          "height_cm": 30,
+          "quantity": 2,
+          "allow_rotate": false,
+          "shape": "rectangle",
+          "label": "Handle",
+          "seam_allowance_edges": "all_edges"
+        }
+      ],
+      "extras": [],
+      "family": "tote",
+      "size_label": "Mini",
+      "version": 2,
+      "template_basis": "prototype_cut_dimensions",
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Stable woven fabric; check stretch, strength, fraying and grain. Tote handles require strong fabric. Fiber appearance alone cannot establish suitability.",
+        "unknown_policy": "conditional_manual_check"
+      }
+    },
+    {
+      "id": "zip_pouch",
+      "name": "Zip pouch",
+      "category": "Accessory",
+      "description": "Keep small essentials together.",
+      "pieces": [
+        {
+          "name": "Body",
+          "finished_width_cm": 20,
+          "finished_height_cm": 14,
+          "seam_allowance_cm": 1,
+          "width_cm": 22,
+          "height_cm": 16,
+          "quantity": 2,
+          "allow_rotate": false,
+          "shape": "rectangle",
+          "label": "Body",
+          "seam_allowance_edges": "all_edges"
+        }
+      ],
+      "extras": [
+        "20 cm zipper"
+      ],
+      "family": "pouch",
+      "size_label": "Regular",
+      "version": 2,
+      "template_basis": "prototype_cut_dimensions",
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester",
+          "silk",
+          "viscose",
+          "wool"
+        ],
+        "construction": "Stable woven fabric; check stretch, strength, fraying and grain. Tote handles require strong fabric. Fiber appearance alone cannot establish suitability.",
+        "unknown_policy": "conditional_manual_check"
+      }
+    },
+    {
+      "id": "cushion_cover",
+      "name": "Envelope cushion cover",
+      "category": "Home",
+      "description": "A cover with an overlapping back.",
+      "pieces": [
+        {
+          "name": "Front",
+          "finished_width_cm": 36,
+          "finished_height_cm": 36,
+          "seam_allowance_cm": 1,
+          "width_cm": 38,
+          "height_cm": 38,
+          "quantity": 1,
+          "allow_rotate": false,
+          "shape": "rectangle",
+          "label": "Front",
+          "seam_allowance_edges": "all_edges"
+        },
+        {
+          "name": "Back",
+          "finished_width_cm": 36,
+          "finished_height_cm": 24,
+          "seam_allowance_cm": 1,
+          "width_cm": 38,
+          "height_cm": 26,
+          "quantity": 2,
+          "allow_rotate": false,
+          "shape": "rectangle",
+          "label": "Back",
+          "seam_allowance_edges": "all_edges"
+        }
+      ],
+      "extras": [
+        "Cushion insert"
+      ],
+      "family": "cushion",
+      "size_label": "36 cm",
+      "version": 2,
+      "template_basis": "prototype_cut_dimensions",
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester",
+          "silk",
+          "viscose",
+          "wool"
+        ],
+        "construction": "Stable woven fabric; check stretch, strength, fraying and grain. Tote handles require strong fabric. Fiber appearance alone cannot establish suitability.",
+        "unknown_policy": "conditional_manual_check"
+      }
+    },
+    {
+      "id": "small_pouch",
+      "name": "Small zip pouch",
+      "category": "Accessory",
+      "description": "A pocket-sized pouch for keys and small essentials.",
+      "pieces": [
+        {
+          "name": "Body",
+          "finished_width_cm": 10,
+          "finished_height_cm": 8,
+          "seam_allowance_cm": 1,
+          "width_cm": 12,
+          "height_cm": 10,
+          "quantity": 2,
+          "allow_rotate": false,
+          "shape": "rectangle",
+          "label": "Body",
+          "seam_allowance_edges": "all_edges"
+        }
+      ],
+      "extras": [
+        "10 cm zipper"
+      ],
+      "family": "pouch",
+      "size_label": "Small",
+      "version": 2,
+      "template_basis": "prototype_cut_dimensions",
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester",
+          "silk",
+          "viscose",
+          "wool"
+        ],
+        "construction": "Stable woven fabric; check stretch, strength, fraying and grain. Tote handles require strong fabric. Fiber appearance alone cannot establish suitability.",
+        "unknown_policy": "conditional_manual_check"
+      }
+    },
+    {
+      "id": "pocket_tote",
+      "name": "Pocket tote",
+      "category": "Bag",
+      "description": "A small unlined tote for light essentials; finished body about 12 × 16 cm.",
+      "pieces": [
+        {
+          "name": "Body",
+          "finished_width_cm": 12,
+          "finished_height_cm": 16,
+          "seam_allowance_cm": 1,
+          "width_cm": 14,
+          "height_cm": 18,
+          "quantity": 2,
+          "allow_rotate": false,
+          "shape": "rectangle",
+          "label": "Body",
+          "seam_allowance_edges": "all_edges"
+        },
+        {
+          "name": "Handle",
+          "finished_width_cm": 2,
+          "finished_height_cm": 20,
+          "seam_allowance_cm": 1,
+          "width_cm": 4,
+          "height_cm": 22,
+          "quantity": 2,
+          "allow_rotate": false,
+          "shape": "rectangle",
+          "label": "Handle",
+          "seam_allowance_edges": "all_edges"
+        }
+      ],
+      "extras": [],
+      "family": "tote",
+      "size_label": "Pocket",
+      "version": 2,
+      "template_basis": "prototype_cut_dimensions",
+      "fabric_requirements": {
+        "supported_appearances": [
+          "cotton",
+          "cotton_mixed",
+          "denim",
+          "polyester"
+        ],
+        "construction": "Stable woven fabric; check stretch, strength, fraying and grain. Tote handles require strong fabric. Fiber appearance alone cannot establish suitability.",
+        "unknown_policy": "conditional_manual_check"
+      }
+    }
+  ]
+}

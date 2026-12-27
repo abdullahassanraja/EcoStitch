@@ -9,7 +9,7 @@ import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
-from app.routers import garments, local_data, auth, marketplace, try_on, segmentation, measurements, damage, fabric
+from app.routers import garments, local_data, auth, marketplace, try_on, segmentation, measurements, damage, fabric, panels
 from app.services import local_store
 
 # Configure logging
@@ -39,6 +39,7 @@ app.include_router(segmentation.router)
 app.include_router(measurements.router)
 app.include_router(damage.router)
 app.include_router(fabric.router)
+app.include_router(panels.router)
 app.include_router(garments.router)
 
 
@@ -92,6 +93,9 @@ async def authentication_boundary(request, call_next):
                 require_damage(identifier)
                 from app.services.fabric_store import require_confirmation as require_fabric
                 require_fabric(identifier)
+                if any(part in request.url.path for part in ('/recommendations','/selection','/product-blueprint','/product-pattern.pdf','/export-pdf','/completion')):
+                    from app.services.panel_store import require_confirmation as require_panels
+                    require_panels(identifier)
             except ValueError as exc:
                 return JSONResponse({'detail':str(exc)},status_code=409)
             if request.method in ('POST','PUT') and request.headers.get('content-type','').startswith('application/json'):

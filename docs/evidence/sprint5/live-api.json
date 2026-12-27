@@ -1,0 +1,60 @@
+{
+  "kind": "live API verification, not browser evidence",
+  "fixture": "existing repository-shirt test account",
+  "candidates": [
+    {
+      "id": "zip_pouch",
+      "name": "Zip pouch",
+      "size": "Regular"
+    },
+    {
+      "id": "pocket_tote",
+      "name": "Pocket tote",
+      "size": "Pocket"
+    },
+    {
+      "id": "small_pouch",
+      "name": "Small zip pouch",
+      "size": "Small"
+    }
+  ],
+  "selected": "small_pouch",
+  "target_panels": [
+    {
+      "name": "Body",
+      "finished_width_cm": 10,
+      "finished_height_cm": 8,
+      "seam_allowance_cm": 1,
+      "width_cm": 12,
+      "height_cm": 10,
+      "quantity": 2,
+      "allow_rotate": false,
+      "shape": "rectangle",
+      "label": "Body",
+      "seam_allowance_edges": "all_edges",
+      "id": "P1",
+      "cut_line": [
+        [
+          0,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "grain_note": "Long edge parallel to the source grain; verify on your fabric."
+    }
+  ],
+  "source_unchanged": true,
+  "product_selection_persisted": true,
+  "measurement_basis": "approximate_standard_size_template"
+}

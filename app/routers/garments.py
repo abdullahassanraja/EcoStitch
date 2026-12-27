@@ -410,7 +410,7 @@ async def execute_generate_panels(
     persistence_status = 'not_requested' if not garment_id or not is_valid_uuid(garment_id) else 'unavailable'
     if garment:
         from app.services.measurement_store import require_confirmation
-        from app.services.damage_store import source_panels
+        from app.services.panel_store import source_panels
         try:
             confirmed_measurements=require_confirmation(garment_id)
             if resolved_size != garment['size_label']:
@@ -419,20 +419,9 @@ async def execute_generate_panels(
         except ValueError as exc:
             raise HTTPException(status_code=409,detail=str(exc)) from exc
 
-    # Persist back to database if garment exists
-    if garment and is_valid_uuid(garment_id):
-        try:
-            updates = {"computed_panels":panels, "garment_type":resolved_type,
-                       "size_label":resolved_size, "area_summary":summarize_area(panels)}
-            if garment.get('computed_panels') != panels:
-                updates['ai_mockup_path'] = None
-                updates['selected_product'] = None
-            update_garment_status(garment_id, updates)
-        except Exception as e:
-            logger.warning(f"Could not persist computed_panels to database: {e}")
-            persistence_status = "failed"
-        else:
-            persistence_status = "saved"
+    # The hybrid store persists under the same lock that checks source revisions.
+    if garment:
+        persistence_status = 'saved'
 
     return GeneratePanelsResponse(
         status="success",

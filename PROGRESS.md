@@ -177,3 +177,125 @@ Final acceptance evidence: all 17 exported artifact checksums and exact preproce
 Browser acceptance passed: ranked scores, supported manual selection, regeneration, explicit Unknown confirmation, usable-panel progression, 390x844 phone layout and saved-state reload after server restart. Current raw prediction and segmentation/measurement/damage confirmation IDs remained unchanged. Owned downstream data exposes Unknown with composition_verified=false. Original main remains clean at fba4479; API/web ports 8000/8080 and 8001/8081 returned HTTP 200. Private data, weights and generated evidence remain local and ignored.
 
 Work was paused at user request and saved as 5cbb311, then explicitly resumed. Interrupted runs are not counted; final results above come from completed resumed runs. Report and changed-file inventory: docs/SPRINT4_REPORT.md. Evidence: docs/runtime/sprint4-* and artifacts/model04-smoke/. No new held-out or physical-composition accuracy was evaluated. Stop after Sprint 4; no Sprint 5 modules are authorized.
+
+## Hybrid panel improvement — approved scope only
+
+Current: 16/20 = 80%. No subsequent sprint is authorized.
+
+- [x] Audit relevant geometry, rendering and ownership contracts
+- [x] Capture the existing real-shirt panel layout
+- [x] Define stable templates for all five garment classes
+- [x] Align cuts to reviewed anchors with geometric fallback
+- [x] Clip partitions to confirmed segmentation and usable damage mask
+- [x] Preserve holes, irregular edges and disconnected components
+- [x] Extract real photograph texture and physical measurement provenance
+- [x] Persist immutable proposals/corrections with stale-revision protection
+- [x] Implement boundary/label correction and explicit confirmation gate
+- [x] Verify all five templates and rotation against synthetic truth
+- [x] Verify dimensions, texture, exclusions and non-overlapping packing
+- [x] Verify correction persistence, ownership and dependency invalidation
+- [x] Finish 80/20 desktop preview and mobile stacking
+- [x] Verify real-shirt preview and interactive corrections in browser
+- [x] Save desktop/mobile before-and-after evidence
+- [ ] Pass full AI regression suite
+- [x] Pass original regression and verify original source unchanged
+- [ ] Complete scoped review and final report
+- [ ] Commit and push the panel improvement branch
+- [ ] Verify saved acceptance state and remote Git reference
+
+Initial targeted run: 10/12 passed. A floating-point ceil added a transparent texture row; pixel-centre mapping and extent rounding corrected. The second failure was a test URL missing /local, corrected to the existing route. Final rerun pending. Evidence is local under docs/runtime/hybrid-*; screenshot evidence uses the repository sample shirt only.
+
+Targeted final geometry/API run: 14 passed in 122.768s, including synthetic perspective dimensions and texture pixel truth. Additional saved sleeveless-category coverage added for the final suite. Original regression: 95 passed in 140.110s; original worktree remains clean. Browser: corrected the real-shirt sleeve boundary, saved it, reloaded it and verified recomputed area with unchanged upstream reviews. Desktop 1280x720 shows full preview and all main actions; phone 390x844 stacks the preview and controls without horizontal overflow. Screenshots: docs/evidence/hybrid-panels/. Initial full AI run exposed legacy fixture assumptions about the added confirmation stage; fixtures now explicitly exercise that gate and retain their missing-source scenario. Final full AI run pending.
+
+## Panel page UI only — latest scope
+
+Panel-generation and fabric work are paused at the user's request. This update changes only panel-page HTML/CSS: compact 80/20 desktop preview/sidebar, stacked layout below 900 px, a contained controls card with persistent main actions, advanced label/reset controls under Part settings, readable unit toggles and white text on black export controls. Added a stylesheet cache version. No backend, model or other screen was changed in this UI-only update.
+
+Verification: JavaScript syntax checks passed; updated CSS is served by the AI web server with HTTP 200. Fresh visual verification is blocked because local browser access is unavailable for this chat. Earlier screenshots do not represent this latest UI revision. Changes are saved locally; the paused hybrid implementation is not declared complete or pushed.
+
+Panel UI preference updated: equal 50/50 desktop columns, 28 px spacing and the same open controls/heading treatment as the measurement review page. Preview stays contained; below 700 px, image and controls stack. This supersedes the earlier 80/20 UI preference. Only panel-page HTML/CSS changed; generation work remains paused. Browser verification remains unavailable.
+
+## Professional Pattern View / Cutting View — approved
+
+Current: 16/20 = 80%. Preserve the 50/50 review layout. No unrelated sprint.
+
+- [x] Audit V0 templates and current cutting contracts
+- [x] Map templates for all five categories and neutral IDs
+- [x] Adapt confirmed dimensions with explicit size/proportion fallbacks
+- [x] Implement recognizable parametric pattern outlines
+- [x] Sample texture only from usable garment pixels
+- [x] Clip uniformly repeated texture into illustrative templates
+- [x] Add owner-scoped presentation assets/API
+- [x] Keep illustrative geometry out of cutting stock and recommendations
+- [x] Implement hover measurement/name/ID inspector
+- [x] Support tap and keyboard inspection
+- [x] Preserve equal desktop columns and responsive stacking
+- [x] Make view purpose and dimension provenance explicit
+- [x] Pass five-category geometry/dimension tests
+- [x] Pass texture/color/background/exclusion tests
+- [x] Pass ownership and unchanged-feasibility tests
+- [ ] Pass complete AI regression
+- [x] Pass original regression and source isolation
+- [ ] Verify/capture desktop/mobile browser views for five classes
+- [ ] Save final report and rendered evidence
+- [ ] Commit, push and verify remote reference
+
+Browser screenshot blocker: cua_repl reports local browser access unavailable for this chat. Fresh UI screenshots/hover/responsive visual acceptance cannot be claimed. Generated renderer exports will be labeled as exports, not screenshots. The preceding hybrid full suite completed 192 tests / 611.287 s successfully; the final revision-race focused run passed 17 / 103.747 s. Those are historical baseline results, not this new Pattern View regression.
+
+Focused acceptance: 13 Python tests passed / 25.143 s. Four Node DOM-event tests passed (hover details, tap/focus/arrows/Escape, units, error fallback and asset reload); these are not browser screenshots or visual acceptance. Five synthetic-textile renderer exports and one actual repository-shirt renderer export are saved under docs/evidence/pattern-view/. Actual API evidence proves identical source fingerprint, recommendations and cutting confirmation before/after Pattern View generation. Explicit stock guards reject illustrative pieces. Original regression passed 95 / 110.891 s, with its source worktree unchanged. Final complete AI regression is running on the frozen implementation. Earlier superseded partial runs are excluded from acceptance totals.
+
+### Front/back and bodice refinement
+Implemented separate illustrative front/back pieces for all five classes, distinct back necklines and trouser rises, taller V0-proportioned Quick dress fallback, paired rows and Fit entire sheet/zoom controls. Unseen back appearance remains unverified and never increases actual stock. Regenerated all five renderer exports and actual repository-shirt export. Latest focused Python: 15 passed / 21.983 s; Node interaction tests: 5 passed. Prior complete Pattern View suite: 206 passed / 628.356 s, before this refinement. Live API confirms unchanged cutting fingerprint, confirmation and recommendations. Browser checks paused at user request; request access after design readiness. Final full refinement regression, browser screenshots and publication remain pending; not 100% accepted.
+
+### Compact panel presentation — latest screenshot feedback
+Reduced template spacing/margins and increased the fitted pattern preview to 480 px. Removed cursor-following and native SVG title tooltips; hover/tap/focus update only the fixed inspector. Cutting View now sizes its canvas to actual piece aspect ratios, removes duplicated tiny in-canvas captions, and retains readable dimensions in the legend. PDF backing canvas retains labels/dimensions. No cutting coordinates, areas, confirmations or recommendation inputs changed.
+Verification: 15 focused Python tests passed / 19.371 s; 5 Node interaction tests passed, including no pointermove tooltip handler. Live actual-shirt API preserved cutting fingerprint, recommendations and confirmation. Native Edge desktop check on the user's saved sleeveless dress showed both updated views and the fixed inspector. Initial screenshot captured the foreground Codex window rather than Edge and is excluded from evidence; subsequent native screenshots showed the correct page. Mobile and all-five browser visual acceptance remain pending. Original application untouched.
+
+### Cutting View aspect-ratio correction — all categories
+Replaced independent browser width/height constraints with a single uniform display scale computed from the canvas intrinsic dimensions, available column width and viewport height. ResizeObserver handles column/mobile changes; window resize handles height changes. The same fitting applies in boundary-edit mode, preserving pointer-to-mask coordinates. Removed the conflicting Cutting View maximum-height cap and updated asset cache versions. No measurement, texture, mask or cutting-stock data changed.
+Verification: JavaScript syntax and diff checks passed. Seven Node tests passed, including category-layout aspect ratios for both tops, trousers, sleeved/sleeveless dresses at desktop, phone and short-window sizes; portrait/landscape editor and hidden-tab handling; existing Pattern View interactions. These are automated layout calculations, not fresh browser screenshots. Browser must reload to receive pattern4 assets.
+
+### Plain Pattern View — latest user preference
+Supersedes the fabric-textured Pattern View presentation. All five categories now show plain white template pieces with clean outlines, IDs, dimensions and the existing fixed inspector. The browser no longer downloads any photo texture assets for Pattern View; generated pattern PNGs/sheets are plain too. Cutting View retains the actual photograph texture and confirmed usable geometry. Asset versions updated to pattern5. Seven Node tests passed, including no texture fetching/image nodes and the Cutting View aspect-ratio cases. Focused Python result follows below.
+Plain renderer acceptance: 15 focused Python tests passed / 25.680 s. Plain PNG evidence regenerated for all five classes; no physical accuracy claim.
+
+## Sprint 5 — recommendation review/completion (new explicit authorization)
+
+Current: 15/20 = 75%. Stop before Sprint 6. This authorization supersedes the historical stop-before-Sprint-5 statements above. Preserve plain source Pattern View and photograph-backed Cutting View.
+
+- [x] Audit existing implementation and absent Sprint 5 report
+- [x] Trace analysis/review/recommendation entry gates
+- [x] Store reusable three-family product panel library
+- [x] Record shapes, sizes, quantities, allowance edges and requirements
+- [x] Apply confirmed fabric policy with explicit unknown/manual checks
+- [x] Reuse actual damage-excluded geometry and conservative containment
+- [x] Add small pouch and pocket-tote sizes without relaxing fit rules
+- [x] Make primary confirmation/continue action reach recommendations
+- [x] Display plain target product panels separately from source material
+- [x] Guard selection against source fingerprint and review revision changes
+- [x] Pass focused catalogue/material/damage/no-fit tests
+- [x] Verify live API selection, blueprint and unchanged source persistence
+- [x] Pass authentication/ownership checks with expanded library
+- [x] Pass original regression and verify original source is clean
+- [x] Pass Node target rendering, fixed inspector and aspect-ratio checks
+- [ ] Pass final complete AI regression
+- [ ] Verify final desktop positive selection workflow
+- [ ] Verify final mobile/narrow workflow
+- [ ] Finalize report, screenshots and limitations
+- [ ] Commit, push and verify the remote review reference
+
+Existing recommendations were present but easy to miss behind panel confirmation and a secondary button. The main action now confirms actual cutting regions and opens recommendations; reopened confirmed projects show View product recommendations. Client confirmation no longer regenerates source panels. The selected product shows only target patterns; source placement visualization/export is hidden for this stage. Legacy APIs are retained.
+
+The first real trouser browser check reached recommendations automatically and honestly showed no fit: about 2,675 cm² did not guarantee 22 cm-wide required pieces inside 18–19 cm-wide legs. In response to the user's request, added small pouch (12×10 cm cut pieces) and pocket tote (14×18 cm cut bodies, 4×22 cm handles). All use 1 cm seam allowances and the same conservative checks. Three families / six size variants are stored in config/product_panels.json.
+
+Actual completed checks: 6 focused library tests / 0.359 s before the new narrow-stock case; 8 blueprint/selection tests / 48.366 s before small-size expansion; 13 auth/ownership tests / 16.885 s with expanded library; 8 Node renderer/interaction tests / 337.305 ms; original 95 tests / 111.989 s, clean fba4479. Final full AI suite includes the expanded sizes and new narrow-stock case and is running; earlier interrupted run is excluded. It exposed an old authentication fixture's assumption that the former catalogue always gave a candidate; expanded sizes now pass the unchanged assertions.
+
+Live repository-shirt test-account API returned regular pouch, pocket tote and small pouch. Small-pouch selection and blueprint persisted with identical actual source panels and upstream confirmation IDs. Evidence: docs/evidence/sprint5/live-api.json. Initial desktop no-fit screenshot is historical, before smaller variants: docs/evidence/sprint5/desktop-no-fit.png.
+
+Browser limitation: local in-app browser bridge unavailable; native Edge no-fit flow was inspected. Both native windows later reported minimized; the user explicitly chose to verify updated desktop/mobile selection manually. No further browser control until requested. Final positive/browser screenshots and user confirmation remain pending. Report: docs/SPRINT5_REPORT.md.
+Expanded-size actual garment check: the confirmed denim trousers (2,674.71 cm² source / 2,407.24 cm² after 10% reserve) pass geometry for pocket_tote and small_pouch. Larger variants remain excluded. Evidence: docs/evidence/sprint5/real-trousers-small-sizes.json; service-level, not a new browser screenshot.
+
+### Sprint 5 software review snapshot
+Final complete AI regression: 215 passed / 485.997 s. Final focused library tests: 7 passed / 1.583 s. Node UI tests: 8 passed / 504.998 ms. User manually confirmed the updated product selection works. Original regression remains 95 passed / 111.989 s with clean fba4479. Report finalized with actual evidence and explicit missing mobile/positive screenshots. Checklist now 18/20 = 90% before publication: full AI, desktop confirmation and report complete; publication and separate mobile acceptance remain. Review reference will be ai-v1-sprint5-review. No 100% mobile acceptance claim.
+
+The user then explicitly requested a 50/50 target-pattern/source-placement overlay and additional shorts, child's shirt and vest templates. This newly authorized extension will follow the Sprint 5 review snapshot; do not treat it as authorization for unrelated stitching, retraining or later modules.

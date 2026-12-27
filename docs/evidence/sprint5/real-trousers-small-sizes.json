@@ -1,0 +1,40 @@
+{
+  "kind": "stored real-trouser geometry service check; not a browser check",
+  "source_area_cm2": 2674.71,
+  "available_area_cm2": 2407.24,
+  "confirmed_fabric": {
+    "fabric": "denim",
+    "status": "confirmed",
+    "composition_verified": false
+  },
+  "candidates": [
+    {
+      "id": "pocket_tote",
+      "name": "Pocket tote",
+      "size": "Pocket"
+    },
+    {
+      "id": "small_pouch",
+      "name": "Small zip pouch",
+      "size": "Small"
+    }
+  ],
+  "excluded": [
+    {
+      "id": "cushion_cover",
+      "reason": "insufficient_area"
+    },
+    {
+      "id": "everyday_tote",
+      "reason": "insufficient_area"
+    },
+    {
+      "id": "mini_tote",
+      "reason": "no_layout_found"
+    },
+    {
+      "id": "zip_pouch",
+      "reason": "no_layout_found"
+    }
+  ]
+}

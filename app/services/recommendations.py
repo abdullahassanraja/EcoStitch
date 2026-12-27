@@ -1,11 +1,12 @@
-"""Prototype product catalogue and conservative rectangle packing into template polygons.
+"""Prototype product library and conservative packing into available polygons.
 
 This bounded greedy precheck can miss possible layouts. Positive results cover the
-template geometry only, not the actual garment, grain, damage or sewing accuracy.
+supplied geometry/scale only; actual seams, grain, strength and sewing fit need checking.
 """
 import hashlib
 import json
 import math
+from pathlib import Path
 from app.services import local_store
 from app.services.panel_geometry import summarize_area
 
@@ -16,35 +17,25 @@ def piece(name, width, height, quantity=1, rotate=False):
             'quantity':quantity, 'allow_rotate':rotate}
 
 
-CATALOGUE = [
-    {'id':'everyday_tote','name':'Everyday tote','category':'Bag','description':'A simple tote with two fabric handles.',
-     'pieces':[piece('Body',28,32,2),piece('Handle',4,44,2)],'extras':[]},
-    {'id':'mini_tote','name':'Mini tote','category':'Bag','description':'A compact bag for everyday essentials.',
-     'pieces':[piece('Body',20,24,2),piece('Handle',4,28,2)],'extras':[]},
-    {'id':'zip_pouch','name':'Zip pouch','category':'Accessory','description':'Keep small essentials together.',
-     'pieces':[piece('Body',20,14,2)],'extras':['20 cm zipper']},
-    {'id':'drawstring_bag','name':'Drawstring bag','category':'Bag','description':'A reusable storage or gift bag.',
-     'pieces':[piece('Body',24,30,2),piece('Casing',24,4,2)],'extras':['Drawstring cord']},
-    {'id':'cushion_cover','name':'Envelope cushion cover','category':'Home','description':'A cover with an overlapping back.',
-     'pieces':[piece('Front',36,36),piece('Back',36,24,2)],'extras':['Cushion insert']},
-    {'id':'scrunchie','name':'Scrunchie','category':'Accessory','description':'A small project for a long fabric remnant.',
-     'pieces':[piece('Fabric strip',48,10,rotate=True)],'extras':['Elastic']},
-    {'id':'patchwork_pouch','name':'Patchwork pouch','category':'Accessory','description':'Join smaller pieces into a useful pouch.',
-     'pieces':[piece('Patch',10,12,6,rotate=True)],'extras':['Zipper or closure']},
-]
+CATALOGUE = json.loads((Path(__file__).resolve().parents[2] / 'config/product_panels.json').read_text(encoding='utf-8'))['products']
 
 
 def products():
     with local_store.connection() as db:
         for product in CATALOGUE:
-            value = {**product, 'version':1, 'template_basis':'prototype_cut_dimensions'}
-            db.execute('INSERT OR IGNORE INTO product_templates VALUES (?,?)', (product['id'],json.dumps(value)))
+            db.execute('INSERT INTO product_templates VALUES (?,?) ON CONFLICT(id) DO UPDATE SET document=excluded.document', (product['id'],json.dumps(product)))
         rows = db.execute('SELECT document FROM product_templates ORDER BY id').fetchall()
-    return [json.loads(row['document']) for row in rows]
+    active={p['id'] for p in CATALOGUE}
+    return [json.loads(row['document']) for row in rows if json.loads(row['document'])['id'] in active]
 
 
 def fingerprint(panels):
     return hashlib.sha256(json.dumps(panels,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+
+def require_cutting_stock(panels):
+    if any(p.get('counted_as_available_fabric') is False for p in panels):
+        raise ValueError('Illustrative pattern pieces cannot be used as available cutting fabric')
 
 
 def _inside(point, polygon):
@@ -92,14 +83,18 @@ def overlaps_hole(holes,x,y,w,h):
 
 
 def pack(panels,pieces):
+    require_cutting_stock(panels)
     stocks=[]
     for panel in panels:
-        width,height=panel['dimensions_cm']['width'],panel['dimensions_cm']['height']
-        for index in range(panel.get('quantity',1)):
-            stocks.append({'id':f"{panel['id']}:{index+1}",'source_id':panel['id'],
-                'width_cm':width,'height_cm':height,'outline':panel['outline'],
-                'polygon':[[u*width,v*height] for u,v in panel['outline']],
-                'holes':[[[u*width,v*height] for u,v in hole] for hole in panel.get('holes',[])], 'placements':[]})
+        # Disconnected remnants are separate stocks; never bridge a missing gap.
+        for component_index, component in enumerate(panel.get('components', [panel]), 1):
+            width,height=component['dimensions_cm']['width'],component['dimensions_cm']['height']
+            stock_id = panel['id'] + (f'.C{component_index}' if 'components' in panel else '')
+            for index in range(panel.get('quantity',1)):
+                stocks.append({'id':f"{stock_id}:{index+1}",'source_id':panel['id'],
+                    'width_cm':width,'height_cm':height,'outline':component['outline'],
+                    'polygon':[[u*width,v*height] for u,v in component['outline']],
+                    'holes':[[[u*width,v*height] for u,v in hole] for hole in component.get('holes',[])], 'placements':[]})
     targets=[{**p,'piece_id':f'{index+1}:{q+1}'} for index,p in enumerate(pieces) for q in range(p['quantity'])]
     targets.sort(key=lambda p: (-p['width_cm']*p['height_cm'],p['piece_id']))
     for target in targets:
@@ -147,6 +142,7 @@ def recommend(garment,loss_percent=10):
     panels=garment.get('computed_panels')
     if not panels:
         raise ValueError('Generate source panels before requesting products')
+    require_cutting_stock(panels)
     area_summary=summarize_area(panels)
     total=area_summary['total_panel_area_cm2']
     observed=all(p.get('measurement_confirmation_id') for p in panels)
@@ -154,8 +150,11 @@ def recommend(garment,loss_percent=10):
     candidates=[];excluded=[]
     for product in products():
         required=round(sum(p['width_cm']*p['height_cm']*p['quantity'] for p in product['pieces']),2)
+        fabric=(garment.get('confirmed_fabric') or {}).get('fabric')
+        if fabric and fabric not in product['fabric_requirements']['supported_appearances']:
+            excluded.append({'id':product['id'],'name':product['name'],'reason':'fabric_suitability','required_area_cm2':required});continue
         allowed = COMPATIBILITY.get(garment.get('garment_type'))
-        if allowed is not None and product['id'] not in allowed:
+        if not garment.get('confirmed_fabric') and allowed is not None and product['id'] not in allowed:
             excluded.append({'id':product['id'],'name':product['name'],'reason':'garment_compatibility','required_area_cm2':required});continue
         if required>available+1e-7:
             excluded.append({'id':product['id'],'name':product['name'],'reason':'insufficient_area','required_area_cm2':required});continue
@@ -165,7 +164,8 @@ def recommend(garment,loss_percent=10):
         candidates.append({**product,'required_area_cm2':required,'utilization_percent':round(required/available*100,1),
             'remaining_area_cm2':round(available-required,2),'fit_status':'reviewed_region_layout' if observed else 'verified_template_layout','layout':layout,
             'fit_explanation':f"All {sum(p['quantity'] for p in product['pieces'])} cut pieces pass the geometry precheck inside {'reviewed visible regions' if observed else 'database-size panels'}, within the {loss_percent:g}% reserve budget. Verify actual fabric before cutting.",
-            'material_note':'Category-based suggestion. Confirm fabric strength, stretch, grain and condition before cutting.'})
+            'material_status':'requires_physical_check' if fabric else 'unknown_requires_manual_check',
+            'material_note':('Confirmed appearance: '+fabric.replace('_',' ')+'. ' if fabric else 'Fabric unknown. ')+product['fabric_requirements']['construction']})
     candidates.sort(key=lambda p:(-p['utilization_percent'],p['id']))
     return {'garment_id':garment['id'],'source_area_cm2':total,'available_area_cm2':available,'loss_percent':loss_percent,
             'source_size':garment.get('size_label'),'source_type':garment.get('garment_type'),

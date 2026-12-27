@@ -82,4 +82,17 @@ def confirm_fabric_fixture(client,garment_id):
     if response.status_code!=200:raise AssertionError(response.text)
     response=client.post(url+'/confirm',json=dict(prediction_id=response.json()['prediction']['id'],selection='unknown',review_acknowledged=True))
     if response.status_code!=200:raise AssertionError(response.text)
+    confirm_panel_fixture(client,garment_id)
+    return response.json()
+
+
+def confirm_panel_fixture(client,garment_id):
+    """Exercise the explicit new review gate for existing downstream fixtures."""
+    response=client.post('/generate-panels',json={'garment_id':garment_id})
+    if response.status_code!=200:raise AssertionError(response.text)
+    url=f'/garments/{garment_id}/panels'
+    value=client.get(url).json()
+    response=client.post(url+'/confirm',json=dict(prediction_id=value['prediction']['id'],review_acknowledged=True,
+        expected_confirmation_id=value['confirmed']['id'] if value['confirmed'] else None))
+    if response.status_code!=200:raise AssertionError(response.text)
     return response.json()

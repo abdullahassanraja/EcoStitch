@@ -183,7 +183,7 @@ class MeasurementTests(unittest.TestCase):
         response=self.client.post(f'/garments/{self.gid}/generate-panels')
         self.assertEqual(response.status_code,200,response.text)
         panels=response.json()['computed_panels']
-        self.assertTrue(all(p['quantity']==1 and p['name'].startswith('Visible ') for p in panels))
+        self.assertTrue(all(p['quantity']==1 and p['name'] in ('Leg A','Leg B','Upper Section') for p in panels))
         measured=self.client.get(self.url).json()['confirmed']['measurements']['visible_area_cm2']
         self.assertAlmostEqual(response.json()['area_summary']['total_panel_area_cm2'],measured,delta=.03)
         recommendation=self.client.get(f'/local/garments/{self.gid}/recommendations').json()

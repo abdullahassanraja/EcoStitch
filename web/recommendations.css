@@ -1,0 +1,10 @@
+/* Sprint 5: target patterns only; preserve source review and dashboard styles. */
+#recommendations-screen [hidden] { display:none!important; }
+#recommendations-screen .product-panel-card { background:#fff!important;color:#17261f!important; }
+#recommendations-screen .product-panel-card :is(strong,small) { color:#17261f!important; }
+#recommendations-screen .product-panel-card canvas { background:#fff; }
+#recommendations-screen .idea-card { color:#17261f; }
+#recommendations-screen .idea-card h2 { color:#17261f; }
+#recommendations-screen .ideas-note { overflow-wrap:anywhere; }
+#recommendations-screen .idea-choose { background:#101313;color:#fff; }
+#recommendations-screen .idea-card.selected .idea-choose { background:#ceff00;color:#101313; }
