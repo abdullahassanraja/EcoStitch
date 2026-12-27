@@ -764,7 +764,9 @@ document.addEventListener('eco:authenticated', () => {
     if (activeGarmentId) { hideAllScreens(); document.getElementById('measurements-screen').classList.add('active-screen'); window.EcoMeasurements.open(activeGarmentId); }
   });
   document.addEventListener('eco:measurements-confirmed',()=>{if(activeGarmentId){hideAllScreens();document.getElementById('damage-screen').classList.add('active-screen');window.EcoDamage.open(activeGarmentId);}});
-  document.addEventListener('eco:damage-confirmed',showPanelsScreen);
+  document.addEventListener('eco:damage-confirmed',()=>{if(activeGarmentId){hideAllScreens();document.getElementById('fabric-screen').classList.add('active-screen');window.EcoFabric.open(activeGarmentId);}});
+  document.addEventListener('eco:fabric-confirmed',showPanelsScreen);
+  document.getElementById('fabric-back').addEventListener('click',()=>{hideAllScreens();document.getElementById('damage-screen').classList.add('active-screen');window.EcoDamage.open(activeGarmentId);});
   document.getElementById('damage-back').addEventListener('click',()=>{hideAllScreens();document.getElementById('measurements-screen').classList.add('active-screen');window.EcoMeasurements.open(activeGarmentId);});
   document.getElementById('measurements-back').addEventListener('click', showCaptureScreen);
 
@@ -891,7 +893,7 @@ document.addEventListener('eco:authenticated', () => {
       showCaptureScreen();
       return;
     }
-    if (!window.EcoMeasurements?.isConfirmed(activeGarmentId) || !window.EcoDamage?.isConfirmed(activeGarmentId)) return;
+    if (!window.EcoMeasurements?.isConfirmed(activeGarmentId) || !window.EcoDamage?.isConfirmed(activeGarmentId) || !window.EcoFabric?.isConfirmed(activeGarmentId)) return;
     useInches=window.EcoAuth?.user?.preferences?.units==='in';
     unitInBtn?.classList.toggle('active',useInches);unitCmBtn?.classList.toggle('active',!useInches);
     hideAllScreens();

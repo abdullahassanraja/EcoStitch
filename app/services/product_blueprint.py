@@ -26,6 +26,7 @@ def blueprint(garment):
             'source_area_cm2':result['source_area_cm2'], 'available_area_cm2':result['available_area_cm2'],
             'loss_percent':result['loss_percent'], 'source_fingerprint':result['source_fingerprint'],
             'measurement_basis':result['measurement_basis'],
+            'confirmed_fabric':result.get('confirmed_fabric'),
             'print_note':'Print actual size / 100%, disable fit-to-page. Verify the 5 cm square before cutting.',
             'assembly_instructions_included':False}
 

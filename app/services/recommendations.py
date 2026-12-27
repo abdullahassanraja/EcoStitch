@@ -171,4 +171,5 @@ def recommend(garment,loss_percent=10):
             'source_size':garment.get('size_label'),'source_type':garment.get('garment_type'),
             'measurement_basis':area_summary['measurement_basis'],'dimension_source':'confirmed_visible_regions' if observed else 'sqlite_size_panel_templates','fit_method':'conservative_greedy_rectangle_precheck_v1',
             'source_fingerprint':fingerprint(panels),'candidates':candidates,'excluded':excluded,
+            'confirmed_fabric':garment.get('confirmed_fabric'),
             'selected_product':garment.get('selected_product'),'completed':garment.get('status')=='upcycled'}

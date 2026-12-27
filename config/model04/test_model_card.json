@@ -1,0 +1,107 @@
+{
+  "selection": {
+    "dataset_fingerprint": "70b49c3ed8b5b05c3bcf3b73ebc0c2b04a4d6fda20ee364b43bf16d623272499",
+    "model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "classes": [
+      "cotton",
+      "cotton_mixed",
+      "denim",
+      "polyester",
+      "silk",
+      "viscose",
+      "wool"
+    ],
+    "method": "Frozen CLIP + logistic regression",
+    "selected_by": "validation macro F1",
+    "review_rule": {
+      "threshold": 0.6000000000000001,
+      "coverage": 0.3934010152284264,
+      "accepted_accuracy": 0.8580645161290322,
+      "accepted_count": 155
+    },
+    "prompts": [
+      "a close-up photo of cotton fabric",
+      "a textile sample made of cotton fabric",
+      "a photo of a garment made from cotton fabric",
+      "a close-up photo of cotton blend fabric",
+      "a textile sample made of cotton blend fabric",
+      "a photo of a garment made from cotton blend fabric",
+      "a close-up photo of denim fabric",
+      "a textile sample made of denim fabric",
+      "a photo of a garment made from denim fabric",
+      "a close-up photo of polyester fabric",
+      "a textile sample made of polyester fabric",
+      "a photo of a garment made from polyester fabric",
+      "a close-up photo of silk fabric",
+      "a textile sample made of silk fabric",
+      "a photo of a garment made from silk fabric",
+      "a close-up photo of viscose rayon fabric",
+      "a textile sample made of viscose rayon fabric",
+      "a photo of a garment made from viscose rayon fabric",
+      "a close-up photo of wool fabric",
+      "a textile sample made of wool fabric",
+      "a photo of a garment made from wool fabric"
+    ]
+  },
+  "split": "test",
+  "metrics": [
+    {
+      "model": "Majority baseline",
+      "accuracy": 0.15228426395939088,
+      "balanced_accuracy": 0.14285714285714285,
+      "top3_accuracy": 0.45685279187817257,
+      "macro_precision": 0.021754894851341553,
+      "macro_recall": 0.14285714285714285,
+      "macro_F1": 0.03775959723096287
+    },
+    {
+      "model": "Texture + logistic regression",
+      "accuracy": 0.350253807106599,
+      "balanced_accuracy": 0.34396764975582705,
+      "top3_accuracy": 0.6751269035532995,
+      "macro_precision": 0.34399623840617627,
+      "macro_recall": 0.34396764975582705,
+      "macro_F1": 0.34289147976970663
+    },
+    {
+      "model": "CLIP zero-shot",
+      "accuracy": 0.3350253807106599,
+      "balanced_accuracy": 0.32906244002303114,
+      "top3_accuracy": 0.649746192893401,
+      "macro_precision": 0.39553037239903005,
+      "macro_recall": 0.32906244002303114,
+      "macro_F1": 0.33993978496847277
+    },
+    {
+      "model": "Frozen CLIP + logistic regression",
+      "accuracy": 0.5989847715736041,
+      "balanced_accuracy": 0.5972213336745357,
+      "top3_accuracy": 0.883248730964467,
+      "macro_precision": 0.594108423405005,
+      "macro_recall": 0.5972213336745357,
+      "macro_F1": 0.5936533288829828
+    }
+  ],
+  "review": {
+    "review_threshold": 0.6000000000000001,
+    "coverage": 0.37817258883248733,
+    "accepted_accuracy": 0.8859060402684564,
+    "n_accepted": 149,
+    "total": 394
+  },
+  "dataset_url": "https://data.mendeley.com/datasets/m2h53zr39s/2",
+  "dataset_doi": "10.17632/m2h53zr39s.2",
+  "model_id": "openai/clip-vit-base-patch32",
+  "model_dir": "/content/drive/MyDrive/EcoStitch_V1_complete/data_cache/fabric_textileclass7_v2/clip-vit-base-patch32",
+  "texture_model": "/content/drive/MyDrive/EcoStitch_V1_complete/04_fabric_clip/textileclass7_70b49c3ed8b5/texture_logreg.joblib",
+  "clip_probe_model": "/content/drive/MyDrive/EcoStitch_V1_complete/04_fabric_clip/textileclass7_70b49c3ed8b5/clip_linear_probe.joblib",
+  "limitations": [
+    "appearance classification, not proven fiber composition",
+    "seven closed-set labels; unknown types may be misclassified",
+    "cotton and denim categories overlap; cotton mixed is broad",
+    "possible untracked similar swatches across splits",
+    "domain shift: fabric close-ups versus whole garment photos",
+    "CLIP pretraining overlap cannot be ruled out",
+    "confidence heuristic is uncalibrated and never removes confirmation"
+  ]
+}

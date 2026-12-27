@@ -24,7 +24,7 @@
   <link rel="preload" as="image" href="assets/ecostitch-analog-sky-hero-v3.webp">
   <link rel="stylesheet" href="style.css?v=20261204_analog_campaign_01">
   <link rel="stylesheet" href="workspace-theme.css?v=20261205_01">
-  <link rel="stylesheet" href="segmentation-review.css?v=sprint3">
+  <link rel="stylesheet" href="segmentation-review.css?v=sprint4">
 </head>
 <body class="auth-pending">
   <div id="public-site">
@@ -642,6 +642,20 @@
           </section></div>
         </div>
 
+        <div class="screen" id="fabric-screen">
+          <header class="capture-header"><button id="fabric-back" class="circular-back-btn" type="button" aria-label="Back to damage review">←</button><h1 class="capture-title">Know the fabric</h1></header>
+          <div class="screen-content scrollable"><section class="measurement-review">
+            <div class="measurement-image"><img id="fabric-image" alt="Original garment for fabric appearance review"><p>A visual estimate, not a fiber-composition test.</p></div>
+            <div class="measurement-controls"><span class="segmentation-eyebrow">FABRIC APPEARANCE</span><h2>What does it feel like?</h2><p id="fabric-message" role="status" aria-live="polite"></p>
+              <div id="fabric-candidates" aria-label="Three most likely fabric appearances"></div>
+              <label>Confirm or correct the fabric<select id="fabric-selection"></select></label>
+              <button id="fabric-regenerate" type="button">Estimate again</button>
+              <button id="fabric-confirm" class="primary-cta-button" type="button" disabled><span id="fabric-confirm-label">Confirm fabric</span><span class="cta-arrow-circle" aria-hidden="true">→</span></button>
+              <p class="measurement-note">Scores rank visual matches; they are not guaranteed composition accuracy. Check the garment label or choose uncertain / unknown. Your choice does not rerun earlier garment steps.</p>
+            </div>
+          </section></div>
+        </div>
+
         <div class="screen" id="panels-screen">
           <div class="screen-content scrollable">
             <header class="screen-header">
@@ -868,10 +882,11 @@
 
   <script src="landing.js?v=20261204_motion_01"></script>
   <script src="auth.js?v=20261203_accounts_01"></script>
-  <script src="app.js?v=sprint3"></script>
+  <script src="app.js?v=sprint4"></script>
   <script src="segmentation-review.js?v=sprint2"></script>
-  <script src="measurement-review.js?v=sprint2-final"></script>
+  <script src="measurement-review.js?v=sprint4"></script>
   <script src="damage-review.js?v=sprint3"></script>
+  <script src="fabric-review.js?v=sprint4"></script>
   <script src="impact.js?v=20261204_empty_01"></script>
   <script src="marketplace.js?v=20261205_seller_orders_02"></script>
 </body>

@@ -21,7 +21,7 @@
   function controls(){
     screen.querySelectorAll('button,input,select').forEach(control=>control.disabled=busy);
     confirm.disabled=busy||!previewValid;
-    el('measurement-confirm-label').textContent=busy?'Saving…':confirmed?'Continue to panels':'Confirm measurements';
+    el('measurement-confirm-label').textContent=busy?'Saving…':confirmed?'Continue':'Confirm measurements';
   }
   function coordinates(){
     selection.value=String(selected);

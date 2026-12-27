@@ -1,21 +1,21 @@
 /* Transformation-only controls; dashboard and marketplace retain their styles. */
-:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen, #damage-screen) button {
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen, #damage-screen, #fabric-screen) button {
   border-radius: 999px;
   background: #101313;
   color: #fff;
   border: 1px solid #343b37;
   transition: background .18s ease, border-color .18s ease, transform .18s ease;
 }
-:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen, #damage-screen) button :is(span, svg) { color: inherit; }
-:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen, #damage-screen) button:hover:not(:disabled) { border-color: #b6d574; }
-:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen, #damage-screen) button:focus-visible,
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen, #damage-screen, #fabric-screen) button :is(span, svg) { color: inherit; }
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen, #damage-screen, #fabric-screen) button:hover:not(:disabled) { border-color: #b6d574; }
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen, #damage-screen, #fabric-screen) button:focus-visible,
 .segmentation-review :is(summary, select, a):focus-visible { outline: 3px solid #a4ce48; outline-offset: 3px; }
-:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen, #damage-screen) .primary-cta-button { background: #101313; color: #fff; padding: 12px 16px 12px 24px; min-height: 60px; }
-:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen, #damage-screen) .cta-arrow-circle { background: #ceff00; color: #101313; border-radius: 50%; }
-:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen, #damage-screen) .cta-arrow-circle svg { color: #101313; }
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen, #damage-screen, #fabric-screen) .primary-cta-button { background: #101313; color: #fff; padding: 12px 16px 12px 24px; min-height: 60px; }
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen, #damage-screen, #fabric-screen) .cta-arrow-circle { background: #ceff00; color: #101313; border-radius: 50%; }
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen, #damage-screen, #fabric-screen) .cta-arrow-circle svg { color: #101313; }
 #size-selector-screen .size-chip { background: transparent; border: 1px dashed var(--surface-border, #69766c); color: var(--text-primary, #18251c); border-radius: 20px; }
 #size-selector-screen .size-chip.selected { background: #ceff00; color: #101313; border-color: #7c9e1a; }
-:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen, #damage-screen) button:disabled { opacity: .55; cursor: not-allowed; }
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen, #damage-screen, #fabric-screen) button:disabled { opacity: .55; cursor: not-allowed; }
 
 #capture-screen .screen-content.result-view-active { overflow-y: auto; }
 #capture-screen .screen-content.result-view-active .preprocessed-result-card { height: auto; flex: none; gap: 16px; }
@@ -82,3 +82,11 @@
 #damage-screen #damage-confirm .cta-arrow-circle { display:grid; place-items:center; width:36px; height:36px; background:#101313; color:white; }
 #damage-screen .segmentation-tools { display:flex; gap:8px; flex-wrap:wrap; }
 @media(max-width:700px){#damage-editor {max-height:35dvh;}}
+
+#fabric-image {display:block; width:auto; height:auto; max-width:100%; max-height:min(420px,calc(100dvh - 240px)); object-fit:contain;}
+#fabric-candidates {display:grid; gap:10px; margin:18px 0;}
+#fabric-screen .fabric-candidate {display:flex; justify-content:space-between; gap:12px; padding:16px; border:1px dashed var(--surface-border,#68716b); border-radius:20px; background:transparent; color:var(--text-primary,#142219); text-align:left;}
+#fabric-screen .fabric-candidate.selected {background:#ceff00; color:#101313; border-color:#819b2b;}
+#fabric-screen #fabric-confirm {display:flex; align-items:center; justify-content:space-between; width:100%; margin-top:16px; background:#ceff00; color:#101313;}
+#fabric-screen #fabric-confirm .cta-arrow-circle {display:grid; place-items:center; width:36px; height:36px; background:#101313; color:#fff;}
+@media(max-width:700px){#fabric-image {max-height:35dvh;}.fabric-candidate {font-size:.85rem;}}

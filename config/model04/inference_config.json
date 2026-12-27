@@ -1,0 +1,37 @@
+{
+  "model_id": "04",
+  "status": "frozen",
+  "purpose": "Fabric recognition",
+  "method": "Frozen CLIP + logistic regression",
+  "clip_model": "openai/clip-vit-base-patch32",
+  "clip_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "clip_directory": "clip_model",
+  "classifier": "04_fabric_classifier.joblib",
+  "classifier_sha256": "496805216e498a3fbb25a2171f26ae7624189959922db05a16622c4f10f92b2e",
+  "feature_dimension": 512,
+  "feature_normalization": "L2",
+  "feature_dtype": "float32",
+  "feature_extraction": "vision_model.pooler_output -> visual_projection -> L2 normalization",
+  "classes": [
+    "cotton",
+    "cotton_mixed",
+    "denim",
+    "polyester",
+    "silk",
+    "viscose",
+    "wool"
+  ],
+  "top_k": 3,
+  "review_threshold": 0.6000000000000001,
+  "user_confirmation_required": true,
+  "device": "cpu",
+  "local_files_only": true,
+  "transformers_version": "4.57.1",
+  "scikit_learn_version": "1.6.1",
+  "limitations": [
+    "Fabric appearance estimation only",
+    "Whole-garment performance not yet verified",
+    "User confirmation is mandatory"
+  ],
+  "weights_sha256": "496805216e498a3fbb25a2171f26ae7624189959922db05a16622c4f10f92b2e"
+}

@@ -1,0 +1,4 @@
+# Additional requirements for the existing isolated CPU inference environment.
+# Core Torch, NumPy and Ultralytics versions remain in requirements-model01.lock.txt.
+transformers==4.57.1
+scikit-learn==1.6.1

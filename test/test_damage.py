@@ -71,6 +71,8 @@ class DamageTests(unittest.TestCase):
         state=self.prediction();self.assertIsNone(state['confirmed']);self.assertEqual(state['prediction']['detections'],[])
         self.assertEqual(self.client.post(f'/garments/{self.gid}/generate-panels').status_code,409)
         r=self.client.post(self.url+'/confirm',json=self.payload(state));self.assertEqual(r.status_code,200,r.text)
+        from auth_test_support import confirm_fabric_fixture
+        confirm_fabric_fixture(self.client,self.gid)
         self.assertEqual(self.client.post(f'/garments/{self.gid}/generate-panels').status_code,200)
 
     def test_confirmation_acknowledgement_required(self):
@@ -115,6 +117,8 @@ class DamageTests(unittest.TestCase):
 
     def test_confirmation_invalidates_derived_results(self):
         state=self.prediction();r=self.client.post(self.url+'/confirm',json=self.payload(state));self.assertEqual(r.status_code,200,r.text)
+        from auth_test_support import confirm_fabric_fixture
+        confirm_fabric_fixture(self.client,self.gid)
         self.client.post(f'/garments/{self.gid}/generate-panels');self.assertTrue(local_store.get_garment_by_id(self.gid)['computed_panels'])
         self.client.post(self.url+'/confirm',json=self.payload(r.json()));self.assertIsNone(local_store.get_garment_by_id(self.gid)['computed_panels'])
 
@@ -128,5 +132,7 @@ class DamageTests(unittest.TestCase):
     def test_reload_saved_damage_and_area(self):
         state=self.prediction();payload=self.payload(state);a=np.zeros((60,40),bool);a[10:25,10:25]=True;payload['masks']={'hole':damage.encode(a)}
         saved=self.client.post(self.url+'/confirm',json=payload).json();loaded=self.client.get(self.url).json();self.assertEqual(saved['confirmed'],loaded['confirmed'])
+        from auth_test_support import confirm_fabric_fixture
+        confirm_fabric_fixture(self.client,self.gid)
         response=self.client.post(f'/garments/{self.gid}/generate-panels');self.assertEqual(response.status_code,200,response.text)
         self.assertAlmostEqual(response.json()['area_summary']['total_panel_area_cm2'],saved['confirmed']['usable']['visible_usable_area_cm2'],delta=.03)

@@ -1,0 +1,44 @@
+{
+  "dataset_fingerprint": "70b49c3ed8b5b05c3bcf3b73ebc0c2b04a4d6fda20ee364b43bf16d623272499",
+  "model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "classes": [
+    "cotton",
+    "cotton_mixed",
+    "denim",
+    "polyester",
+    "silk",
+    "viscose",
+    "wool"
+  ],
+  "method": "Frozen CLIP + logistic regression",
+  "selected_by": "validation macro F1",
+  "review_rule": {
+    "threshold": 0.6000000000000001,
+    "coverage": 0.3934010152284264,
+    "accepted_accuracy": 0.8580645161290322,
+    "accepted_count": 155
+  },
+  "prompts": [
+    "a close-up photo of cotton fabric",
+    "a textile sample made of cotton fabric",
+    "a photo of a garment made from cotton fabric",
+    "a close-up photo of cotton blend fabric",
+    "a textile sample made of cotton blend fabric",
+    "a photo of a garment made from cotton blend fabric",
+    "a close-up photo of denim fabric",
+    "a textile sample made of denim fabric",
+    "a photo of a garment made from denim fabric",
+    "a close-up photo of polyester fabric",
+    "a textile sample made of polyester fabric",
+    "a photo of a garment made from polyester fabric",
+    "a close-up photo of silk fabric",
+    "a textile sample made of silk fabric",
+    "a photo of a garment made from silk fabric",
+    "a close-up photo of viscose rayon fabric",
+    "a textile sample made of viscose rayon fabric",
+    "a photo of a garment made from viscose rayon fabric",
+    "a close-up photo of wool fabric",
+    "a textile sample made of wool fabric",
+    "a photo of a garment made from wool fabric"
+  ]
+}
