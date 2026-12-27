@@ -7,7 +7,7 @@
   const maskContext = mask.getContext('2d'), tint = document.createElement('canvas');
   const tintContext = tint.getContext('2d', {willReadFrequently: true});
   const category = byId('segmentation-category'), message = byId('segmentation-message');
-  const next = byId('btn-next-step'), confirm = byId('segmentation-confirm');
+  const confirm = byId('segmentation-confirm'), confirmLabel = byId('segmentation-confirm-label');
   let state = null, original = null, projectId = null, busy = false, dirty = false, version = 0;
   let drawing = false, previous = null, scheduled = false;
 
@@ -26,10 +26,9 @@
 
   function controls() {
     panel.querySelectorAll('button,input,select').forEach(element => element.disabled = busy);
-    confirm.disabled = busy || !state?.prediction || !category.value || Boolean(state?.confirmed && !dirty);
-    next.disabled = !ready();
+    confirm.disabled = busy || !state?.prediction || !category.value;
     editor.setAttribute('aria-disabled', String(busy));
-    if (!busy) confirm.textContent = state?.confirmed && !dirty ? 'Category and mask confirmed' : 'Confirm category and mask';
+    if (!busy) confirmLabel.textContent = ready() ? 'Continue to panels' : 'Confirm category and mask';
   }
 
   function changed() {
@@ -130,15 +129,18 @@
   });
   confirm.addEventListener('click', async () => {
     if (!state?.prediction || busy || !category.value) return;
+    if (ready()) { document.dispatchEvent(new CustomEvent('eco:segmentation-continue')); return; }
     const garmentId = state.garment_id, ticket = ++version;
-    busy = true; controls(); confirm.textContent = 'Saving…';
+    let advance = false;
+    busy = true; controls(); confirmLabel.textContent = 'Saving…';
     try {
       const value = await request(`/garments/${garmentId}/segmentation/confirm`, {
         prediction_id: state.prediction.id, category: category.value, mask_png: mask.toDataURL('image/png'),
         expected_confirmation_id: state.confirmed?.id || null});
-      if (ticket === version) await display(value, ticket);
+      if (ticket === version) { await display(value, ticket); advance = Boolean(value.confirmed?.panels_supported); }
     } catch (error) { if (ticket === version) message.textContent = error.message; }
     finally { if (ticket === version) { busy = false; controls(); } }
+    if (ticket === version && advance && ready()) document.dispatchEvent(new CustomEvent('eco:segmentation-continue'));
   });
 
   function point(event) {
@@ -162,5 +164,5 @@
   for (const name of ['pointerup','pointercancel','lostpointercapture']) editor.addEventListener(name, () => drawing = false);
 
   window.EcoSegmentation = {open, request, isConfirmed: id => state?.garment_id === id && ready(),
-    clear() { ++version; state = null; original = null; projectId = null; dirty = false; busy = false; drawing = false; panel.hidden = true; next.disabled = true; }};
+    clear() { ++version; state = null; original = null; projectId = null; dirty = false; busy = false; drawing = false; panel.hidden = true; }};
 })();

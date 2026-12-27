@@ -495,7 +495,6 @@ document.addEventListener('eco:authenticated', () => {
   const btnShowOriginal = document.getElementById('btn-show-original');
   const resultGarmentIdText = document.getElementById('result-garment-id-text');
   const resultScaleStatus = document.getElementById('result-scale-status');
-  const btnNextStep = document.getElementById('btn-next-step');
   const btnResultRetake = document.getElementById('btn-result-retake');
   const viewfinder = document.getElementById('viewfinder');
   const captureActionsBar = document.getElementById('capture-actions-bar');
@@ -761,13 +760,7 @@ document.addEventListener('eco:authenticated', () => {
     });
   }
 
-  // Next Step CTA -> Navigate to Panels Flow
-  if (btnNextStep) {
-    btnNextStep.addEventListener('click', () => {
-      showPanelsScreen();
-    });
-  }
-
+  document.addEventListener('eco:segmentation-continue', showPanelsScreen);
 
   function resetCaptureScreen() {
     window.EcoSegmentation?.clear();

@@ -41,7 +41,7 @@
 .segmentation-editor-wrap { display: grid; place-items: center; gap: 14px; padding: 18px; box-sizing: border-box; border: 1px dashed var(--surface-border, #68716b); border-radius: 22px; background: var(--surface-gray, #f4f5f7); }
 #segmentation-editor { display: block; width: auto; max-width: 100%; max-height: min(400px, calc(100dvh - 280px)); height: auto; touch-action: none; cursor: crosshair; }
 .segmentation-image-caption { font-size: .75rem; opacity: .7; text-align: center; }
-#capture-screen #segmentation-confirm { width: 100%; min-height: 52px; padding: 12px 18px; background: #101313; color: #fff; font: inherit; font-weight: 700; margin-top: 14px; }
+#capture-screen #segmentation-confirm { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 10px 12px 10px 20px; background: #ceff00; color: #101313; font: inherit; font-weight: 700; margin-top: 14px; }
 .segmentation-review .segmentation-footnote { font-size: .72rem; opacity: .65; margin: 10px 0 0; }
 .segmentation-review a { color: inherit; font-size: .8rem; text-underline-offset: 4px; }
 @media (max-width: 700px) {
@@ -49,3 +49,6 @@
   #segmentation-editor { max-height: 30dvh; }
   .segmentation-editor-wrap { padding: 12px; }
 }
+
+#capture-screen #segmentation-confirm .cta-arrow-circle { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; background: #101313; color: #fff; }
+#capture-screen #segmentation-confirm .cta-arrow-circle svg { color: #fff; }
