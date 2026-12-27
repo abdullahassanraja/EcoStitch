@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from PIL import Image
-from auth_test_support import authenticated_client
+from auth_test_support import authenticated_client, confirm_garment_fixture
 from app.main import app
 from app.services import local_store
 from app.services.panel_generator import generate_panels_for_garment
@@ -20,6 +20,7 @@ class ProductBlueprintTests(unittest.TestCase):
         self.client=authenticated_client()
         image=io.BytesIO();Image.new('RGB',(12,20),'blue').save(image,format='PNG')
         self.garment=local_store.create_garment(image.getvalue(),'pants','M')
+        confirm_garment_fixture(self.client,self.garment)
         panels=enrich_panels([{'id':'A1','name':'Body','shape':'rectangle','dimensions_cm':{'width':100,'height':100}},
                               {'id':'A2','name':'Back','shape':'rectangle','dimensions_cm':{'width':100,'height':100}}])
         local_store.update_garment_status(self.garment['id'],{'computed_panels':panels})

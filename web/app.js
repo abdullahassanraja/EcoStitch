@@ -706,17 +706,13 @@ document.addEventListener('eco:authenticated', () => {
       if (revision !== captureRevision) return;
       activeGarmentId = garment.id;
       }
-      setPipelineStage('Removing background…', 'Stage 2 of 3: Process garment', '60%', 'rembg');
-      const processed = await fetch(`${api}/garments/${activeGarmentId}/preprocess`, {
-        method:'POST', signal:AbortSignal.timeout(60000)
-      });
-      if (!processed.ok) throw new Error('Garment was saved, but processing failed. Please retry.');
-      const data = await processed.json();
+      setPipelineStage('Finding the garment outline…', 'Stage 2 of 3: Segmentation', '60%', 'segmentation');
+      const data = await window.EcoSegmentation.request(`/garments/${activeGarmentId}/segmentation/predict`, {strategy:'auto'});
       if (revision !== captureRevision) return;
-      if (!data.cutout_image_url) throw new Error('No processed image returned');
-      processedCutoutUrl = new URL(data.cutout_image_url,api).href;
-      setPipelineStage('Garment saved and processed', 'Stage 3 of 3: Ready', '100%', 'complete');
+      processedCutoutUrl = new URL(data.prediction.cutout_url,api).href;
+      setPipelineStage('Ready for your review', 'Stage 3 of 3: Confirm category and mask', '100%', 'review');
       showPreprocessedResultView();
+      await window.EcoSegmentation.open(activeGarmentId, data);
       resultGarmentIdText.textContent = `Saved locally • ${activeGarmentId.slice(0,8)}`;
     } catch (err) {
       if (revision !== captureRevision) return;
@@ -809,6 +805,7 @@ document.addEventListener('eco:authenticated', () => {
 
 
   function resetCaptureScreen() {
+    window.EcoSegmentation?.clear();
     ++captureRevision;
     pipelineRunning = false;
     if (rollingInterval) clearInterval(rollingInterval);
@@ -926,6 +923,10 @@ document.addEventListener('eco:authenticated', () => {
   let currentPhotoRegions = [];
 
   function showPanelsScreen() {
+    if (!window.EcoSegmentation?.isConfirmed(activeGarmentId)) {
+      showCaptureScreen();
+      return;
+    }
     useInches=window.EcoAuth?.user?.preferences?.units==='in';
     unitInBtn?.classList.toggle('active',useInches);unitCmBtn?.classList.toggle('active',!useInches);
     hideAllScreens();
@@ -1311,12 +1312,15 @@ document.addEventListener('eco:authenticated', () => {
         const status = document.createElement('span'); status.textContent = project.status.replaceAll('_',' ');
         const date = document.createElement('small'); date.textContent = new Date(project.updated_at).toLocaleDateString();
         card.append(name,status,date);
-        card.addEventListener('click', () => {
+        card.addEventListener('click', async () => {
           resetCaptureScreen();
           activeGarmentId=project.id; selectedGarmentType=project.garment_type; selectedSizeLabel=project.size_label;
           originalCapturedUrl=new URL('/local/files/'+project.image_url,api).href;
           processedCutoutUrl=project.cutout_image_url ? new URL('/local/files/'+project.cutout_image_url,api).href : null;
-          showPanelsScreen();
+          showCaptureScreen();
+          showPreprocessedResultView();
+          try { await window.EcoSegmentation.open(project.id); }
+          catch (error) { resultGarmentIdText.textContent=error.message; }
         });
         carousel.appendChild(card);
       }
@@ -1333,6 +1337,13 @@ document.addEventListener('eco:authenticated', () => {
     if(activeGarmentId&&currentCanonicalPanels.length)document.dispatchEvent(new CustomEvent('eco:show-recommendations',{detail:{garmentId:activeGarmentId}}));
   });
   document.addEventListener('eco:impact-changed',loadLocalProjects);
+  document.addEventListener('eco:segmentation-changed', event => {
+    const value=event.detail;
+    if(value.garment_id!==activeGarmentId)return;
+    selectedGarmentType=value.garment_type;
+    const result=value.confirmed||value.prediction;
+    if(result){processedCutoutUrl=new URL(result.cutout_url,api).href;cutoutDisplayImg.src=processedCutoutUrl;}
+  });
   document.addEventListener('eco:marketplace-close',showHomeScreen);
   document.addEventListener('eco:marketplace-open',stopCameraStream);
 

@@ -6,7 +6,7 @@ import unittest
 from collections import Counter
 from unittest.mock import patch
 from PIL import Image
-from auth_test_support import authenticated_client
+from auth_test_support import authenticated_client, confirm_garment_fixture
 from app.main import app
 from app.services import local_store
 from app.services.panel_generator import generate_panels_for_garment, SUPPORTED_GARMENTS, SIZE_SCALE_FACTORS
@@ -25,6 +25,7 @@ class ImpactRecommendationTests(unittest.TestCase):
 
     def garment(self, generate=True):
         garment=local_store.create_garment(self.image,'jeans','M')
+        confirm_garment_fixture(self.client,garment)
         if generate:
             panels=generate_panels_for_garment('jeans','M')
             garment=local_store.update_garment_status(garment['id'],{'computed_panels':panels})

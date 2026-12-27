@@ -24,6 +24,7 @@
   <link rel="preload" as="image" href="assets/ecostitch-analog-sky-hero-v3.webp">
   <link rel="stylesheet" href="style.css?v=20261204_analog_campaign_01">
   <link rel="stylesheet" href="workspace-theme.css?v=20261205_01">
+  <link rel="stylesheet" href="segmentation-review.css?v=sprint1">
 </head>
 <body class="auth-pending">
   <div id="public-site">
@@ -575,6 +576,36 @@
                  </div>
                </div>
 
+              <section id="segmentation-review" class="segmentation-review" aria-labelledby="segmentation-review-heading" hidden>
+                <h3 id="segmentation-review-heading">Check your garment</h3>
+                <p id="segmentation-detection"></p>
+                <p id="segmentation-message" role="status" aria-live="polite"></p>
+                <label for="segmentation-category">Garment category
+                  <select id="segmentation-category">
+                    <option value="">Choose the garment category</option>
+                    <option value="short_sleeve_top">Short-sleeve top</option>
+                    <option value="long_sleeve_top">Long-sleeve top</option>
+                    <option value="trousers">Trousers / jeans</option>
+                    <option value="sleeved_dress">Sleeved dress</option>
+                    <option value="sleeveless_dress">Sleeveless dress</option>
+                    <option value="other">Other / unsupported category</option>
+                  </select>
+                </label>
+                <div class="segmentation-tools">
+                  <button type="button" data-segmentation-strategy="auto">Retry detection</button>
+                  <button type="button" data-segmentation-strategy="yolo_largest">Use largest garment</button>
+                  <button type="button" data-segmentation-strategy="rembg">Use foreground fallback</button>
+                </div>
+                <p>Green shows the selected fabric. Paint to add missed areas or erase background. Size-based measurements remain estimates.</p>
+                <div class="segmentation-tools">
+                  <label for="segmentation-brush-mode">Brush<select id="segmentation-brush-mode"><option value="add">Add fabric</option><option value="erase">Erase background</option></select></label>
+                  <label for="segmentation-brush-size">Brush size<input id="segmentation-brush-size" type="range" min="1" max="8" value="3"></label>
+                  <button id="segmentation-reset" type="button">Reset unsaved edits</button>
+                </div>
+                <div class="segmentation-editor-wrap"><canvas id="segmentation-editor" aria-label="Garment mask brush editor"></canvas></div>
+                <p><a id="segmentation-original-prediction" target="_blank" rel="noopener">View original prediction</a></p>
+                <button id="segmentation-confirm" type="button">Confirm category and mask</button>
+              </section>
               <!-- Action Buttons -->
               <div class="result-actions-compact">
                 <button class="primary-cta-button" id="btn-next-step" type="button">
@@ -866,6 +897,7 @@
   <script src="landing.js?v=20261204_motion_01"></script>
   <script src="auth.js?v=20261203_accounts_01"></script>
   <script src="app.js?v=20261203_market_02"></script>
+  <script src="segmentation-review.js?v=sprint1"></script>
   <script src="impact.js?v=20261204_empty_01"></script>
   <script src="marketplace.js?v=20261205_seller_orders_02"></script>
 </body>

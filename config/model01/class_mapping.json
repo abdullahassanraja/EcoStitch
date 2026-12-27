@@ -1,0 +1,27 @@
+{
+  "shape_names": {
+    "0": "short_sleeve_top",
+    "1": "long_sleeve_top",
+    "2": "trousers",
+    "3": "sleeved_dress",
+    "4": "sleeveless_dress"
+  },
+  "raw_to_shape": {
+    "1": 0,
+    "2": 1,
+    "8": 2,
+    "10": 3,
+    "11": 3,
+    "12": 4,
+    "13": 4
+  },
+  "raw_names": {
+    "1": "short_sleeve_top",
+    "2": "long_sleeve_top",
+    "8": "trousers",
+    "10": "short_sleeve_dress",
+    "11": "long_sleeve_dress",
+    "12": "vest_dress",
+    "13": "sling_dress"
+  }
+}

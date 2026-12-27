@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from PIL import Image
-from auth_test_support import authenticated_client
+from auth_test_support import authenticated_client, confirm_garment_fixture
 from app.main import app
 from app.services import local_store
 from app.services.mockup_provider import LocalPreviewProvider
@@ -51,6 +51,7 @@ class LocalDatabaseTests(unittest.TestCase):
             response = self.client.post(f'/garments/{identifier}/preprocess')
         self.assertEqual(response.status_code, 200, response.text)
         self.assertEqual(self.client.get(response.json()['cutout_image_url']).status_code, 200)
+        confirm_garment_fixture(self.client, garment)
         panels = self.client.post('/generate-panels', json={'garment_id':identifier})
         self.assertEqual(panels.status_code, 200)
         self.assertEqual(panels.json()['garment_type'], 'jeans')

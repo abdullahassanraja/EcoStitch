@@ -1,0 +1,8 @@
+{
+  "model": "YOLO11n-seg",
+  "image_size": 640,
+  "confidence_threshold": 0.25,
+  "retina_masks": true,
+  "fallback": "rembg:u2net",
+  "weights_sha256": "dd6cf45730f6d9070f182b9a91efd8c1ecd9b9b5fb4a0b41df91cc2cd46f40a0"
+}

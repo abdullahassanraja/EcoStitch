@@ -208,6 +208,11 @@ async def preprocess_garment(garment_id: str) -> PreprocessResponse:
         "reference_object_detected": coin_detected,
         "reference_object_pixel_diameter": coin_diameter_px,
         "error_message": None,
+        "segmentation_state": "review_required",
+        "segmentation_confirmation_id": None,
+        "computed_panels": None,
+        "selected_product": None,
+        "ai_mockup_path": None,
     }
 
     try:
@@ -442,6 +447,10 @@ async def execute_generate_ai_mockup(
         validate_cuts(photo_cuts)
     except ValueError as exc:
         raise HTTPException(status_code=422,detail=str(exc)) from exc
+
+    if garment_id and is_valid_uuid(garment_id):
+        # Saved projects use the confirmed server-side cutout, never a replacement client image.
+        image_data = None
 
     g_type = (garment_type_override or "t_shirt").lower().strip()
     s_label = (size_label_override or "M").upper().strip()

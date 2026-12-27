@@ -37,9 +37,35 @@ Each checked item is 5%. Current: 20/20 = 100% after the Sprint 0 commit and pus
 - The web app has hardcoded API origins; AI V1 needs one central API configuration.
 - Cookies are scoped by host, not port; AI V1 must use different session/OAuth cookie names.
 
-## Sprint 1 — pending approval
+## Sprint 1 — approved, in progress
 
-Not started. Do not integrate any of the four downloaded models during Sprint 0.
+User approved Sprint 0 and authorized Model 01 integration. No Sprint 2 approval.
+Each item is 5%. Current: 20/20 = 100%.
+
+- [x] Review the upload, persistence, UI and Model 01 package contract.
+- [x] Verify/extract Model 01 checksum, mapping and frozen configuration.
+- [x] Install compatible inference dependencies separately from the app.
+- [x] Load the real model and verify original-image-coordinate inference.
+- [x] Implement the persistent, lazy model worker client.
+- [x] Implement segmentation quality checks and rembg fallback.
+- [x] Implement immutable prediction persistence and owned assets.
+- [x] Implement user corrections and immutable confirmation persistence.
+- [x] Add owned prediction, regeneration, retrieval and confirmation APIs.
+- [x] Enforce confirmation before downstream garment operations.
+- [x] Connect the existing upload/project workflow to segmentation review.
+- [x] Add category, strategy and uncertainty controls.
+- [x] Add original-coordinate mask brush editing and reset.
+- [x] Add confirmation, saved state and downstream UI gating.
+- [x] Pass targeted inference, missing-weight and fallback tests.
+- [x] Pass correction, concurrency, persistence and ownership tests.
+- [x] Complete available browser review checks and real-photo inference; document automation limits.
+- [x] Pass the AI V1 regression suite and dependency checks.
+- [x] Verify original preservation and document actual evidence/limitations.
+- [x] Commit/push Sprint 1 and complete the final sprint report.
+
+Decisions: use a separate `.venv-model01` for CPU YOLO; keep app dependencies locked.
+Frozen Model 01 fallback is rembg `u2net`; the original app's `u2netp` path is unchanged.
+Package-held-out metrics are reported historical results, not reproduced integration metrics.
 
 ## Baseline evidence
 
@@ -53,3 +79,5 @@ Not started. Do not integrate any of the four downloaded models during Sprint 0.
 - The initial launcher readiness timeout was caused by first-time pymatting/Numba compilation. Child processes stayed running; compilation finished and the API became healthy. The launcher now allows a longer cold start.
 - The compatible package versions are frozen in `requirements-sprint0.lock.txt`.
 - Final report: `docs/SPRINT0_REPORT.md`. Sprint 1 requires explicit user approval.
+
+Sprint 1 final evidence: 117 AI tests passed in 166.627 seconds; original 95 tests passed again in 127.569 seconds. Both isolated environments pass pip check. Real YOLO and rembg inference, worker reuse, browser brush/category correction, fallback and confirmation were verified. Confirmation survived an AI server restart; live panel generation returned HTTP 200. Original main remains fba4479 with a clean worktree. API/web ports 8000, 8001, 8080 and 8081 returned HTTP 200. Browser automation upload/final checks timed out; authenticated API checks completed instead. No new accuracy metrics are claimed. See docs/SPRINT1_REPORT.md and docs/MODEL01_INTEGRATION.md. Sprint 2 has not started.

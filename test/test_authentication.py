@@ -11,6 +11,7 @@ from PIL import Image
 from fastapi.testclient import TestClient
 from app.main import app
 from app.services import local_store,auth_service
+from auth_test_support import confirm_garment_fixture
 
 
 class AuthenticationTests(unittest.TestCase):
@@ -26,7 +27,9 @@ class AuthenticationTests(unittest.TestCase):
     def upload(self,client):
         image=io.BytesIO();Image.new('RGB',(30,50),'blue').save(image,format='PNG')
         r=client.post('/local/garments',json={'image_data':base64.b64encode(image.getvalue()).decode(),'garment_type':'jeans','size_label':'M'})
-        self.assertEqual(r.status_code,201,r.text);return r.json()
+        self.assertEqual(r.status_code,201,r.text)
+        confirm_garment_fixture(client,r.json())
+        return r.json()
 
     def test_anonymous_cannot_read_or_process_any_project(self):
         for path in ['/local/garments','/local/green-meter','/local/files/originals/a.png','/local/sizes/jeans']:

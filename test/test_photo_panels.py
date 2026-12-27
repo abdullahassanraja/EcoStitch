@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 import numpy as np
 from PIL import Image, ImageDraw
-from auth_test_support import authenticated_client
+from auth_test_support import authenticated_client, confirm_garment_fixture, uploaded_confirmed_fixture
 from app.main import app
 from app.services import local_store
 from app.services.photo_panels import split_photo_regions, render_photo_preview, PHOTO_PREVIEW_VERSION
@@ -54,6 +54,7 @@ class PhotoPanelTests(unittest.TestCase):
             garment=local_store.create_garment(marked_dress(),'maxi_dress','XL')
             local_store.update_garment_status(garment['id'],{'ai_mockup_path':'old-preview.png'})
             with authenticated_client() as client:
+                confirm_garment_fixture(client,garment)
                 path='/generate-ai-mockup';payload={'garment_id':garment['id']}
                 first=client.post(path,json=payload).json()
                 self.assertEqual(first['status'],'ready',first)
@@ -73,8 +74,9 @@ class PhotoPanelTests(unittest.TestCase):
 
     def test_invalid_cut_positions_are_rejected(self):
         client=authenticated_client()
+        garment=uploaded_confirmed_fixture(client)
         for cuts in ({'waist_split':2},{'body_left':.7,'body_right':.5},{'unknown':.4}):
-            self.assertEqual(client.post('/generate-ai-mockup',json={'photo_cuts':cuts}).status_code,422)
+            self.assertEqual(client.post('/generate-ai-mockup',json={'garment_id':garment['id'],'photo_cuts':cuts}).status_code,422)
         client.close()
 
 

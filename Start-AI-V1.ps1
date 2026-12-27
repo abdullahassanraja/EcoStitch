@@ -12,6 +12,7 @@ if ($aiListeners.Port -contains 8001 -or $aiListeners.Port -contains 8081) {
     throw 'AI V1 port 8001 or 8081 is already in use. Check the running application before starting another instance.'
 }
 $env:ECOSTITCH_DATA_DIR = Join-Path $aiRoot 'data'
+$env:U2NET_HOME = Join-Path $aiRoot 'models/rembg'
 $env:PYTHONDONTWRITEBYTECODE = '1'
 $aiApi = Start-Process -FilePath $aiPython -ArgumentList @('-u','-m','uvicorn','app.main:app','--host','127.0.0.1','--port','8001') -WorkingDirectory $aiRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $aiLogs 'ai-api.stdout.log') -RedirectStandardError (Join-Path $aiLogs 'ai-api.stderr.log')
 $aiWeb = Start-Process -FilePath $aiPython -ArgumentList @('-u','-m','http.server','8081','--bind','127.0.0.1','--directory','web') -WorkingDirectory $aiRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $aiLogs 'ai-web.stdout.log') -RedirectStandardError (Join-Path $aiLogs 'ai-web.stderr.log')

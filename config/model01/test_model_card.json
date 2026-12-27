@@ -1,0 +1,45 @@
+{
+  "dataset_fingerprint": "0ff0cee89396e07280e977cb3092a0b83963ab55e59df315ada5269439d1afee",
+  "model": "yolo11n-seg.pt",
+  "imgsz": 640,
+  "epochs": 50,
+  "batch": 8,
+  "seed": 42,
+  "weights": "/content/drive/MyDrive/EcoStitch_V1_complete/01_segmentation_multiclass/runs/multiclass_v1_full/weights/best.pt",
+  "weights_sha256": "dd6cf45730f6d9070f182b9a91efd8c1ecd9b9b5fb4a0b41df91cc2cd46f40a0",
+  "split": "test",
+  "cpu": {
+    "yolo": {
+      "mean_ms": 162.30034429995612,
+      "p95_ms": 202.47644074988781
+    },
+    "rembg": {
+      "mean_ms": 1439.0620351000052,
+      "p95_ms": 1807.287743550205
+    }
+  },
+  "images": {
+    "train": 4000,
+    "val": 500,
+    "test": 500
+  },
+  "classes": {
+    "0": "short_sleeve_top",
+    "1": "long_sleeve_top",
+    "2": "trousers",
+    "3": "sleeved_dress",
+    "4": "sleeveless_dress"
+  },
+  "dataset_tag": "multiclass_5x1000_seed42_v1",
+  "model_metrics": {
+    "metrics/precision(B)": 0.7897090305628736,
+    "metrics/recall(B)": 0.7660443487966742,
+    "metrics/mAP50(B)": 0.8344266843446204,
+    "metrics/mAP50-95(B)": 0.790125348106621,
+    "metrics/precision(M)": 0.7897090305628736,
+    "metrics/recall(M)": 0.7660443487966742,
+    "metrics/mAP50(M)": 0.8332153331774066,
+    "metrics/mAP50-95(M)": 0.7573135556993387,
+    "fitness": 1.5594592151775666
+  }
+}

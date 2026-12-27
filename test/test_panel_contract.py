@@ -6,7 +6,7 @@ import tempfile
 import os
 from unittest.mock import patch
 
-from auth_test_support import authenticated_client
+from auth_test_support import authenticated_client, uploaded_confirmed_fixture
 from PIL import Image
 from app.main import app
 from app.services.panel_generator import generate_panels_for_garment, SUPPORTED_GARMENTS, SIZE_SCALE_FACTORS
@@ -74,19 +74,22 @@ class PanelContractTests(unittest.TestCase):
     def test_api_reports_estimates_and_rejects_unsupported_inputs(self):
         client = authenticated_client()
         for garment in SUPPORTED_GARMENTS:
-            result = client.post('/generate-panels', json={'garment_type': garment, 'size_label': 'M'})
+            saved=uploaded_confirmed_fixture(client,garment)
+            result = client.post('/generate-panels', json={'garment_id':saved['id'],'garment_type': garment, 'size_label': 'M'})
             self.assertEqual(result.status_code, 200)
             data = result.json()
             self.assertEqual(data['area_summary'], summarize_area(data['computed_panels']))
             self.assertFalse(data['area_summary']['fit_verified'])
         for invalid in ({'garment_type': 'coat'}, {'size_label': 'INVALID'}):
-            self.assertEqual(client.post('/generate-panels', json=invalid).status_code, 422)
+            expected=409 if 'garment_type' in invalid else 422
+            self.assertEqual(client.post('/generate-panels', json={'garment_id':saved['id'],**invalid}).status_code, expected)
 
     def test_pdf_accepts_canonical_panels(self):
         client = authenticated_client()
         for garment in SUPPORTED_GARMENTS:
+            saved=uploaded_confirmed_fixture(client,garment)
             panels = generate_panels_for_garment(garment, 'M')
-            result = client.post('/export-pdf', json={'garment_type': garment, 'panels': panels})
+            result = client.post('/export-pdf', json={'garment_id':saved['id'],'garment_type': garment, 'panels': panels})
             self.assertEqual(result.status_code, 200)
             self.assertTrue(result.content.startswith(b'%PDF-'))
 
