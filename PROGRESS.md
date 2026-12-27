@@ -238,7 +238,7 @@ Current: 16/20 = 80%. Preserve the 50/50 review layout. No unrelated sprint.
 - [x] Pass original regression and source isolation
 - [ ] Verify/capture desktop/mobile browser views for five classes
 - [ ] Save final report and rendered evidence
-- [ ] Commit, push and verify remote reference
+- [x] Commit, push and verify remote reference
 
 Browser screenshot blocker: cua_repl reports local browser access unavailable for this chat. Fresh UI screenshots/hover/responsive visual acceptance cannot be claimed. Generated renderer exports will be labeled as exports, not screenshots. The preceding hybrid full suite completed 192 tests / 611.287 s successfully; the final revision-race focused run passed 17 / 103.747 s. Those are historical baseline results, not this new Pattern View regression.
 
@@ -386,7 +386,7 @@ Published implementation 56729e7bcb234557a1aa74d1ff04602fff35876c to origin/ai-v
 ## Sprint 7 — stitching guides (in progress)
 User authorized local Qwen3-1.7B installation; all new large downloads, model files and temporary test data must stay on E: because C: has about 300 MB free. Original Python environment and sibling application remain unchanged.
 
-Checklist: 18/20 = 90%; browser acceptance deferred to user, publication pending.
+Checklist: 19/20 = 95%; publication verified, browser acceptance deferred to user.
 - [x] Audit confirmed cutting and catalogue contracts
 - [x] Create stored English recipes for all 10 active families / 12 sizes
 - [x] Lock dimensions, supplies, quantities and assembly sequence
@@ -406,7 +406,7 @@ Checklist: 18/20 = 90%; browser acceptance deferred to user, publication pending
 - [x] Run complete AI regression suite
 - [x] Run original regression suite
 - [x] Finalize report, setup instructions and evidence
-- [ ] Commit, push and verify remote reference
+- [x] Commit, push and verify remote reference
 
 ### Sprint 7 verification and local-model result
 Checklist advances to 18/20 = 90%: all implementation, installation, actual latency/RAM/preservation checks, full regressions and report/evidence are complete. Remaining: commit/push/remote verification and browser acceptance. User explicitly chose automated checks and will verify the UI; no screenshots or 100% visual claim.
@@ -416,3 +416,6 @@ Official signed Ollama 0.40.26 installed on E:. qwen3:1.7b downloaded into E:\Ec
 Actual cold offline CPU diagnostic: 34.140 s, 929 prompt / 164 output tokens, thinking disabled, 4 threads, 2048 context / 384 output cap. Sampled aggregate Ollama/runner peak resident 1473.78 MB; private committed peak 1755.39 MB (63 samples). Seven steps, order, locked dimensions/quantities/layout facts and supplies preserved; model unloaded, /api/ps empty. Diagnostic-only memory-floor override was confined to a separate process; production retains its 2500 MB guard. Live app correctly fell back with about 1216 MB available. Stored guide HTTP 1.124 s; cache hit 0.709 s. Recommend stored default; actual LLM sample is not a sewing/readability study.
 
 Full AI regression: 248 passed / 806.341 s. Original: 95 / 113.375 s, clean sibling. Final focused: 10 / 57.824 s, covering final tip/tool/cache refinements after full run began. Node: 14 / 276.308 ms; JavaScript syntax passed. Evidence and limitations: docs/SPRINT7_REPORT.md, docs/STITCHING_SETUP.md and docs/evidence/sprint7/. No physical sewing validation or later sprint work.
+
+### Sprint 7 publication
+Implementation ad06cf10b6b241beb1f14517e0072cc335da6203 published and verified on origin/ai-v1/hybrid-panels and tag ai-v1-sprint7-review. Sprint 7 software and automated/evaluated acceptance complete; 19/20 = 95%, with user desktop/mobile verification deliberately outstanding. AI API release startup and new route verified; original API and both frontends return HTTP 200. No subsequent sprint started. Final report: docs/SPRINT7_REPORT.md.
