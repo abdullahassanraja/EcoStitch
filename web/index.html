@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="workspace-theme.css?v=20261205_01">
   <link rel="stylesheet" href="segmentation-review.css?v=sprint4">
   <link rel="stylesheet" href="panel-review.css?v=pattern5">
-  <link rel="stylesheet" href="recommendations.css?v=sprint5">
+  <link rel="stylesheet" href="recommendations.css?v=product-overlay1">
 </head>
 <body class="auth-pending">
   <div id="public-site">
@@ -792,21 +792,30 @@
             <header class="ideas-header"><button type="button" id="btn-ideas-back" aria-label="Back to garment panels">‹</button><span class="landing-wordmark"><img src="assets/ecostitch_logo_neon.png" alt="EcoStitch" class="site-brand-logo"></span><span class="ideas-leaf">✳</span></header>
             <p class="ideas-eyebrow">A SECOND LIFE STARTS HERE</p>
             <h1 class="ideas-title">What will you make?</h1>
-            <p class="ideas-intro">Tote bags, pouches and cushion covers checked against your confirmed usable fabric.</p>
+            <p class="ideas-intro">Totes, pouches, cushion covers, shorts, child's shirts and vests — only sizes that fit your confirmed usable fabric are suggested.</p>
             <div class="ideas-area" id="ideas-area" role="status">Calculating available fabric…</div>
             <div class="ideas-controls"><label for="fabric-reserve">Fabric reserve</label><select id="fabric-reserve"><option value="0">0%</option><option value="10" selected>10%</option><option value="15">15%</option><option value="20">20%</option><option value="30">30%</option><option value="50">50%</option></select><button type="button" id="btn-refresh-ideas">Update</button></div>
-            <p class="ideas-note">The reserve leaves room for loss. Prototype templates include 1 cm seam allowance. Check actual fabric, grain, suitability and damage before cutting.</p>
+            <p class="ideas-note">The reserve leaves room for loss. Cut dimensions include nominal 1 cm allowances. Clothing prototypes need a fit and seam review. Check fabric, grain and damage before cutting.</p>
             <div id="ideas-error" role="alert"></div>
             <div id="ideas-products" class="ideas-products"></div>
             <p id="ideas-excluded" class="ideas-note"></p>
             <section id="selected-idea" hidden>
               <div class="selected-heading"><span>YOUR NEXT PROJECT</span><h2 id="selected-idea-title"></h2></div>
-              <canvas hidden id="idea-layout" width="640" height="440" aria-label="Target pieces placed within source template panels"></canvas>
-              <p class="ideas-note">Target product panels only. Your source garment is unchanged; source cutting layouts belong to the next stage.</p>
-              <h3 class="product-section-title">Target product panels</h3>
-              <p class="ideas-note">Solid edge: cut line. Dashed inset: 1 cm seam allowance. Illustrative patterns, not a source cutting layout. Verify measurements before making.</p>
-              <div id="product-panel-grid" class="product-panel-grid"></div>
-              <div id="selected-idea-pieces"></div>
+              <div class="product-comparison">
+                <section class="product-pattern-window" aria-label="Required target product panels">
+                  <h3 class="product-section-title">1. Product panels</h3>
+                  <p class="ideas-note">White patterns are the pieces to make. Solid: cut edge. Dashed: seam reference. Dimensions include the stated allowances.</p>
+                  <div id="product-panel-grid" class="product-panel-grid"></div>
+                </section>
+                <section class="product-source-window" aria-label="Target pieces over confirmed source regions">
+                  <h3 class="product-section-title">2. Where they come from</h3>
+                  <p class="ideas-note">Blue: confirmed usable source regions. Green: numbered product pieces. White holes remain excluded. Visible fabric only.</p>
+                  <canvas id="idea-layout" width="640" height="440" aria-label="Numbered product pieces placed inside confirmed usable garment regions"></canvas>
+                  <div id="source-placement-list" class="ideas-note"></div>
+                  <p class="ideas-note">Geometric fit preview, not physical cutting instructions. Check scale, seams, grain and condition. Views use independent display scales.</p>
+                </section>
+              </div>
+              <details><summary>Panel cutting list</summary><div id="selected-idea-pieces"></div></details>
               <p id="selected-fit-explanation" class="ideas-note"></p>
               <div class="product-export-controls" hidden><label for="product-paper">Print paper</label><select id="product-paper"><option value="A4">A4</option><option value="Letter">Letter</option></select></div>
               <button type="button" class="recommend-primary" id="btn-product-pdf" hidden>Download product panels PDF <span>↓</span></button>
@@ -939,7 +948,7 @@
   <script src="fabric-review.js?v=sprint4"></script>
   <script src="pattern-view.js?v=pattern5"></script>
   <script src="panel-review.js?v=sprint5"></script>
-  <script src="impact.js?v=sprint5"></script>
+  <script src="impact.js?v=product-overlay1"></script>
   <script src="marketplace.js?v=20261205_seller_orders_02"></script>
 </body>
 </html>

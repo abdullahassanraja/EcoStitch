@@ -8,3 +8,13 @@
 #recommendations-screen .ideas-note { overflow-wrap:anywhere; }
 #recommendations-screen .idea-choose { background:#101313;color:#fff; }
 #recommendations-screen .idea-card.selected .idea-choose { background:#ceff00;color:#101313; }
+#recommendations-screen .product-comparison { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch;margin:20px 0; }
+#recommendations-screen :is(.product-pattern-window,.product-source-window) { min-width:0;background:#fff;color:#17261f;border:1px solid #dfe7d7;border-radius:18px;padding:16px; }
+#recommendations-screen .product-comparison :is(h3,p,strong,small) { color:#17261f!important; }
+#recommendations-screen .product-comparison .product-panel-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }
+#recommendations-screen .product-comparison .product-panel-card { border:0;padding:4px; }
+#recommendations-screen #idea-layout { display:block;width:100%;height:auto;background:white; }
+#recommendations-screen #source-placement-list { font-size:.75rem;line-height:1.7;overflow-wrap:anywhere; }
+@media(max-width:800px) {
+  #recommendations-screen .product-comparison { grid-template-columns:minmax(0,1fr);gap:16px; }
+}

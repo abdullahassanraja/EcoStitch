@@ -92,10 +92,12 @@ def pack(panels,pieces):
             stock_id = panel['id'] + (f'.C{component_index}' if 'components' in panel else '')
             for index in range(panel.get('quantity',1)):
                 stocks.append({'id':f"{stock_id}:{index+1}",'source_id':panel['id'],
+                    'name':panel.get('name',panel['id']),
                     'width_cm':width,'height_cm':height,'outline':component['outline'],
                     'polygon':[[u*width,v*height] for u,v in component['outline']],
                     'holes':[[[u*width,v*height] for u,v in hole] for hole in component.get('holes',[])], 'placements':[]})
-    targets=[{**p,'piece_id':f'{index+1}:{q+1}'} for index,p in enumerate(pieces) for q in range(p['quantity'])]
+    targets=[{**p,'piece_id':f'{index+1}:{q+1}','panel_id':f'P{index+1}',
+              'mirrored':bool(p.get('mirror_pair') and q%2)} for index,p in enumerate(pieces) for q in range(p['quantity'])]
     targets.sort(key=lambda p: (-p['width_cm']*p['height_cm'],p['piece_id']))
     for target in targets:
         found=False
@@ -116,7 +118,12 @@ def pack(panels,pieces):
                         if any(x<p['x_cm']+p['width_cm']-1e-7 and x+width>p['x_cm']+1e-7 and y<p['y_cm']+p['height_cm']-1e-7 and y+height>p['y_cm']+1e-7 for p in stock['placements']):
                             continue
                         if contains_rectangle(stock['polygon'],x,y,width,height) and not overlaps_hole(stock['holes'],x,y,width,height):
-                            stock['placements'].append({'piece_id':target['piece_id'],'name':target['name'],'x_cm':x,'y_cm':y,'width_cm':width,'height_cm':height,'rotated':rotated})
+                            outline=target.get('cut_outline',[[0,0],[1,0],[1,1],[0,1]])
+                            if target['mirrored']:outline=[[1-u,v] for u,v in outline]
+                            if rotated:outline=[[1-v,u] for u,v in outline]
+                            stock['placements'].append({'piece_id':target['piece_id'],'panel_id':target['panel_id'],
+                                'name':target['name'],'x_cm':x,'y_cm':y,'width_cm':width,'height_cm':height,
+                                'rotated':rotated,'mirrored':target['mirrored'],'cut_outline':outline})
                             found=True;break
                     if found:break
                 if found:break
@@ -163,6 +170,7 @@ def recommend(garment,loss_percent=10):
             excluded.append({'id':product['id'],'name':product['name'],'reason':'no_layout_found','required_area_cm2':required});continue
         candidates.append({**product,'required_area_cm2':required,'utilization_percent':round(required/available*100,1),
             'remaining_area_cm2':round(available-required,2),'fit_status':'reviewed_region_layout' if observed else 'verified_template_layout','layout':layout,
+            'area_budget_basis':'cut_bounding_boxes',
             'fit_explanation':f"All {sum(p['quantity'] for p in product['pieces'])} cut pieces pass the geometry precheck inside {'reviewed visible regions' if observed else 'database-size panels'}, within the {loss_percent:g}% reserve budget. Verify actual fabric before cutting.",
             'material_status':'requires_physical_check' if fabric else 'unknown_requires_manual_check',
             'material_note':('Confirmed appearance: '+fabric.replace('_',' ')+'. ' if fabric else 'Fabric unknown. ')+product['fabric_requirements']['construction']})

@@ -1,9 +1,9 @@
 # EcoStitch AI V1
 
 - Work only in this AI V1 worktree on `ai-v1/*`. Preserve the original sibling app.
-- Current authorization: Sprint 5 recommendation review/completion for tote, pouch and cushion cover, target patterns and verification. Stop before Sprint 6 source cutting layouts.
+- Current authorization: user follow-up adds a 50/50 target-pattern/source-placement preview plus shorts, child's shirt and vest prototypes. Preserve the Sprint 5 review snapshot. No unrelated stitching, retraining or paid services.
 - Sprint 0 prepares isolation. Obtain explicit Sprint 0 approval before Sprint 1.
-- Sprints 3 and 4 are accepted. Sprint 5 is now explicitly authorized; stop before Sprint 6. No retraining or paid services.
+- Sprints 3 and 4 are accepted. Sprint 5 software review is published; mobile acceptance is outstanding. Only the explicitly requested overlay/catalogue extension is authorized next.
 - Reuse existing code and tests. Keep changes small, readable and scoped.
 - Keep secrets, databases, uploads, generated files and weights out of Git.
 - AI V1 uses API 8001, web 8081, `.venv/`, `.env` and `data/` inside this worktree.

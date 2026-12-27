@@ -17,8 +17,7 @@ def blueprint(garment):
     current = next((p for p in result['candidates'] if p['id'] == selected['id']), None)
     if current is None:
         raise ValueError('This product no longer passes the current fit checks. Choose another product')
-    panels = [{**p, 'id':f'P{i+1}', 'cut_line':[[0,0],[p['width_cm'],0],
-               [p['width_cm'],p['height_cm']],[0,p['height_cm']]],
+    panels = [{**p, 'id':f'P{i+1}', 'cut_line':[[u*p['width_cm'],v*p['height_cm']] for u,v in p.get('cut_outline',[[0,0],[1,0],[1,1],[0,1]])],
                'grain_note':'Long edge parallel to the source grain; verify on your fabric.'}
               for i,p in enumerate(current['pieces'])]
     return {**current, 'panels':panels, 'garment_id':garment['id'],
@@ -35,6 +34,8 @@ def pattern_pdf(data, paper='A4'):
     """Overview, source placements, and full-size rectangular masters tiled with 1 cm overlap."""
     if paper not in ('A4','Letter'):
         raise ValueError('Paper must be A4 or Letter')
+    if any(p.get('shape','rectangle')!='rectangle' for p in data['panels']):
+        raise ValueError('Clothing prototypes support preview only; printable garment patterns require fit validation')
     out=io.BytesIO()
     page_w,page_h=A4 if paper=='A4' else letter
     c=canvas.Canvas(out,pagesize=(page_w,page_h))

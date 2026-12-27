@@ -22,13 +22,13 @@ class Sprint5Tests(unittest.TestCase):
     def garment(self, fabric='denim', panels=None):
         return dict(id='test',garment_type='pants',size_label='M',computed_panels=panels or [stock()],
                     confirmed_fabric=dict(fabric=fabric,status='confirmed' if fabric else 'unknown'))
-    def test_library_has_three_families_and_consistent_cut_dimensions(self):
-        self.assertEqual({p['family'] for p in rec.CATALOGUE},{'tote','pouch','cushion'})
+    def test_library_has_consistent_cut_dimensions_for_all_families(self):
+        self.assertEqual({p['family'] for p in rec.CATALOGUE},{'tote','pouch','cushion','shorts','child_shirt','vest'})
         self.assertEqual(len({p['id'] for p in rec.CATALOGUE}),len(rec.CATALOGUE))
         for product in rec.CATALOGUE:
             self.assertTrue(product['size_label']);self.assertTrue(product['fabric_requirements']['construction'])
             for p in product['pieces']:
-                self.assertEqual(p['shape'],'rectangle');self.assertTrue(p['label'])
+                self.assertTrue(p['shape']);self.assertTrue(p['label'])
                 self.assertGreater(p['quantity'],0)
                 self.assertEqual(p['width_cm'],p['finished_width_cm']+2*p['seam_allowance_cm'])
                 self.assertEqual(p['height_cm'],p['finished_height_cm']+2*p['seam_allowance_cm'])

@@ -299,3 +299,39 @@ Expanded-size actual garment check: the confirmed denim trousers (2,674.71 cm² 
 Final complete AI regression: 215 passed / 485.997 s. Final focused library tests: 7 passed / 1.583 s. Node UI tests: 8 passed / 504.998 ms. User manually confirmed the updated product selection works. Original regression remains 95 passed / 111.989 s with clean fba4479. Report finalized with actual evidence and explicit missing mobile/positive screenshots. Checklist now 18/20 = 90% before publication: full AI, desktop confirmation and report complete; publication and separate mobile acceptance remain. Review reference will be ai-v1-sprint5-review. No 100% mobile acceptance claim.
 
 The user then explicitly requested a 50/50 target-pattern/source-placement overlay and additional shorts, child's shirt and vest templates. This newly authorized extension will follow the Sprint 5 review snapshot; do not treat it as authorization for unrelated stitching, retraining or later modules.
+
+### Sprint 5 review publication
+Published d231cfb on origin/ai-v1/hybrid-panels and tag ai-v1-sprint5-review. Sprint 5 checklist is 19/20 = 95%: only separate mobile acceptance remains unverified. User confirmed the updated product selection works. No 100% claim is made.
+
+## Product/source overlay + clothing prototypes — explicit follow-up
+
+User requested equal target-panel/source-placement windows and shorts, child's shirt and vest products. This overrides the previous stop-before-source-overlay restriction only for this requested extension; no unrelated stitching, training or later feature is authorized. Browser control remains deferred to the user's manual check.
+
+Implemented: equal desktop windows / stacked narrow layout; white target patterns; real confirmed blue source contours and holes; green numbered target cut shapes; readable assignments; rotation and mirror-pair transforms; three structured clothing prototypes generated from V0-style outlines with approximate outward allowances. Existing conservative rectangle packing encloses every target shape; no fit checks relaxed or hidden source layers added. Clothing size/fit remains unvalidated and visibly labelled as prototype. Incorrect rectangular PDFs for shaped garments are explicitly rejected; existing rectangle exports preserved.
+
+Focused checks: 3 geometry tests / 0.136 s; 7 catalogue/material/narrow-stock tests / 0.807 s; 8 blueprint/persistence/export tests / 94.776 s; 9 Node renderer/interaction tests / 812.890 ms. Live pocket-tote API source geometry and reviews unchanged. Three clothing outline renderer exports inspected and saved (not screenshots). Full new AI regression is running. Report: docs/PRODUCT_OVERLAY_REPORT.md; evidence: docs/evidence/product-overlay/.
+
+Overlay extension checklist: 15/20 = 75% (implementation/focused acceptance complete; no browser completion claim).
+- [x] Confirm explicit follow-up scope and save Sprint 5 review
+- [x] Reuse existing V0-style fit/layout renderer
+- [x] Implement equal target/source desktop windows
+- [x] Implement narrow-screen stacking CSS
+- [x] Render actual target cut outlines and seam references
+- [x] Render actual source contours and excluded holes
+- [x] Match stable numbered target/source assignments
+- [x] Transform rotated/mirrored outlines in physical coordinates
+- [x] Add shorts prototype
+- [x] Add child's shirt prototype
+- [x] Add vest prototype
+- [x] Verify approximate outward allowances and normalized outlines
+- [x] Pass target/source renderer interaction tests
+- [x] Pass selection/blueprint and safe legacy export checks
+- [x] Verify live API persistence with unchanged source data
+- [ ] Pass complete new AI regression
+- [ ] Verify final desktop appearance manually/in browser
+- [ ] Verify final narrow/mobile appearance manually/in browser
+- [ ] Finalize extension report and evidence
+- [ ] Commit/push and verify remote extension reference
+
+### Overlay extension final software verification
+Complete AI regression: 218 passed / 770.295 s. Final Node renderer/interaction run: 9 passed / 376.061 ms. JavaScript syntax and patch checks pass. Original sibling worktree remains clean. Implementation and automated acceptance are complete; no weights, dependencies or original source were modified. Report finalized in docs/PRODUCT_OVERLAY_REPORT.md with actual tests, renderer exports and live API evidence. Checklist advances to 17/20 = 85% (full regression and report complete). Fresh desktop/mobile visual checks remain unexecuted at the user's choice; do not claim 100%. Publishing review tag ai-v1-product-overlay-review on ai-v1/hybrid-panels. Stop after this explicitly authorized extension.

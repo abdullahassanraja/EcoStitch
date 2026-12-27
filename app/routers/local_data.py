@@ -155,5 +155,7 @@ def product_pattern_pdf(garment_id: str, paper: str = Query(default='A4', patter
     from fastapi.responses import Response
     from app.services.product_blueprint import pattern_pdf
     data = _product_blueprint(garment_id)
-    return Response(pattern_pdf(data, paper), media_type='application/pdf',
+    try:document=pattern_pdf(data,paper)
+    except ValueError as exc:raise HTTPException(status_code=409,detail=str(exc)) from exc
+    return Response(document, media_type='application/pdf',
                     headers={'Content-Disposition':f'attachment; filename="ecostitch-{data["id"]}-{paper}.pdf"'})

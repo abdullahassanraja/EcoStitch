@@ -53,6 +53,9 @@ class ProductBlueprintTests(unittest.TestCase):
                 self.assertEqual(p['height_cm'],p['finished_height_cm']+2*p['seam_allowance_cm'])
             for paper in ('A4','Letter'):
                 pdf=self.client.get(self.base+'/product-pattern.pdf',params={'paper':paper})
+                if product.get('prototype'):
+                    self.assertEqual(pdf.status_code,409,pdf.text)
+                    continue
                 self.assertEqual(pdf.status_code,200,pdf.text[:100] if pdf.status_code!=200 else '')
                 self.assertTrue(pdf.content.startswith(b'%PDF-'))
                 self.assertIn(product['id'],pdf.headers['content-disposition'])
