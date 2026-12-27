@@ -1,0 +1,1020 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "EcoStitch Garment Preprocessing API",
+    "description": "Backend service for EcoStitch sustainable garment transformation. Handles background removal via rembg, OpenCV reference coin detection, and Supabase Storage & Database synchronization.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/garments/{garment_id}/preprocess": {
+      "post": {
+        "tags": [
+          "Garments Preprocessing"
+        ],
+        "summary": "Preprocess garment image (background removal & coin detection)",
+        "description": "Executes the Step 3 Preprocessing Pipeline for an uploaded garment:\n\n1. Retrieves garment record from Supabase table 'garments'.\n2. Updates status to 'preprocessing'.\n3. Downloads raw image bytes from storage bucket 'garment-images'.\n4. Removes the background using rembg (producing a PNG cutout).\n5. Detects a circular reference coin using OpenCV HoughCircles.\n6. Uploads the cutout back to storage as {user_id}/{garment_id}_cutout.png.\n7. Updates garment row to status='preprocessed' with metadata.\n8. Returns preprocessing results.",
+        "operationId": "preprocess_garment_garments__garment_id__preprocess_post",
+        "parameters": [
+          {
+            "name": "garment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Garment Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreprocessResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Garment not found in database"
+          },
+          "400": {
+            "description": "Garment record has no image_url"
+          },
+          "500": {
+            "description": "Image download or rembg background removal failed"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-validation-status": "Planned — To Be Completed During the Testing Phase"
+      }
+    },
+    "/garments/preprocess-image": {
+      "post": {
+        "tags": [
+          "Garments Preprocessing"
+        ],
+        "summary": "Directly preprocess image bytes with lighting adjustment, object isolation, zoom framing, and rembg",
+        "description": "Preprocesses an image directly sent from the web or mobile frontend:\n\n1. Decodes DataURL/base64 string to raw image bytes.\n2. Corrects EXIF orientation and normalizes resolution.\n3. Adjusts light & brightness (LAB adaptive CLAHE + auto-gamma).\n4. Runs neural network background removal (rembg u2netp).\n5. Isolates the main garment object (discarding stray table/background artifacts).\n6. Fits into frame by zoom-cropping around the bounding box.\n7. Detects reference coin via OpenCV HoughCircles.\n8. Encodes cutout to data:image/png;base64,... format for instant display.\n9. Enqueues non-blocking Supabase Storage upload in background tasks.",
+        "operationId": "preprocess_image_direct_garments_preprocess_image_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DirectPreprocessRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectPreprocessResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-validation-status": "Planned — To Be Completed During the Testing Phase"
+      }
+    },
+    "/garments/generate-panels": {
+      "post": {
+        "tags": [
+          "Garments Preprocessing"
+        ],
+        "summary": "Compute garment panels from garment type and size",
+        "description": "Generates deterministic pattern panel decomposition.",
+        "operationId": "generate_panels_post_garments_generate_panels_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratePanelsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeneratePanelsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-validation-status": "Planned — To Be Completed During the Testing Phase"
+      }
+    },
+    "/garments/{garment_id}/generate-panels": {
+      "post": {
+        "tags": [
+          "Garments Preprocessing"
+        ],
+        "summary": "Compute garment panels by garment_id path param",
+        "description": "Generates deterministic pattern panel decomposition by garment ID.",
+        "operationId": "generate_panels_by_id_garments__garment_id__generate_panels_post",
+        "parameters": [
+          {
+            "name": "garment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Garment Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeneratePanelsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-validation-status": "Planned — To Be Completed During the Testing Phase"
+      }
+    },
+    "/garments/generate-ai-mockup": {
+      "post": {
+        "tags": [
+          "Garments Preprocessing"
+        ],
+        "summary": "Generate AI Mockup of garment split into panels",
+        "description": "Generates or retrieves AI mockup of garment with panel cut lines.",
+        "operationId": "generate_ai_mockup_post_garments_generate_ai_mockup_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateMockupRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerateMockupResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-validation-status": "Planned — To Be Completed During the Testing Phase"
+      }
+    },
+    "/garments/{garment_id}/generate-ai-mockup": {
+      "post": {
+        "tags": [
+          "Garments Preprocessing"
+        ],
+        "summary": "Generate AI Mockup by garment_id path param",
+        "description": "Generates or retrieves AI mockup by garment ID.",
+        "operationId": "generate_ai_mockup_by_id_garments__garment_id__generate_ai_mockup_post",
+        "parameters": [
+          {
+            "name": "garment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Garment Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerateMockupResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-validation-status": "Planned — To Be Completed During the Testing Phase"
+      }
+    },
+    "/garments/export-pdf": {
+      "post": {
+        "tags": [
+          "Garments Preprocessing"
+        ],
+        "summary": "Download publication-grade 2-page tailoring CAD pattern & mockup PDF",
+        "description": "Generates and returns an authentic 2-page apparel manufacturing tech-pack PDF:\n- Page 1: CAD Pattern Panels (Non-overlapping) & BOM measurements table.\n- Page 2: Fabric Deconstruction & 3-Pane Tailoring Mockup.",
+        "operationId": "export_pattern_pdf_endpoint_garments_export_pdf_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportPdfRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-validation-status": "Planned — To Be Completed During the Testing Phase"
+      }
+    },
+    "/generate-panels": {
+      "post": {
+        "tags": [
+          "Panels & Mockups"
+        ],
+        "summary": "Direct root endpoint to generate panels",
+        "operationId": "root_generate_panels_generate_panels_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratePanelsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-validation-status": "Planned — To Be Completed During the Testing Phase"
+      }
+    },
+    "/generate-ai-mockup": {
+      "post": {
+        "tags": [
+          "Panels & Mockups"
+        ],
+        "summary": "Direct root endpoint to generate AI mockup",
+        "operationId": "root_generate_ai_mockup_generate_ai_mockup_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateMockupRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-validation-status": "Planned — To Be Completed During the Testing Phase"
+      }
+    },
+    "/export-pdf": {
+      "post": {
+        "tags": [
+          "Panels & Mockups"
+        ],
+        "summary": "Direct root endpoint to export pattern PDF",
+        "operationId": "root_export_pdf_export_pdf_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportPdfRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-validation-status": "Planned — To Be Completed During the Testing Phase"
+      }
+    },
+    "/": {
+      "get": {
+        "tags": [
+          "General"
+        ],
+        "summary": "Root",
+        "description": "Root metadata endpoint.",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "x-validation-status": "Planned — To Be Completed During the Testing Phase"
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "General"
+        ],
+        "summary": "Health Check",
+        "description": "Health check endpoint validating service configuration.",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "x-validation-status": "Planned — To Be Completed During the Testing Phase"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DirectPreprocessRequest": {
+        "properties": {
+          "image_data": {
+            "type": "string",
+            "title": "Image Data",
+            "description": "DataURL or base64 encoded image string"
+          },
+          "garment_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Garment Id",
+            "description": "Optional associated garment identifier"
+          }
+        },
+        "type": "object",
+        "required": [
+          "image_data"
+        ],
+        "title": "DirectPreprocessRequest",
+        "description": "Payload for directly preprocessing an image payload."
+      },
+      "DirectPreprocessResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "preprocessed"
+          },
+          "garment_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Garment Id"
+          },
+          "reference_object_detected": {
+            "type": "boolean",
+            "title": "Reference Object Detected",
+            "default": false
+          },
+          "reference_object_pixel_diameter": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Object Pixel Diameter"
+          },
+          "cutout_data_url": {
+            "type": "string",
+            "title": "Cutout Data Url",
+            "description": "DataURL of the isolated PNG garment cutout"
+          },
+          "cutout_storage_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cutout Storage Path"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cutout_data_url"
+        ],
+        "title": "DirectPreprocessResponse",
+        "description": "Direct preprocessing response with dataURL and metadata."
+      },
+      "ExportPdfRequest": {
+        "properties": {
+          "garment_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Garment Id",
+            "description": "Garment record identifier",
+            "default": "GMT-CUSTOM"
+          },
+          "garment_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Garment Type",
+            "description": "Garment type (t_shirt, pants, dress)",
+            "default": "t_shirt"
+          },
+          "size_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size Label",
+            "description": "Size label (S, M, L, XL)",
+            "default": "M"
+          },
+          "panels": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Panels",
+            "description": "Computed panels list"
+          },
+          "cad_diagram_data_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cad Diagram Data Url",
+            "description": "Base64 DataURL of CAD panels diagram"
+          },
+          "mockup_data_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mockup Data Url",
+            "description": "Base64 DataURL of AI mockup"
+          }
+        },
+        "type": "object",
+        "title": "ExportPdfRequest",
+        "description": "Payload for exporting publication-grade 2-page pattern tech-pack PDF."
+      },
+      "GenerateMockupRequest": {
+        "properties": {
+          "garment_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Garment Id",
+            "description": "UUID of the garment record"
+          },
+          "image_data": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Data",
+            "description": "Direct base64 DataURL of garment cutout"
+          },
+          "garment_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Garment Type",
+            "description": "Garment type override",
+            "default": "t_shirt"
+          },
+          "size_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size Label",
+            "description": "Size label override (S, M, L, XL)",
+            "default": "M"
+          }
+        },
+        "type": "object",
+        "title": "GenerateMockupRequest",
+        "description": "Request payload for generating AI mockup."
+      },
+      "GenerateMockupResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "'ready' or 'unavailable'"
+          },
+          "garment_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Garment Id",
+            "description": "Garment record UUID"
+          },
+          "mockup_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mockup Url",
+            "description": "Signed URL to AI mockup image in Storage"
+          },
+          "mockup_data_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mockup Data Url",
+            "description": "Direct DataURL of AI mockup image"
+          },
+          "overlay_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overlay Url",
+            "description": "Signed URL to cut-line overlay in Storage"
+          },
+          "cached": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cached",
+            "description": "True if retrieved from database cache",
+            "default": false
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message",
+            "description": "Informational message or reason for fallback"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "GenerateMockupResponse",
+        "description": "Response payload for AI mockup generation. Returns status: 'unavailable' on error."
+      },
+      "GeneratePanelsRequest": {
+        "properties": {
+          "garment_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Garment Id",
+            "description": "UUID of the garment record"
+          },
+          "garment_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Garment Type",
+            "description": "Garment type override",
+            "default": "t_shirt"
+          },
+          "size_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size Label",
+            "description": "Size label override (S, M, L, XL)",
+            "default": "M"
+          }
+        },
+        "type": "object",
+        "title": "GeneratePanelsRequest",
+        "description": "Request payload for panel decomposition."
+      },
+      "GeneratePanelsResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "Status code",
+            "default": "success"
+          },
+          "garment_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Garment Id",
+            "description": "Garment ID",
+            "default": "direct_session"
+          },
+          "garment_type": {
+            "type": "string",
+            "title": "Garment Type",
+            "description": "Garment type",
+            "default": "t_shirt"
+          },
+          "size_label": {
+            "type": "string",
+            "title": "Size Label",
+            "description": "Garment size",
+            "default": "M"
+          },
+          "computed_panels": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Computed Panels",
+            "description": "List of panel objects with dimensions in cm and inches"
+          }
+        },
+        "type": "object",
+        "required": [
+          "computed_panels"
+        ],
+        "title": "GeneratePanelsResponse",
+        "description": "Response payload containing computed panels geometry and dimensions."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "PreprocessResponse": {
+        "properties": {
+          "garment_id": {
+            "type": "string",
+            "title": "Garment Id",
+            "description": "Unique ID of the garment record"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "Processing status, e.g. 'preprocessed'"
+          },
+          "reference_object_detected": {
+            "type": "boolean",
+            "title": "Reference Object Detected",
+            "description": "True if a reference coin was detected in frame"
+          },
+          "reference_object_pixel_diameter": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Object Pixel Diameter",
+            "description": "Diameter of the detected reference coin in pixels"
+          },
+          "cutout_image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cutout Image Url",
+            "description": "Storage path of the background-removed PNG cutout"
+          }
+        },
+        "type": "object",
+        "required": [
+          "garment_id",
+          "status",
+          "reference_object_detected"
+        ],
+        "title": "PreprocessResponse",
+        "description": "Response payload returned upon completing garment preprocessing."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  },
+  "x-audit": {
+    "mode": "Development-stage static source inspection",
+    "testing": "Planned — To Be Completed During the Testing Phase",
+    "examples": "Illustrative only; no application requests executed in this update",
+    "provenance": "Historically generated app.openapi() contract; reconciled with source without application import",
+    "limitations": [
+      "Generated descriptions contain stale coin/AI claims; see Markdown corrections.",
+      "Root aliases have incomplete untyped success schemas.",
+      "PDF success content is source-corrected application/pdf binary.",
+      "No authentication security scheme is enforced by current handlers."
+    ]
+  }
+}
