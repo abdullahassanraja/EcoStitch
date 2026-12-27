@@ -40,3 +40,7 @@ Review the isolated application at http://127.0.0.1:8081/ and retain the origina
 ## Requested display adjustment
 
 After the sprint integration commit, the review layout was compacted: the duplicate cutout preview is hidden during review, desktop controls sit beside the image, and the editor image is limited to the viewport height. On narrow screens the complete image appears before the controls at 30% of viewport height. Only display sizing changes; mask coordinates and saved resolution are unchanged. The stylesheet URL was versioned to refresh cached styles. Browser automation remained unavailable, so the final visual appearance needs user confirmation after reloading.
+
+## Visual refinement
+
+Transformation screens now use rounded black buttons with white labels and lime arrow/selection accents, scoped away from dashboard and marketplace. Review retains equal desktop image/control columns and a stacked phone layout. Optional outline and regeneration controls are collapsed into native details sections; category and confirmation remain prominent. Existing control IDs and event wiring were retained. HTML IDs, JavaScript syntax and stylesheet structure were checked; final browser rendering remains unverified due to the browser automation outage.

@@ -1,33 +1,51 @@
-#capture-screen .screen-content.result-view-active { overflow-y: auto; }
-#capture-screen .screen-content.result-view-active .preprocessed-result-card { height: auto; flex: none; gap: 12px; }
-#capture-screen .result-view-active .cutout-preview-canvas { flex: none; height: 180px; min-height: 180px; }
-.segmentation-review { border: 1px solid var(--surface-border, #68716b); border-radius: 18px; padding: 16px; background: var(--pure-white, #fff); color: var(--text-primary, #142219); }
-.segmentation-review[hidden] { display: none; }
-.segmentation-review h3 { margin: 0 0 8px; font-size: 1.15rem; }
-.segmentation-review p { line-height: 1.5; margin: 8px 0; }
-.segmentation-review label { display: grid; gap: 6px; margin: 10px 0; }
-.segmentation-review select { background: #fff; color: #142219; padding: 10px; border-radius: 8px; width: 100%; }
-.segmentation-review button, .segmentation-review a { min-height: 42px; padding: 10px 12px; border: 1px solid #74847b; border-radius: 9px; cursor: pointer; color: inherit; background: transparent; font: inherit; }
-.segmentation-review .segmentation-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
-.segmentation-editor-wrap { display: grid; place-items: center; border-radius: 8px; background: var(--surface-gray, #f4f5f7); }
-#segmentation-editor { display: block; width: auto; max-width: 100%; max-height: min(420px, calc(100dvh - 240px)); height: auto; touch-action: none; cursor: crosshair; }
-#segmentation-confirm { width: 100%; background: #c4f275; color: #142219; font-weight: 700; margin-top: 12px; }
-.segmentation-review button:disabled, #btn-next-step:disabled { cursor: not-allowed; opacity: .5; }
-.segmentation-review a { display: inline-block; font-size: .85rem; }
-#capture-screen .result-actions-compact #btn-next-step { background: var(--electric-lime, #ccff00); color: #142219; }
-#capture-screen .result-actions-compact #btn-next-step span { color: inherit; }
-#capture-screen .result-actions-compact #btn-result-retake { color: var(--text-primary, #142219); border-color: var(--surface-border, #68716b); }
+/* Transformation-only controls; dashboard and marketplace retain their styles. */
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen) button {
+  border-radius: 999px;
+  background: #101313;
+  color: #fff;
+  border: 1px solid #343b37;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen) button :is(span, svg) { color: inherit; }
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen) button:hover:not(:disabled) { border-color: #b6d574; }
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen) button:focus-visible,
+.segmentation-review :is(summary, select, a):focus-visible { outline: 3px solid #a4ce48; outline-offset: 3px; }
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen) .primary-cta-button { background: #101313; color: #fff; padding: 12px 16px 12px 24px; min-height: 60px; }
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen) .cta-arrow-circle { background: #ceff00; color: #101313; border-radius: 50%; }
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen) .cta-arrow-circle svg { color: #101313; }
+#size-selector-screen .size-chip { background: transparent; border: 1px dashed var(--surface-border, #69766c); color: var(--text-primary, #18251c); border-radius: 20px; }
+#size-selector-screen .size-chip.selected { background: #ceff00; color: #101313; border-color: #7c9e1a; }
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen) button:disabled { opacity: .55; cursor: not-allowed; }
 
-/* Keep the complete editor image visible without a second full-size preview above it. */
+#capture-screen .screen-content.result-view-active { overflow-y: auto; }
+#capture-screen .screen-content.result-view-active .preprocessed-result-card { height: auto; flex: none; gap: 16px; }
 .preprocessed-result-card:has(.segmentation-review:not([hidden])) > .cutout-preview-canvas,
 .preprocessed-result-card:has(.segmentation-review:not([hidden])) > .result-meta-strip { display: none; }
-.segmentation-review:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; align-items: start; }
-.segmentation-review > * { grid-column: 2; min-width: 0; }
-.segmentation-review > .segmentation-editor-wrap { grid-column: 1; grid-row: 1 / span 9; padding: 8px; }
+.segmentation-review { border: 1px solid var(--surface-border, #68716b); border-radius: 26px; padding: 20px; background: var(--pure-white, #fff); color: var(--text-primary, #142219); }
+.segmentation-review[hidden] { display: none; }
+.segmentation-review:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
+.segmentation-review-controls { min-width: 0; }
+.segmentation-eyebrow { font-size: .7rem; font-weight: 800; letter-spacing: .16em; opacity: .65; }
+.segmentation-review h3 { margin: 8px 0 14px; font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -.04em; }
+.segmentation-review p { line-height: 1.5; margin: 8px 0 14px; font-size: .9rem; }
+#segmentation-detection { font-weight: 700; }
+#segmentation-message { opacity: .8; }
+.segmentation-review label { display: grid; gap: 8px; margin: 16px 0; font-size: .82rem; font-weight: 600; }
+.segmentation-review select { box-sizing: border-box; background: var(--surface-gray, #f4f5f7); color: var(--text-primary, #142219); padding: 12px; border: 1px dashed var(--surface-border, #68716b); border-radius: 14px; width: 100%; font: inherit; }
+.segmentation-adjustments { border-top: 1px solid var(--surface-border, #68716b); padding: 13px 0; }
+.segmentation-adjustments summary { cursor: pointer; font-size: .85rem; font-weight: 600; }
+.segmentation-review .segmentation-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+.segmentation-review .segmentation-tools button { min-height: 40px; padding: 9px 14px; font: inherit; font-size: .8rem; }
+.segmentation-tools label { flex: 1; min-width: 110px; }
+.segmentation-tools input { accent-color: #a4ce48; width: 100%; }
+.segmentation-editor-wrap { display: grid; place-items: center; gap: 14px; padding: 18px; box-sizing: border-box; border: 1px dashed var(--surface-border, #68716b); border-radius: 22px; background: var(--surface-gray, #f4f5f7); }
+#segmentation-editor { display: block; width: auto; max-width: 100%; max-height: min(400px, calc(100dvh - 280px)); height: auto; touch-action: none; cursor: crosshair; }
+.segmentation-image-caption { font-size: .75rem; opacity: .7; text-align: center; }
+#capture-screen #segmentation-confirm { width: 100%; min-height: 52px; padding: 12px 18px; background: #101313; color: #fff; font: inherit; font-weight: 700; margin-top: 14px; }
+.segmentation-review .segmentation-footnote { font-size: .72rem; opacity: .65; margin: 10px 0 0; }
+.segmentation-review a { color: inherit; font-size: .8rem; text-underline-offset: 4px; }
 @media (max-width: 700px) {
-  .segmentation-review:not([hidden]) { display: flex; flex-direction: column; padding: 12px; }
-  .segmentation-review > * { width: 100%; box-sizing: border-box; }
-  .segmentation-review > h3 { order: -2; }
-  .segmentation-review > .segmentation-editor-wrap { order: -1; }
-  #segmentation-editor { max-height: 30dvh; max-width: 100%; width: auto; }
+  .segmentation-review:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 14px; }
+  #segmentation-editor { max-height: 30dvh; }
+  .segmentation-editor-wrap { padding: 12px; }
 }
