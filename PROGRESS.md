@@ -119,3 +119,30 @@ Final marker browser download succeeded to Downloads/ecostitch-5cm-marker (1).sv
 Acceptance results: full AI suite passed 144 tests in 180.564s after explicit area-cache invalidation. Additional final measurement/recommendation/blueprint tests passed 43 tests in 86.659s, including measurement provenance propagation. Original suite passed 95 tests in 176.411s. Reusable actual Model 02B smoke passed with 8 applicable points (7 model, 1 geometric). Both dependency checks passed. Report: docs/SPRINT2_REPORT.md. No physical accuracy or hidden-fabric claim is made.
 
 Completion reference: branch ai-v1/sprint-2, tag ai-v1-sprint2-complete. All software acceptance checks above are verified; tape-measured real garment validation remains unavailable. Sprint 3 has not started.
+
+## Sprint 3 — approved
+
+Current: 20/20 = 100%. Sprint 4 starts only after Sprint 3 acceptance passes.
+
+- [x] Audit sprint context and frozen damage package
+- [x] Verify/extract frozen weights, mapping and settings
+- [x] Reuse isolated lazy worker transport
+- [x] Run actual damage inference smoke
+- [x] Clip class masks to confirmed garment coordinates
+- [x] Implement editable damage masks and empty reviews
+- [x] Implement overlap-safe union and physical clearance
+- [x] Subtract damage from measured visible parts
+- [x] Persist immutable predictions and confirmations
+- [x] Enforce ownership and stale-revision checks
+- [x] Invalidate downstream results on corrections
+- [x] Add image-based damage review controls
+- [x] Connect confirmation to pipeline progression
+- [x] Test missing weights, empty output and inference errors
+- [x] Test corrections, overlap and measured geometry
+- [x] Test persistence, ownership and invalidation
+- [x] Pass complete AI regression
+- [x] Verify original regression and isolation
+- [x] Complete visual checks, report and FYP evidence
+- [x] Commit and push Sprint 3 acceptance checkpoint
+
+Sprint 3 acceptance: full AI regression 160 passed / 401.994s; additional targeted damage tests 17 passed / 69.160s; original regression 95 passed / 160.277s. Real photo inference, add/erase, regeneration, explicit cleared-result review and usable panel progression verified in browser. Two immutable confirmations survived restart. Both dependency checks passed. No held-out/full-garment detector accuracy or physical damage ground truth was evaluated. Report: docs/SPRINT3_REPORT.md.

@@ -1,0 +1,32 @@
+{
+  "model_id": "03",
+  "model_name": "YOLO11s-seg",
+  "status": "frozen",
+  "purpose": "Garment damage segmentation",
+  "weights": "03_damage_detection.pt",
+  "weights_sha256": "a4a0e8ef00690546b241380f3355ad42f5611b0c38a732d7b3ad588e299c3672",
+  "task": "segment",
+  "ultralytics_version": "8.3.161",
+  "imgsz": 640,
+  "confidence": 0.05,
+  "iou": 0.7,
+  "max_det": 300,
+  "retina_masks": true,
+  "tiled_inference": false,
+  "device": "cpu",
+  "classes": {
+    "0": "hole",
+    "1": "stain",
+    "2": "needle_mark",
+    "3": "missing_yarn"
+  },
+  "manual_review_required": true,
+  "clip_damage_to_garment_mask": true,
+  "allow_manual_damage_correction": true,
+  "limitations": [
+    "Trained on fabric close-up images",
+    "Whole-garment performance not yet verified",
+    "May miss damage or produce false alarms",
+    "User confirmation required before cutting"
+  ]
+}

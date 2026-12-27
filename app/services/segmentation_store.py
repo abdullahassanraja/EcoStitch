@@ -84,7 +84,7 @@ def save_prediction(garment_id, metadata, content, model_mask=None):
         current.update(segmentation_prediction_id=identifier, segmentation_confirmation_id=None,
             measurement_prediction_id=None, measurement_confirmation_id=None,
             segmentation_state='review_required', status='segmentation_review',
-            computed_panels=None, area_summary=None, selected_product=None, ai_mockup_path=None)
+            damage_prediction_id=None,damage_confirmation_id=None,computed_panels=None, area_summary=None, selected_product=None, ai_mockup_path=None)
         current.setdefault('segmentation_original_id', identifier)
         update_document(db, current)
     return get_state(garment_id)
@@ -125,7 +125,7 @@ def confirm(garment_id, prediction_id, category, mask_png=None, expected_confirm
             measurement_prediction_id=None, measurement_confirmation_id=None,
             segmentation_category=category, garment_type=garment_type, status='preprocessed',
             cutout_image_url=document['cutout_url'].removeprefix('/local/files/'),
-            computed_panels=None, area_summary=None, selected_product=None, ai_mockup_path=None)
+            damage_prediction_id=None,damage_confirmation_id=None,computed_panels=None, area_summary=None, selected_product=None, ai_mockup_path=None)
         update_document(db, current)
     return get_state(garment_id)
 

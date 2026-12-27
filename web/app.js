@@ -763,7 +763,9 @@ document.addEventListener('eco:authenticated', () => {
   document.addEventListener('eco:segmentation-continue', () => {
     if (activeGarmentId) { hideAllScreens(); document.getElementById('measurements-screen').classList.add('active-screen'); window.EcoMeasurements.open(activeGarmentId); }
   });
-  document.addEventListener('eco:measurements-confirmed', showPanelsScreen);
+  document.addEventListener('eco:measurements-confirmed',()=>{if(activeGarmentId){hideAllScreens();document.getElementById('damage-screen').classList.add('active-screen');window.EcoDamage.open(activeGarmentId);}});
+  document.addEventListener('eco:damage-confirmed',showPanelsScreen);
+  document.getElementById('damage-back').addEventListener('click',()=>{hideAllScreens();document.getElementById('measurements-screen').classList.add('active-screen');window.EcoMeasurements.open(activeGarmentId);});
   document.getElementById('measurements-back').addEventListener('click', showCaptureScreen);
 
   function resetCaptureScreen() {
@@ -889,7 +891,7 @@ document.addEventListener('eco:authenticated', () => {
       showCaptureScreen();
       return;
     }
-    if (!window.EcoMeasurements?.isConfirmed(activeGarmentId)) return;
+    if (!window.EcoMeasurements?.isConfirmed(activeGarmentId) || !window.EcoDamage?.isConfirmed(activeGarmentId)) return;
     useInches=window.EcoAuth?.user?.preferences?.units==='in';
     unitInBtn?.classList.toggle('active',useInches);unitCmBtn?.classList.toggle('active',!useInches);
     hideAllScreens();

@@ -1,0 +1,14 @@
+{
+  "config_signature": "a7631b348a32608b3d01c420b3675f70f4fdaae8a194b5dca1a8c14cd594b5e5",
+  "fingerprint": "ead29f161369855f119c4fa7b70f2d130687326a106cf19099e231be6f4d4850",
+  "weights_sha256": {
+    "n": "729701fb6ddf89acc70cc01ccf1091898e288cce457fb6f6773f960112eca526",
+    "s": "a4a0e8ef00690546b241380f3355ad42f5611b0c38a732d7b3ad588e299c3672"
+  },
+  "selected_setting": "s:full:0.05",
+  "variant": "s",
+  "mode": "full",
+  "confidence": 0.05,
+  "reason": "Improved object coverage under validation guards",
+  "original_setting": "03_n"
+}

@@ -212,6 +212,8 @@ async def preprocess_garment(garment_id: str) -> PreprocessResponse:
         "segmentation_confirmation_id": None,
         "measurement_prediction_id": None,
         "measurement_confirmation_id": None,
+        "damage_prediction_id": None,
+        "damage_confirmation_id": None,
         "area_summary": None,
         "computed_panels": None,
         "selected_product": None,
@@ -408,12 +410,12 @@ async def execute_generate_panels(
     persistence_status = 'not_requested' if not garment_id or not is_valid_uuid(garment_id) else 'unavailable'
     if garment:
         from app.services.measurement_store import require_confirmation
-        from app.services.measurements import source_panels
+        from app.services.damage_store import source_panels
         try:
             confirmed_measurements=require_confirmation(garment_id)
             if resolved_size != garment['size_label']:
                 raise ValueError('Confirm measurements again before changing the garment size')
-            panels=source_panels(confirmed_measurements)
+            panels=source_panels(garment_id)
         except ValueError as exc:
             raise HTTPException(status_code=409,detail=str(exc)) from exc
 

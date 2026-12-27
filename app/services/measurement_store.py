@@ -45,7 +45,7 @@ def predict(garment_id):
         if current.get('segmentation_confirmation_id')!=seg['id'] or current.get('status')=='upcycled':raise ValueError('Segmentation changed; reload')
         db.execute('INSERT INTO measurement_predictions VALUES (?,?,?)',(prediction['id'],garment_id,json.dumps(prediction,allow_nan=False)))
         current.update(measurement_prediction_id=prediction['id'],measurement_confirmation_id=None,
-            computed_panels=None,area_summary=None,selected_product=None,ai_mockup_path=None)
+            damage_prediction_id=None,damage_confirmation_id=None,computed_panels=None,area_summary=None,selected_product=None,ai_mockup_path=None)
         current.setdefault('measurement_original_id',prediction['id'])
         segmentation_store.update_document(db,current)
     return state(garment_id)
@@ -70,7 +70,7 @@ def confirm(garment_id,prediction_id,points,mode='quick',manual=None,plane_confi
             or current.get('segmentation_confirmation_id')!=before['segmentation_confirmation_id'] or current.get('status')=='upcycled'):
             raise ValueError('Measurements or segmentation changed; reload before confirming')
         db.execute('INSERT INTO measurement_confirmations VALUES (?,?,?)',(identifier,garment_id,json.dumps(document,allow_nan=False)))
-        current.update(measurement_confirmation_id=identifier,computed_panels=None,area_summary=None,selected_product=None,ai_mockup_path=None)
+        current.update(measurement_confirmation_id=identifier,damage_prediction_id=None,damage_confirmation_id=None,computed_panels=None,area_summary=None,selected_product=None,ai_mockup_path=None)
         segmentation_store.update_document(db,current)
     return state(garment_id)
 

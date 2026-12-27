@@ -154,6 +154,8 @@ class MeasurementTests(unittest.TestCase):
 
     def test_segmentation_change_invalidates_measurements(self):
         state=self.prediction();self.client.post(self.url+'/confirm',json=self.payload(state))
+        from auth_test_support import confirm_damage_fixture
+        confirm_damage_fixture(self.client,self.gid)
         self.assertEqual(self.client.post(f'/garments/{self.gid}/generate-panels').status_code,200)
         from auth_test_support import confirm_garment_fixture
         confirm_garment_fixture(self.client,self.garment,include_measurements=False)
@@ -176,6 +178,8 @@ class MeasurementTests(unittest.TestCase):
     def test_downstream_confirmation_gate(self):
         state=self.prediction();self.assertEqual(self.client.post(f'/garments/{self.gid}/generate-panels').status_code,409)
         self.client.post(self.url+'/confirm',json=self.payload(state))
+        from auth_test_support import confirm_damage_fixture
+        confirm_damage_fixture(self.client,self.gid)
         response=self.client.post(f'/garments/{self.gid}/generate-panels')
         self.assertEqual(response.status_code,200,response.text)
         panels=response.json()['computed_panels']

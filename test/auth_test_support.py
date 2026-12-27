@@ -10,7 +10,7 @@ def authenticated_client():
     return TestClient(app,headers={'Authorization':'Bearer '+token})
 
 
-def confirm_garment_fixture(client, garment, include_measurements=True):
+def confirm_garment_fixture(client, garment, include_measurements=True, include_damage=True):
     """Seed the newly required review step for existing downstream regression fixtures."""
     import io
     import numpy as np
@@ -30,22 +30,22 @@ def confirm_garment_fixture(client, garment, include_measurements=True):
     response=client.post(f"/garments/{record['id']}/segmentation/confirm",json={
         'prediction_id':response.json()['prediction']['id'],'category':category})
     if response.status_code!=200:raise AssertionError(response.text)
-    if include_measurements: confirm_measurement_fixture(client, record['id'])
+    if include_measurements: confirm_measurement_fixture(client, record['id'], include_damage)
     return response.json()
 
 
-def uploaded_confirmed_fixture(client, garment_type='t_shirt', include_measurements=True):
+def uploaded_confirmed_fixture(client, garment_type='t_shirt', include_measurements=True, include_damage=True):
     import base64,io
     from PIL import Image
     image=io.BytesIO();Image.new('RGB',(40,60),'blue').save(image,format='PNG')
     response=client.post('/local/garments',json={'image_data':base64.b64encode(image.getvalue()).decode(),
         'garment_type':garment_type,'size_label':'M'})
     if response.status_code!=201:raise AssertionError(response.text)
-    garment=response.json();confirm_garment_fixture(client,garment,include_measurements)
+    garment=response.json();confirm_garment_fixture(client,garment,include_measurements,include_damage)
     return garment
 
 
-def confirm_measurement_fixture(client, garment_id):
+def confirm_measurement_fixture(client, garment_id, include_damage=True):
     from unittest.mock import patch
     url=f'/garments/{garment_id}/measurements'
     with patch('app.services.model02_client.client.predict',side_effect=RuntimeError('synthetic fixture uses geometric anchors')):
@@ -53,5 +53,21 @@ def confirm_measurement_fixture(client, garment_id):
     if response.status_code!=200:raise AssertionError(response.text)
     prediction=response.json()['prediction']
     response=client.post(url+'/confirm',json=dict(prediction_id=prediction['id'],points=prediction['points'],mode='quick'))
+    if response.status_code!=200:raise AssertionError(response.text)
+    if include_damage: confirm_damage_fixture(client,garment_id)
+    return response.json()
+
+
+def confirm_damage_fixture(client,garment_id):
+    from unittest.mock import patch
+    from PIL import Image
+    import io
+    garment=local_store.get_garment_by_id(garment_id)
+    photo=Image.open(io.BytesIO(local_store.download_garment_image(garment['image_url'])))
+    url=f'/garments/{garment_id}/damage'
+    with patch('app.services.model03_client.client.predict',return_value=dict(width=photo.width,height=photo.height,masks={},detections=[])):
+        response=client.post(url+'/predict',json={})
+    if response.status_code!=200:raise AssertionError(response.text)
+    response=client.post(url+'/confirm',json=dict(prediction_id=response.json()['prediction']['id'],masks={},clearance_cm=0,review_acknowledged=True))
     if response.status_code!=200:raise AssertionError(response.text)
     return response.json()

@@ -31,7 +31,7 @@ def png(image):
     return output.getvalue()
 
 
-def decode_mask(value, size):
+def decode_mask(value, size, allow_empty=False):
     try:
         raw = base64.b64decode(value.split(',', 1)[-1], validate=True)
         if len(raw) > 10_000_000:
@@ -43,7 +43,7 @@ def decode_mask(value, size):
             raise ValueError('Mask dimensions must match the original image')
         mask = mask.convert('L')
         result = np.asarray(mask) > 127
-        if not result.any():
+        if not allow_empty and not result.any():
             raise ValueError('The garment mask is empty')
         return result
     except (OSError, Image.DecompressionBombError) as exc:
