@@ -13,7 +13,6 @@ document.addEventListener('eco:authenticated', () => {
 
   // DOM Elements: Navigation & Screens
   const homeScreen = document.getElementById('home-screen');
-  const garmentTypeScreen = document.getElementById('garment-type-screen');
   const sizeSelectorScreen = document.getElementById('size-selector-screen');
   const captureScreen = document.getElementById('capture-screen');
 
@@ -22,11 +21,6 @@ document.addEventListener('eco:authenticated', () => {
   const ctrlToggleScreen = document.getElementById('ctrl-toggle-screen');
   const ctrlSampleDemo = document.getElementById('ctrl-sample-demo');
   const navItems = document.querySelectorAll('.nav-item');
-
-  // Garment Type Screen Elements
-  const btnGarmentTypeBack = document.getElementById('btn-garment-type-back');
-  const btnGarmentTypeNext = document.getElementById('btn-garment-type-next');
-  const garmentTypeCards = document.querySelectorAll('.garment-type-card');
 
   // Size Selector Screen Elements
   const btnSizeSelectorBack = document.getElementById('btn-size-selector-back');
@@ -134,7 +128,7 @@ document.addEventListener('eco:authenticated', () => {
   }
 
   // =========================================================================
-  // 2. SCREEN NAVIGATION (Home -> Garment Type -> Size Selector -> Capture)
+  // 2. SCREEN NAVIGATION (Home -> Size Selector -> Capture)
   // =========================================================================
   function hideAllScreens() {
     document.querySelectorAll('.screen').forEach(scr => {
@@ -147,12 +141,6 @@ document.addEventListener('eco:authenticated', () => {
     hideAllScreens();
     if (homeScreen) homeScreen.classList.add('active-screen');
     loadLocalProjects();
-  }
-
-  function showGarmentTypeScreen() {
-    stopCameraStream();
-    hideAllScreens();
-    if (garmentTypeScreen) garmentTypeScreen.classList.add('active-screen');
   }
 
   function showSizeSelectorScreen() {
@@ -171,8 +159,6 @@ document.addEventListener('eco:authenticated', () => {
     resetCaptureScreen();
     selectedGarmentType = null;
     selectedSizeLabel = null;
-    garmentTypeCards.forEach(card => card.classList.remove('selected'));
-    if (btnGarmentTypeNext) btnGarmentTypeNext.style.display = 'none';
     if (btnSizeContinue) btnSizeContinue.style.display = 'none';
     ++panelsRequestVersion;
     currentCanonicalPanels = [];
@@ -180,38 +166,17 @@ document.addEventListener('eco:authenticated', () => {
     currentPhotoRegions = [];
     highlightedPanel = null;
     panelsMockupImg.removeAttribute('src');
-    showGarmentTypeScreen();
+    showSizeSelectorScreen();
   }
 
-  // Home CTA -> Garment Type Screen
+  // Home CTA -> Size Selector Screen
   if (btnStartTransformation) {
     btnStartTransformation.addEventListener('click', beginNewProject);
   }
 
-  // Garment Type Back -> Home Screen
-  if (btnGarmentTypeBack) {
-    btnGarmentTypeBack.addEventListener('click', showHomeScreen);
-  }
-
-  // Select Garment Type Card
-  garmentTypeCards.forEach(card => {
-    card.addEventListener('click', () => {
-      garmentTypeCards.forEach(c => c.classList.remove('selected'));
-      card.classList.add('selected');
-      selectedGarmentType = card.dataset.type;
-      selectedSizeLabel = null; // Reset size selection when garment type changes
-      if (btnGarmentTypeNext) btnGarmentTypeNext.style.display = 'inline-flex';
-    });
-  });
-
-  // Garment Type Next -> Size Selector Screen
-  if (btnGarmentTypeNext) {
-    btnGarmentTypeNext.addEventListener('click', showSizeSelectorScreen);
-  }
-
-  // Size Selector Back -> Garment Type Screen
+  // Size Selector Back -> Home Screen
   if (btnSizeSelectorBack) {
-    btnSizeSelectorBack.addEventListener('click', showGarmentTypeScreen);
+    btnSizeSelectorBack.addEventListener('click', showHomeScreen);
   }
 
   // Dynamic Size Chips Generator
@@ -221,9 +186,10 @@ document.addEventListener('eco:authenticated', () => {
     const sizes = GARMENT_SIZES[typeKey] || ['S', 'M', 'L', 'XL', 'XXL'];
 
     if (sizeGarmentSubtitle) {
-      sizeGarmentSubtitle.textContent = GARMENT_LABELS[typeKey] || 'T-shirt';
+      sizeGarmentSubtitle.textContent = selectedGarmentType ? GARMENT_LABELS[typeKey] : 'Use the size printed on your garment';
     }
 
+    if (btnViewSizeChart) btnViewSizeChart.style.display = selectedGarmentType ? '' : 'none';
     sizeChipsRow.innerHTML = '';
     sizes.forEach(sz => {
       const chip = document.createElement('button');
@@ -261,8 +227,7 @@ document.addEventListener('eco:authenticated', () => {
     ctrlToggleScreen.addEventListener('click', () => {
       if (homeScreen && homeScreen.classList.contains('active-screen')) {
         beginNewProject();
-      } else if (garmentTypeScreen && garmentTypeScreen.classList.contains('active-screen')) {
-        showSizeSelectorScreen();
+
       } else if (sizeSelectorScreen && sizeSelectorScreen.classList.contains('active-screen')) {
         showCaptureScreen();
       } else {
