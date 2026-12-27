@@ -63,7 +63,9 @@ class AuthenticationTests(unittest.TestCase):
         self.assertEqual(self.b.get(garment['image_url']).status_code,404)
         self.assertEqual(self.a.get(garment['image_url']).status_code,200)
         self.a.post('/generate-panels',json={'garment_id':identifier})
-        self.a.post(f'/local/garments/{identifier}/selection',json={'product_id':'mini_tote'})
+        candidates=self.a.get(f'/local/garments/{identifier}/recommendations').json()['candidates']
+        self.assertTrue(candidates)
+        self.a.post(f'/local/garments/{identifier}/selection',json={'product_id':candidates[0]['id']})
         self.a.put(f'/local/garments/{identifier}/completion',json={})
         self.assertEqual(self.a.get('/local/green-meter').json()['completed_upcycles'],1)
         self.assertEqual(self.b.get('/local/green-meter').json()['completed_upcycles'],0)

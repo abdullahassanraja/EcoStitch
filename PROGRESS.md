@@ -37,9 +37,9 @@ Each checked item is 5%. Current: 20/20 = 100% after the Sprint 0 commit and pus
 - The web app has hardcoded API origins; AI V1 needs one central API configuration.
 - Cookies are scoped by host, not port; AI V1 must use different session/OAuth cookie names.
 
-## Sprint 1 — approved, in progress
+## Sprint 1 — complete
 
-User approved Sprint 0 and authorized Model 01 integration. No Sprint 2 approval.
+User approved Sprint 0 and authorized Model 01 integration. Subsequent Sprint 2 approval is recorded below.
 Each item is 5%. Current: 20/20 = 100%.
 
 - [x] Review the upload, persistence, UI and Model 01 package contract.
@@ -83,3 +83,39 @@ Package-held-out metrics are reported historical results, not reproduced integra
 Sprint 1 final evidence: 117 AI tests passed in 166.627 seconds; original 95 tests passed again in 127.569 seconds. Both isolated environments pass pip check. Real YOLO and rembg inference, worker reuse, browser brush/category correction, fallback and confirmation were verified. Confirmation survived an AI server restart; live panel generation returned HTTP 200. Original main remains fba4479 with a clean worktree. API/web ports 8000, 8001, 8080 and 8081 returned HTTP 200. Browser automation upload/final checks timed out; authenticated API checks completed instead. No new accuracy metrics are claimed. See docs/SPRINT1_REPORT.md and docs/MODEL01_INTEGRATION.md. Sprint 2 has not started.
 
 Follow-up: compact segmentation image layout requested by the user; duplicate preview hidden, responsive viewport height limits and stylesheet cache refresh added. Final browser visual check remains unavailable because automation times out.
+
+## Sprint 2 — approved
+
+User explicitly authorized Model 02B, landmark review and quick/ArUco/manual measurement. Work is on `ai-v1/sprint-2`. No Sprint 3 work is authorized.
+Current: 20/20 = 100%. Each item is a completed 5% milestone.
+
+- [x] Read context and record pending Sprint 1 visual verification.
+- [x] Verify frozen Model 02B package checksum and essential schema.
+- [x] Reuse isolated CPU environment and verify actual pose execution.
+- [x] Implement class-specific segmentation-aligned geometric fallback.
+- [x] Implement quick and manual measurement calculations.
+- [x] Implement planar ArUco detection, transform and rejection checks.
+- [x] Pass synthetic calibration tests after subpixel refinement.
+- [x] Implement owned immutable prediction and correction persistence.
+- [x] Add responsive landmark editor and server recalculation.
+- [x] Verify saved real-garment Sprint 1 confirmation can generate panels in the browser.
+- [x] Connect only visible measured regions to source panels and verify totals.
+- [x] Verify drag/coordinate edits and confirmation flow in the browser.
+- [x] Verify quick/manual and missing-marker UI handling.
+- [x] Verify responsive review layout and downloadable marker.
+- [x] Pass complete AI regression suite.
+- [x] Rerun original regression without modifying original source/data.
+- [x] Verify durable measurements through server restart and ownership boundaries.
+- [x] Complete physical limitations and blocker report.
+- [x] Verify final dependency/source isolation and save evidence.
+- [x] Commit completed work and verify acceptance before declaring completion.
+
+Evidence: `docs/runtime/model02-real-inference.json` contains actual repository-photo inference. Initial targeted run: 24/25 passed; perspective calibration returned 20.532 cm for a 20 cm synthetic span at 0.5 cm tolerance. OpenCV subpixel corner refinement fixed it; all 11 calibration tests passed without changing tolerances. New run logs are under ignored `docs/runtime/`. Native screenshot capture initially failed, but in-app browser access recovered and confirmed the saved shirt workflow reaches generated panels. Current responsive UI still needs a fresh check after server restart. No tape-measured garment images were supplied.
+
+Browser evidence: current segmentation brush correction saved and entered landmark review; an actual drag changed Quick length 54.1 to 53.2 cm; manual input and missing-marker rejection passed. Phone viewport 390x844 shows the full image above controls. Confirmed visible-only source regions total 1926 cm2 with quantities [1,1,1], equal to the saved Quick area estimate. Original suite: 95 passed in 176.411s. Focused corrected tests: 27 passed in 51.440s. Final full suite is running. Marker attachment HTTP 200, browser download-event verification pending after blob download adjustment.
+
+Final marker browser download succeeded to Downloads/ecostitch-5cm-marker (1).svg. Downloaded bytes match generated artwork, with A4 210mm x 297mm page size. Saved correction survived final server restart; downstream visible-only generation and all four application health endpoints returned HTTP 200. Browser was restored to the saved Quick confirmation.
+
+Acceptance results: full AI suite passed 144 tests in 180.564s after explicit area-cache invalidation. Additional final measurement/recommendation/blueprint tests passed 43 tests in 86.659s, including measurement provenance propagation. Original suite passed 95 tests in 176.411s. Reusable actual Model 02B smoke passed with 8 applicable points (7 model, 1 geometric). Both dependency checks passed. Report: docs/SPRINT2_REPORT.md. No physical accuracy or hidden-fabric claim is made.
+
+Completion reference: branch ai-v1/sprint-2, tag ai-v1-sprint2-complete. All software acceptance checks above are verified; tape-measured real garment validation remains unavailable. Sprint 3 has not started.

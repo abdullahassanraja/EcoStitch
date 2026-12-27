@@ -45,7 +45,9 @@ def enrich_panels(panels):
 
 def summarize_area(panels):
     total = round(sum(p['area_cm2'] * p.get('quantity', 1) for p in panels), 2)
+    observed = bool(panels) and all(p.get('measurement_confirmation_id') for p in panels)
     return {'total_panel_area_cm2': total, 'total_panel_area_m2': round(total / 10000, 6),
-            'measurement_basis': 'standard_size_template_estimate',
+            'measurement_basis': panels[0]['measurement_basis'] if observed else 'standard_size_template_estimate',
             'fit_verified': False,
-            'note': 'Estimated template area. Seam loss, damage and target-piece fit are not yet deducted.'}
+            'note': ('Visible regions only; no hidden layers counted. Check seams, holes and target-piece fit.' if observed
+                else 'Estimated template area. Seam loss, damage and target-piece fit are not yet deducted.')}

@@ -24,7 +24,7 @@
   <link rel="preload" as="image" href="assets/ecostitch-analog-sky-hero-v3.webp">
   <link rel="stylesheet" href="style.css?v=20261204_analog_campaign_01">
   <link rel="stylesheet" href="workspace-theme.css?v=20261205_01">
-  <link rel="stylesheet" href="segmentation-review.css?v=sprint1-confirm">
+  <link rel="stylesheet" href="segmentation-review.css?v=sprint2">
 </head>
 <body class="auth-pending">
   <div id="public-site">
@@ -607,6 +607,25 @@
         <!-- ============================================================== -->
         <!-- SCREEN 5: PANELS SCREEN                                        -->
         <!-- ============================================================== -->
+        <div class="screen" id="measurements-screen">
+          <header class="capture-header"><button id="measurements-back" class="circular-back-btn" type="button" aria-label="Back to segmentation">←</button><h1 class="capture-title">Fit &amp; measure</h1></header>
+          <div class="screen-content scrollable">
+            <section class="measurement-review">
+              <div class="measurement-image"><canvas id="landmark-editor" aria-label="Drag garment landmarks to correct their positions"></canvas><p>Drag the numbered anchors. Outlines show estimated visible parts.</p></div>
+              <div class="measurement-controls"><span class="segmentation-eyebrow">LANDMARK REVIEW</span><h2>Your garment, mapped.</h2>
+                <p id="measurement-message" role="status" aria-live="polite"></p>
+                <label>Measurement mode<select id="measurement-mode"><option value="quick">Quick · approximate size template</option><option value="accurate">Accurate · printed marker required</option><option value="manual">Manual · enter actual dimensions</option></select></label>
+                <div id="measurement-manual" hidden><label>Overall flat width (cm)<input id="measurement-width" type="number" min="1" max="400" step="0.1"></label><label>Overall flat height (cm)<input id="measurement-height" type="number" min="1" max="400" step="0.1"></label></div>
+                <div id="measurement-calibration" hidden><a id="measurement-marker" download="ecostitch-5cm-marker.svg">Download printable 5 cm marker ↗</a><p>Print at 100% on A4. Verify the black square measures 5 cm. Place flat beside the garment on the same plane, with its white border visible. Photograph from above; avoid folds, blur and glare. If the photo has no marker, retake it or choose Quick / Manual.</p><label class="measurement-check"><input id="measurement-plane" type="checkbox">I checked the printed square is 5 cm and lies on the same flat plane.</label></div>
+                <details><summary>Correct anchors</summary><label>Anchor<select id="landmark-selection"></select></label><div class="measurement-coordinate-fields"><label>X (pixels)<input id="landmark-x" type="number" step="1"></label><label>Y (pixels)<input id="landmark-y" type="number" step="1"></label></div><button id="measurement-reset" type="button">Reset to prediction</button></details>
+                <div id="measurement-results" aria-live="polite"></div>
+                <button id="measurement-confirm" class="primary-cta-button" type="button" disabled><span id="measurement-confirm-label">Confirm measurements</span><span class="cta-arrow-circle" aria-hidden="true">→</span></button>
+                <p class="measurement-note">Visible fabric only. No allowance for hidden layers. Region boundaries are estimates, not cutting instructions.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+
         <div class="screen" id="panels-screen">
           <div class="screen-content scrollable">
             <header class="screen-header">
@@ -834,7 +853,8 @@
   <script src="landing.js?v=20261204_motion_01"></script>
   <script src="auth.js?v=20261203_accounts_01"></script>
   <script src="app.js?v=sprint1-confirm"></script>
-  <script src="segmentation-review.js?v=sprint1-confirm"></script>
+  <script src="segmentation-review.js?v=sprint2"></script>
+  <script src="measurement-review.js?v=sprint2-final"></script>
   <script src="impact.js?v=20261204_empty_01"></script>
   <script src="marketplace.js?v=20261205_seller_orders_02"></script>
 </body>

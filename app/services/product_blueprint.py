@@ -25,7 +25,7 @@ def blueprint(garment):
             'garment_type':garment['garment_type'], 'size_label':garment['size_label'],
             'source_area_cm2':result['source_area_cm2'], 'available_area_cm2':result['available_area_cm2'],
             'loss_percent':result['loss_percent'], 'source_fingerprint':result['source_fingerprint'],
-            'measurement_basis':'database_standard_size_estimate',
+            'measurement_basis':result['measurement_basis'],
             'print_note':'Print actual size / 100%, disable fit-to-page. Verify the 5 cm square before cutting.',
             'assembly_instructions_included':False}
 
@@ -46,7 +46,7 @@ def pattern_pdf(data, paper='A4'):
         c.setFont('Helvetica',10);c.drawString(36,page_h-62,subtitle)
     def footer():
         c.setFillColorRGB(.3,.36,.32);c.setFont('Helvetica',8)
-        c.drawString(36,23,'Database-size estimate | Verify actual fabric before cutting | Page '+str(c.getPageNumber()))
+        c.drawString(36,23,'Source geometry estimate | Verify actual fabric before cutting | Page '+str(c.getPageNumber()))
         c.showPage()
     header('Selected product cutting specifications')
     y=page_h-95

@@ -21,7 +21,11 @@ def classes():
 
 
 class Model01Client:
-    def __init__(self):
+    def __init__(self, config_dir=CONFIG_DIR, model_name='model01',
+                 weight_name='01_garment_segmentation.pt', worker='model01_worker.py',
+                 mapping='class_mapping.json'):
+        self.config_dir, self.model_name = config_dir, model_name
+        self.weight_name, self.worker, self.mapping = weight_name, worker, mapping
         self.process = None
         self.lock = Lock()
         self.responses = Queue()
@@ -40,19 +44,21 @@ class Model01Client:
             self.log.close(); self.log = None
 
     def start(self):
-        weights = Path(os.getenv('ECOSTITCH_MODEL01_WEIGHTS', str(ROOT / 'models/model01/01_garment_segmentation.pt')))
-        python = Path(os.getenv('ECOSTITCH_MODEL01_PYTHON', str(ROOT / '.venv-model01' / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python'))))
+        prefix = 'ECOSTITCH_' + self.model_name.upper()
+        weights = Path(os.getenv(prefix + '_WEIGHTS', str(ROOT / 'models' / self.model_name / self.weight_name)))
+        python = Path(os.getenv(prefix + '_PYTHON', str(ROOT / '.venv-model01' / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python'))))
         if not weights.is_file() or not python.is_file():
             raise RuntimeError('Model 01 weights or inference environment are unavailable')
-        if hashlib.sha256(weights.read_bytes()).hexdigest() != frozen_config()['weights_sha256']:
+        config = json.loads((self.config_dir / 'inference_config.json').read_text())
+        if hashlib.sha256(weights.read_bytes()).hexdigest() != config['weights_sha256']:
             raise RuntimeError('Model 01 weight checksum mismatch')
-        log_path = ROOT / 'docs/runtime/model01-worker.log'
+        log_path = ROOT / 'docs/runtime' / (self.model_name + '-worker.log')
         log_path.parent.mkdir(parents=True, exist_ok=True)
         self.log = log_path.open('a', encoding='utf8')
         self.responses = Queue()
-        self.process = subprocess.Popen([str(python), '-u', str(ROOT / 'scripts/model01_worker.py'),
-            '--weights', str(weights), '--config', str(CONFIG_DIR / 'inference_config.json'),
-            '--mapping', str(CONFIG_DIR / 'class_mapping.json')], cwd=ROOT,
+        self.process = subprocess.Popen([str(python), '-u', str(ROOT / 'scripts' / self.worker),
+            '--weights', str(weights), '--config', str(self.config_dir / 'inference_config.json'),
+            '--mapping', str(self.config_dir / self.mapping)], cwd=ROOT,
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self.log,
             text=True, encoding='utf8', bufsize=1,
             creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)

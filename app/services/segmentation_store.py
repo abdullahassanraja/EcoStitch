@@ -82,8 +82,9 @@ def save_prediction(garment_id, metadata, content, model_mask=None):
         db.execute('INSERT INTO segmentation_predictions VALUES (?,?,?)',
                    (identifier, garment_id, json.dumps(document, allow_nan=False)))
         current.update(segmentation_prediction_id=identifier, segmentation_confirmation_id=None,
+            measurement_prediction_id=None, measurement_confirmation_id=None,
             segmentation_state='review_required', status='segmentation_review',
-            computed_panels=None, selected_product=None, ai_mockup_path=None)
+            computed_panels=None, area_summary=None, selected_product=None, ai_mockup_path=None)
         current.setdefault('segmentation_original_id', identifier)
         update_document(db, current)
     return get_state(garment_id)
@@ -121,9 +122,10 @@ def confirm(garment_id, prediction_id, category, mask_png=None, expected_confirm
         garment_type = APP_TYPES.get(category, current['garment_type'])
         if category == 'trousers' and current['garment_type'] == 'jeans': garment_type = 'jeans'
         current.update(segmentation_confirmation_id=identifier, segmentation_state='confirmed',
+            measurement_prediction_id=None, measurement_confirmation_id=None,
             segmentation_category=category, garment_type=garment_type, status='preprocessed',
             cutout_image_url=document['cutout_url'].removeprefix('/local/files/'),
-            computed_panels=None, selected_product=None, ai_mockup_path=None)
+            computed_panels=None, area_summary=None, selected_product=None, ai_mockup_path=None)
         update_document(db, current)
     return get_state(garment_id)
 

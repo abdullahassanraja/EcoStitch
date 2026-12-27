@@ -28,7 +28,7 @@
     panel.querySelectorAll('button,input,select').forEach(element => element.disabled = busy);
     confirm.disabled = busy || !state?.prediction || !category.value;
     editor.setAttribute('aria-disabled', String(busy));
-    if (!busy) confirmLabel.textContent = ready() ? 'Continue to panels' : 'Confirm category and mask';
+    if (!busy) confirmLabel.textContent = ready() ? 'Review measurements' : 'Confirm category and mask';
   }
 
   function changed() {

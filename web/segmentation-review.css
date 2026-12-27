@@ -1,21 +1,21 @@
 /* Transformation-only controls; dashboard and marketplace retain their styles. */
-:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen) button {
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen) button {
   border-radius: 999px;
   background: #101313;
   color: #fff;
   border: 1px solid #343b37;
   transition: background .18s ease, border-color .18s ease, transform .18s ease;
 }
-:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen) button :is(span, svg) { color: inherit; }
-:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen) button:hover:not(:disabled) { border-color: #b6d574; }
-:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen) button:focus-visible,
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen) button :is(span, svg) { color: inherit; }
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen) button:hover:not(:disabled) { border-color: #b6d574; }
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen) button:focus-visible,
 .segmentation-review :is(summary, select, a):focus-visible { outline: 3px solid #a4ce48; outline-offset: 3px; }
-:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen) .primary-cta-button { background: #101313; color: #fff; padding: 12px 16px 12px 24px; min-height: 60px; }
-:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen) .cta-arrow-circle { background: #ceff00; color: #101313; border-radius: 50%; }
-:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen) .cta-arrow-circle svg { color: #101313; }
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen) .primary-cta-button { background: #101313; color: #fff; padding: 12px 16px 12px 24px; min-height: 60px; }
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen) .cta-arrow-circle { background: #ceff00; color: #101313; border-radius: 50%; }
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen) .cta-arrow-circle svg { color: #101313; }
 #size-selector-screen .size-chip { background: transparent; border: 1px dashed var(--surface-border, #69766c); color: var(--text-primary, #18251c); border-radius: 20px; }
 #size-selector-screen .size-chip.selected { background: #ceff00; color: #101313; border-color: #7c9e1a; }
-:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen) button:disabled { opacity: .55; cursor: not-allowed; }
+:is(#size-selector-screen, #capture-screen, #panels-screen, #recommendations-screen, #measurements-screen) button:disabled { opacity: .55; cursor: not-allowed; }
 
 #capture-screen .screen-content.result-view-active { overflow-y: auto; }
 #capture-screen .screen-content.result-view-active .preprocessed-result-card { height: auto; flex: none; gap: 16px; }
@@ -52,3 +52,27 @@
 
 #capture-screen #segmentation-confirm .cta-arrow-circle { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; background: #101313; color: #fff; }
 #capture-screen #segmentation-confirm .cta-arrow-circle svg { color: #fff; }
+
+.measurement-review { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px; padding: 20px; color: var(--text-primary,#142219); }
+.measurement-image { padding: 16px; border: 1px dashed var(--surface-border,#68716b); border-radius: 24px; background: var(--surface-gray,#f4f5f7); display: grid; justify-items: center; align-self: start; }
+#landmark-editor { display: block; width: auto; height: auto; max-width: 100%; max-height: min(420px,calc(100dvh - 240px)); touch-action: none; cursor: grab; }
+.measurement-image p,.measurement-note { font-size: .75rem; line-height: 1.5; opacity: .75; }
+.measurement-controls { min-width: 0; }
+.measurement-controls h2 { font-size: 2rem; letter-spacing: -.04em; margin: 8px 0 16px; }
+.measurement-controls label { display: grid; gap: 8px; margin: 12px 0; font-size: .85rem; }
+.measurement-controls :is(select,input[type=number]) { box-sizing: border-box; width: 100%; border: 1px dashed var(--surface-border,#68716b); border-radius: 12px; padding: 12px; background: var(--surface-gray,#f4f5f7); color: inherit; font: inherit; }
+.measurement-controls details { padding: 12px 0; border-block: 1px solid var(--surface-border,#68716b); margin: 16px 0; }
+.measurement-controls summary { cursor: pointer; }
+.measurement-controls button { padding: 10px 16px; }
+.measurement-controls p { line-height: 1.5; }
+.measurement-controls a { color: inherit; text-underline-offset: 4px; }
+.measurement-controls .measurement-check { display: flex; align-items: start; }
+.measurement-controls input[type=checkbox] { accent-color: #a4ce48; }
+.measurement-coordinate-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#measurement-results dl { display: grid; grid-template-columns: 1fr auto; gap: 10px; font-size: .85rem; }
+#measurement-results dt { text-transform: capitalize; }
+#measurement-results dd { margin: 0; font-weight: 700; }
+.measurement-basis { font-size: .8rem; opacity: .75; }
+#measurements-screen #measurement-confirm { width: 100%; display: flex; align-items: center; justify-content: space-between; background: #ceff00; color: #101313; }
+#measurements-screen #measurement-confirm .cta-arrow-circle { background: #101313; color: #fff; display: grid; place-items: center; width: 36px; height: 36px; }
+@media(max-width:700px) { .measurement-review { grid-template-columns: minmax(0,1fr); padding: 12px; gap: 20px; } #landmark-editor { max-height: 35dvh; } }

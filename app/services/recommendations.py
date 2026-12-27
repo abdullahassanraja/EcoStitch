@@ -82,6 +82,15 @@ def contains_rectangle(polygon,x,y,w,h):
     return not any(_edge_in_rect(a,b,x,y,w,h) for a,b in zip(polygon,polygon[1:]+polygon[:1]))
 
 
+def overlaps_hole(holes,x,y,w,h):
+    corners=((x,y),(x+w,y),(x+w,y+h),(x,y+h))
+    for hole in holes:
+        if (any(_inside(p,hole) for p in corners) or any(x<px<x+w and y<py<y+h for px,py in hole)
+            or any(_edge_in_rect(a,b,x,y,w,h) for a,b in zip(hole,hole[1:]+hole[:1]))):
+            return True
+    return False
+
+
 def pack(panels,pieces):
     stocks=[]
     for panel in panels:
@@ -89,7 +98,8 @@ def pack(panels,pieces):
         for index in range(panel.get('quantity',1)):
             stocks.append({'id':f"{panel['id']}:{index+1}",'source_id':panel['id'],
                 'width_cm':width,'height_cm':height,'outline':panel['outline'],
-                'polygon':[[u*width,v*height] for u,v in panel['outline']], 'placements':[]})
+                'polygon':[[u*width,v*height] for u,v in panel['outline']],
+                'holes':[[[u*width,v*height] for u,v in hole] for hole in panel.get('holes',[])], 'placements':[]})
     targets=[{**p,'piece_id':f'{index+1}:{q+1}'} for index,p in enumerate(pieces) for q in range(p['quantity'])]
     targets.sort(key=lambda p: (-p['width_cm']*p['height_cm'],p['piece_id']))
     for target in targets:
@@ -110,7 +120,7 @@ def pack(panels,pieces):
                             continue
                         if any(x<p['x_cm']+p['width_cm']-1e-7 and x+width>p['x_cm']+1e-7 and y<p['y_cm']+p['height_cm']-1e-7 and y+height>p['y_cm']+1e-7 for p in stock['placements']):
                             continue
-                        if contains_rectangle(stock['polygon'],x,y,width,height):
+                        if contains_rectangle(stock['polygon'],x,y,width,height) and not overlaps_hole(stock['holes'],x,y,width,height):
                             stock['placements'].append({'piece_id':target['piece_id'],'name':target['name'],'x_cm':x,'y_cm':y,'width_cm':width,'height_cm':height,'rotated':rotated})
                             found=True;break
                     if found:break
@@ -137,7 +147,9 @@ def recommend(garment,loss_percent=10):
     panels=garment.get('computed_panels')
     if not panels:
         raise ValueError('Generate source panels before requesting products')
-    total=summarize_area(panels)['total_panel_area_cm2']
+    area_summary=summarize_area(panels)
+    total=area_summary['total_panel_area_cm2']
+    observed=all(p.get('measurement_confirmation_id') for p in panels)
     available=round(total*(1-loss_percent/100),2)
     candidates=[];excluded=[]
     for product in products():
@@ -151,12 +163,12 @@ def recommend(garment,loss_percent=10):
         if layout is None:
             excluded.append({'id':product['id'],'name':product['name'],'reason':'no_layout_found','required_area_cm2':required});continue
         candidates.append({**product,'required_area_cm2':required,'utilization_percent':round(required/available*100,1),
-            'remaining_area_cm2':round(available-required,2),'fit_status':'verified_template_layout','layout':layout,
-            'fit_explanation':f"All {sum(p['quantity'] for p in product['pieces'])} cut pieces fit without overlap inside the database-size panels, within the {loss_percent:g}% reserve budget.",
+            'remaining_area_cm2':round(available-required,2),'fit_status':'reviewed_region_layout' if observed else 'verified_template_layout','layout':layout,
+            'fit_explanation':f"All {sum(p['quantity'] for p in product['pieces'])} cut pieces pass the geometry precheck inside {'reviewed visible regions' if observed else 'database-size panels'}, within the {loss_percent:g}% reserve budget. Verify actual fabric before cutting.",
             'material_note':'Category-based suggestion. Confirm fabric strength, stretch, grain and condition before cutting.'})
     candidates.sort(key=lambda p:(-p['utilization_percent'],p['id']))
     return {'garment_id':garment['id'],'source_area_cm2':total,'available_area_cm2':available,'loss_percent':loss_percent,
             'source_size':garment.get('size_label'),'source_type':garment.get('garment_type'),
-            'measurement_basis':'standard_size_template_estimate','dimension_source':'sqlite_size_panel_templates','fit_method':'conservative_greedy_rectangle_precheck_v1',
+            'measurement_basis':area_summary['measurement_basis'],'dimension_source':'confirmed_visible_regions' if observed else 'sqlite_size_panel_templates','fit_method':'conservative_greedy_rectangle_precheck_v1',
             'source_fingerprint':fingerprint(panels),'candidates':candidates,'excluded':excluded,
             'selected_product':garment.get('selected_product'),'completed':garment.get('status')=='upcycled'}

@@ -66,6 +66,8 @@ class SegmentationTests(unittest.TestCase):
         self.assertEqual(self.client.get(f'/local/garments/{self.garment_id}/recommendations').status_code,409)
         self.assertEqual(self.client.post('/generate-panels',json={}).status_code,409)
         self.assertEqual(self.confirm().status_code,200)
+        from auth_test_support import confirm_measurement_fixture
+        confirm_measurement_fixture(self.client,self.garment_id)
         response=self.client.post('/generate-panels',json={'garment_id':self.garment_id})
         self.assertEqual(response.status_code,200,response.text)
 

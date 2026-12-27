@@ -760,7 +760,11 @@ document.addEventListener('eco:authenticated', () => {
     });
   }
 
-  document.addEventListener('eco:segmentation-continue', showPanelsScreen);
+  document.addEventListener('eco:segmentation-continue', () => {
+    if (activeGarmentId) { hideAllScreens(); document.getElementById('measurements-screen').classList.add('active-screen'); window.EcoMeasurements.open(activeGarmentId); }
+  });
+  document.addEventListener('eco:measurements-confirmed', showPanelsScreen);
+  document.getElementById('measurements-back').addEventListener('click', showCaptureScreen);
 
   function resetCaptureScreen() {
     window.EcoSegmentation?.clear();
@@ -885,6 +889,7 @@ document.addEventListener('eco:authenticated', () => {
       showCaptureScreen();
       return;
     }
+    if (!window.EcoMeasurements?.isConfirmed(activeGarmentId)) return;
     useInches=window.EcoAuth?.user?.preferences?.units==='in';
     unitInBtn?.classList.toggle('active',useInches);unitCmBtn?.classList.toggle('active',!useInches);
     hideAllScreens();
@@ -990,7 +995,7 @@ document.addEventListener('eco:authenticated', () => {
       }));
       panelsCount.textContent = currentPanelsData.length;
       const area = data.area_summary;
-      panelStatus.textContent = `Estimated panel area: ${area.total_panel_area_cm2.toLocaleString()} cm² (${area.total_panel_area_m2.toFixed(3)} m²). Standard-size template; seam loss, damage and product fit still need checking.`;
+      panelStatus.textContent = `Estimated panel area: ${area.total_panel_area_cm2.toLocaleString()} cm² (${area.total_panel_area_m2.toFixed(3)} m²). ${area.note} Basis: ${area.measurement_basis.replaceAll("_", " ")}.`;
       if (['failed','unavailable'].includes(data.persistence_status)) panelStatus.textContent += ' Local database save failed; please retry before closing the app.';
       drawPanelsDiagram(currentPanelsData); renderPanelBreakdown();
       document.getElementById('btn-find-products').disabled = false;

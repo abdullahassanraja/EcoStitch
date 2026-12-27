@@ -9,7 +9,7 @@ import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
-from app.routers import garments, local_data, auth, marketplace, try_on, segmentation
+from app.routers import garments, local_data, auth, marketplace, try_on, segmentation, measurements
 from app.services import local_store
 
 # Configure logging
@@ -36,6 +36,7 @@ app.include_router(marketplace.router)
 app.include_router(try_on.router)
 app.include_router(local_data.router)
 app.include_router(segmentation.router)
+app.include_router(measurements.router)
 app.include_router(garments.router)
 
 
@@ -83,6 +84,8 @@ async def authentication_boundary(request, call_next):
             from app.services.segmentation_store import require_confirmation
             try:
                 require_confirmation(identifier)
+                from app.services.measurement_store import require_confirmation as require_measurements
+                require_measurements(identifier)
             except ValueError as exc:
                 return JSONResponse({'detail':str(exc)},status_code=409)
             if request.method in ('POST','PUT') and request.headers.get('content-type','').startswith('application/json'):
@@ -182,6 +185,8 @@ async def health_check():
 def close_model01_worker():
     from app.services.model01_client import client
     client.close()
+    from app.services.model02_client import client as pose_client
+    pose_client.close()
 
 
 

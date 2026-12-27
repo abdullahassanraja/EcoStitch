@@ -1,0 +1,6 @@
+{
+  "weights_sha256": "960f86e9d1a31aedeb3144169707f8bf7cb96a8a04aec96b7a83ebcde40d062b",
+  "image_size": 512,
+  "confidence_threshold": 0.25,
+  "point_confidence": 0.5
+}
