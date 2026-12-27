@@ -1,6 +1,6 @@
 /* Completed-upcycle impact and local, template-based product recommendations. */
 document.addEventListener('eco:authenticated', () => {
-  const api = 'http://127.0.0.1:8000';
+  const api = window.ECOSTITCH_API_BASE;
   const byId = id => document.getElementById(id);
   const number = value => Number(value).toLocaleString(undefined,{maximumFractionDigits:2});
   let summary = null, activeId = null, ideas = null, selected = null, requestVersion = 0;

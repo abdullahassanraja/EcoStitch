@@ -99,7 +99,7 @@ def google_start():
         'response_type':'code','scope':'openid email profile','state':state,
         'code_challenge':challenge,'code_challenge_method':'S256','prompt':'select_account'})
     response=RedirectResponse('https://accounts.google.com/o/oauth2/v2/auth?'+query,status_code=302)
-    response.set_cookie('ecostitch_oauth',binding,max_age=600,httponly=True,
+    response.set_cookie(auth.OAUTH_COOKIE,binding,max_age=600,httponly=True,
         secure=os.getenv('COOKIE_SECURE','false').lower()=='true',samesite='lax',path='/auth/google')
     return response
 
@@ -108,12 +108,12 @@ def google_start():
 def google_callback(request:Request,state:str='',code:str='',error:str=''):
     def fail(message):
         r=RedirectResponse(frontend()+'/?auth_error='+message,status_code=302)
-        r.delete_cookie('ecostitch_oauth',path='/auth/google');return r
+        r.delete_cookie(auth.OAUTH_COOKIE,path='/auth/google');return r
     if not configured():return fail('google_unavailable')
     with local_store.connection() as db:
         db.execute('BEGIN IMMEDIATE')
         row=db.execute('SELECT * FROM oauth_states WHERE state_hash=?',(auth.digest(state),)).fetchone()
-        if not row or row['expires_at']<=int(time.time()) or not secrets.compare_digest(row['binding_hash'],auth.digest(request.cookies.get('ecostitch_oauth',''))):
+        if not row or row['expires_at']<=int(time.time()) or not secrets.compare_digest(row['binding_hash'],auth.digest(request.cookies.get(auth.OAUTH_COOKIE,''))):
             return fail('invalid_state')
         db.execute('DELETE FROM oauth_states WHERE state_hash=?',(auth.digest(state),))
     if error or not code:return fail('google_cancelled')
@@ -137,7 +137,7 @@ def google_callback(request:Request,state:str='',code:str='',error:str=''):
                 db.execute('INSERT INTO users VALUES (?,?,?,?,?,?)',(identifier,email,str(info.get('name') or email.split('@')[0])[:80],None,info['sub'],local_store.now()))
             else:identifier=existing['id']
         response=RedirectResponse(frontend()+'/?signed_in=1',status_code=302)
-        cookie(response,auth.issue_session(identifier));response.delete_cookie('ecostitch_oauth',path='/auth/google')
+        cookie(response,auth.issue_session(identifier));response.delete_cookie(auth.OAUTH_COOKIE,path='/auth/google')
         return response
     except Exception:
         # Never log OAuth tokens, client secrets or provider response bodies.

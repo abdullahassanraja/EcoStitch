@@ -1,0 +1,85 @@
+{
+  "weights_loaded": false,
+  "packages": [
+    {
+      "name": "01 - YOLO11n-Seg - Garment Segmentation.zip",
+      "path": "C:\\Users\\PMLS\\Downloads\\EcoStitch Weights\\01 - YOLO11n-Seg - Garment Segmentation.zip",
+      "bytes": 5392828,
+      "sha256": "f4d85cf07a74bbccf38643b424438392f65bba7e894d0fff4215f4d376b5a895",
+      "entries": [
+        "01_garment_segmentation.pt",
+        "class_mapping.json",
+        "test_model_card.json",
+        "test_yolo_metrics.csv",
+        "test_per_class.csv",
+        "test_comparison.csv",
+        "test_conclusion.txt",
+        "inference_config.json"
+      ],
+      "status": "Located and inventoried only; model loading and reported performance not validated in Sprint 0"
+    },
+    {
+      "name": "02 - YOLO11n-Pose - Garment Landmark Detection.zip",
+      "path": "C:\\Users\\PMLS\\Downloads\\EcoStitch Weights\\02 - YOLO11n-Pose - Garment Landmark Detection.zip",
+      "bytes": 5394553,
+      "sha256": "8aa3b35a2dc315f3e40362969d872cbe673b0fc20b2fd435a701bf98c8becac9",
+      "entries": [
+        "02_essential_landmarks.pt",
+        "pose_schema.json",
+        "train_median_templates.json",
+        "test_model_card.json",
+        "test_comparison.csv"
+      ],
+      "status": "Located and inventoried only; model loading and reported performance not validated in Sprint 0"
+    },
+    {
+      "name": "03 - YOLO11s-Seg - Garment Damage Detection.zip",
+      "path": "C:\\Users\\PMLS\\Downloads\\EcoStitch Weights\\03 - YOLO11s-Seg - Garment Damage Detection.zip",
+      "bytes": 18821380,
+      "sha256": "83978a409fb2be895141fabc2e1ad7d5629ef18cb57c02d2693e4504bf097a00",
+      "entries": [
+        "03_integration_config.json",
+        "03_class_mapping.json",
+        "03_damage_detection.pt",
+        "dataset_audit.json",
+        "frozen_validation_choice.json",
+        "validation_comparison.csv",
+        "test_comparison.csv",
+        "test_model_card.json",
+        "test_paired_deltas.csv",
+        "test_true_class_coverage.csv",
+        "test_conclusion.txt"
+      ],
+      "status": "Located and inventoried only; model loading and reported performance not validated in Sprint 0"
+    },
+    {
+      "name": "04 - CLIP ViT-B32 - Fabric Recognition.zip",
+      "path": "C:\\Users\\PMLS\\Downloads\\EcoStitch Weights\\04 - CLIP ViT-B32 - Fabric Recognition.zip",
+      "bytes": 608908992,
+      "sha256": "39dd5e6b9ce9ad5480ef3809c23fefdc4f3eed53ec59dbac000db67934c391ae",
+      "entries": [
+        "04_integration_config.json",
+        "04_class_mapping.json",
+        "04_fabric_classifier.joblib",
+        "frozen_validation_selection.json",
+        "dataset_audit.json",
+        "validation_comparison.csv",
+        "test_comparison.csv",
+        "test_per_class_metrics.csv",
+        "test_review_summary.json",
+        "test_model_card.json",
+        "test_conclusion.txt",
+        "clip_model/config.json",
+        "clip_model/preprocessor_config.json",
+        "clip_model/tokenizer_config.json",
+        "clip_model/special_tokens_map.json",
+        "clip_model/vocab.json",
+        "clip_model/merges.txt",
+        "clip_model/tokenizer.json",
+        "clip_model/pytorch_model.bin",
+        "04_artifact_checksums.json"
+      ],
+      "status": "Located and inventoried only; model loading and reported performance not validated in Sprint 0"
+    }
+  ]
+}

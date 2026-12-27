@@ -1,7 +1,7 @@
 /* Cookie-based authentication. Never store session secrets in browser storage. */
 (() => {
   if(location.hostname==='localhost'){const url=new URL(location.href);url.hostname='127.0.0.1';location.replace(url.href);return;}
-  const api=`${location.protocol}//${location.hostname}:8000`;
+  const api=window.ECOSTITCH_API_BASE;
   const originalFetch=window.fetch.bind(window);
   window.fetch=(input,options={})=>{
     const url=new URL(typeof input==='string'?input:input.url,location.href);

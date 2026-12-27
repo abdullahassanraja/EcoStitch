@@ -5,12 +5,14 @@ import secrets
 import time
 import json
 import re
+import os
 from contextvars import ContextVar
 from uuid import uuid4
 from app.services import local_store
 
 actor = ContextVar('ecostitch_actor', default=None)
-COOKIE='ecostitch_session'
+COOKIE=os.getenv('ECOSTITCH_SESSION_COOKIE','ecostitch_session')
+OAUTH_COOKIE=os.getenv('ECOSTITCH_OAUTH_COOKIE','ecostitch_oauth')
 SESSION_SECONDS=7*24*3600
 
 

@@ -5,6 +5,7 @@
  */
 
 document.addEventListener('eco:authenticated', () => {
+  const api = window.ECOSTITCH_API_BASE;
   // DOM Elements: Flash Screen
   const flashScreen = document.getElementById('flash-screen');
   const flashSkipBtn = document.getElementById('flash-skip-btn');
@@ -305,7 +306,7 @@ document.addEventListener('eco:authenticated', () => {
     }
 
     try {
-      const response = await fetch(`http://127.0.0.1:8000/local/sizes/${garmentType}`, {signal:AbortSignal.timeout(10000)});
+      const response = await fetch(`${api}/local/sizes/${garmentType}`, {signal:AbortSignal.timeout(10000)});
       if (!response.ok) throw new Error('Size chart unavailable');
       renderSizeChartTable(await response.json());
     } catch (error) {
@@ -695,7 +696,7 @@ document.addEventListener('eco:authenticated', () => {
     try {
       setPipelineStage('Saving garment locally…', 'Stage 1 of 3: Save image', '25%', 'storage');
       if (!activeGarmentId) {
-      const upload = await fetch('http://127.0.0.1:8000/local/garments', {
+      const upload = await fetch(api+'/local/garments', {
         method:'POST', headers:{'Content-Type':'application/json'},
         body:JSON.stringify({image_data:currentCapturedData.srcUrl,garment_type:selectedGarmentType || 't_shirt',size_label:selectedSizeLabel || 'M'}),
         signal:AbortSignal.timeout(30000)
@@ -706,14 +707,14 @@ document.addEventListener('eco:authenticated', () => {
       activeGarmentId = garment.id;
       }
       setPipelineStage('Removing background…', 'Stage 2 of 3: Process garment', '60%', 'rembg');
-      const processed = await fetch(`http://127.0.0.1:8000/garments/${activeGarmentId}/preprocess`, {
+      const processed = await fetch(`${api}/garments/${activeGarmentId}/preprocess`, {
         method:'POST', signal:AbortSignal.timeout(60000)
       });
       if (!processed.ok) throw new Error('Garment was saved, but processing failed. Please retry.');
       const data = await processed.json();
       if (revision !== captureRevision) return;
       if (!data.cutout_image_url) throw new Error('No processed image returned');
-      processedCutoutUrl = new URL(data.cutout_image_url,'http://127.0.0.1:8000').href;
+      processedCutoutUrl = new URL(data.cutout_image_url,api).href;
       setPipelineStage('Garment saved and processed', 'Stage 3 of 3: Ready', '100%', 'complete');
       showPreprocessedResultView();
       resultGarmentIdText.textContent = `Saved locally • ${activeGarmentId.slice(0,8)}`;
@@ -1013,7 +1014,7 @@ document.addEventListener('eco:authenticated', () => {
     renderPanelsList([]); drawPanelsDiagram([]);
     panelsGarmentSubtitle.textContent = `${GARMENT_LABELS[typeKey] || typeKey} • Size ${size}`;
     try {
-      const res = await fetch('http://127.0.0.1:8000/generate-panels', {
+      const res = await fetch(api+'/generate-panels', {
         method: 'POST', headers: {'Content-Type':'application/json'},
         body: JSON.stringify({garment_id: activeGarmentId || null, garment_type: typeKey, size_label: size}),
         signal: AbortSignal.timeout(15000)
@@ -1196,7 +1197,7 @@ document.addEventListener('eco:authenticated', () => {
     const sourceImage=processedCutoutUrl || originalCapturedUrl;
     if (!sourceImage) { mockupShimmer.style.display='none';mockupFallbackNotice.style.display='block';return; }
     try {
-      const response=await fetch('http://127.0.0.1:8000/garments/generate-ai-mockup',{
+      const response=await fetch(api+'/garments/generate-ai-mockup',{
         method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(40000),
         body:JSON.stringify({garment_id:activeGarmentId,image_data:activeGarmentId?undefined:sourceImage,
           garment_type:selectedGarmentType||'t_shirt',size_label:selectedSizeLabel||'M',photo_cuts:photoCuts})
@@ -1206,7 +1207,7 @@ document.addEventListener('eco:authenticated', () => {
       if(requestVersion!==panelsRequestVersion||previewRequest!==photoPreviewRequest)return;
       currentPhotoRegions=data.visible_regions||[];
       renderPanelBreakdown();
-      panelsMockupImg.src=data.mockup_data_url || new URL(data.mockup_url,'http://127.0.0.1:8000').href;
+      panelsMockupImg.src=data.mockup_data_url || new URL(data.mockup_url,api).href;
       mockupShimmer.style.display='none';mockupImageWrap.style.display='block';
       if(data.photo_cuts && Object.keys(data.photo_cuts).length)renderPhotoCutControls(data.photo_cuts);
     }catch(error){
@@ -1241,7 +1242,7 @@ document.addEventListener('eco:authenticated', () => {
       // 3. Request 2-Page PDF from Backend API
       let pdfBlob = null;
       try {
-        const res = await fetch('http://127.0.0.1:8000/garments/export-pdf', {
+        const res = await fetch(api+'/garments/export-pdf', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -1295,7 +1296,7 @@ document.addEventListener('eco:authenticated', () => {
     const carousel = document.querySelector('.projects-carousel');
     carousel.textContent = 'Loading local projects…';
     try {
-      const response = await fetch('http://127.0.0.1:8000/local/garments', {signal:AbortSignal.timeout(10000)});
+      const response = await fetch(api+'/local/garments', {signal:AbortSignal.timeout(10000)});
       if (!response.ok) throw new Error('Database unavailable');
       const projects = await response.json();
       carousel.replaceChildren();
@@ -1313,8 +1314,8 @@ document.addEventListener('eco:authenticated', () => {
         card.addEventListener('click', () => {
           resetCaptureScreen();
           activeGarmentId=project.id; selectedGarmentType=project.garment_type; selectedSizeLabel=project.size_label;
-          originalCapturedUrl=new URL('/local/files/'+project.image_url,'http://127.0.0.1:8000').href;
-          processedCutoutUrl=project.cutout_image_url ? new URL('/local/files/'+project.cutout_image_url,'http://127.0.0.1:8000').href : null;
+          originalCapturedUrl=new URL('/local/files/'+project.image_url,api).href;
+          processedCutoutUrl=project.cutout_image_url ? new URL('/local/files/'+project.cutout_image_url,api).href : null;
           showPanelsScreen();
         });
         carousel.appendChild(card);

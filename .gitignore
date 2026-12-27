@@ -56,6 +56,7 @@ docs/runtime/
 # Private environment variants and local recovery snapshots
 .env.*
 !.env.example
+!.env.ai-v1.example
 docs/recovery/
 *.sqlite3
 *.sqlite3-wal
@@ -76,3 +77,14 @@ docs/screenshots/
 docs/*.docx
 RESUME_LOG.md
 test_edge_shirt.py
+
+# AI V1 model packages and generated artifacts stay local.
+models/
+artifacts/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.joblib
+*.ckpt
+*.bin
