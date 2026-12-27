@@ -106,4 +106,4 @@ Sprint 6 stops here. Stitching-guide/LLM integration is not started.
 
 New modules: `cutting_geometry.py`, `cutting_store.py`, `product_mockup.py`, `app/routers/cutting.py`, `web/cutting-review.js`; scene JSON and generator; cutting geometry/API/PDF/UI tests; this report and evidence. Existing recommendation packer adds an optional alternate order; product-library activation checks require complete mockup mapping; existing PDF engine adds reviewed photo/provenance and measurement-scope handling. Relevant UI and progress/scope files connect the flow.
 
-Development branch: `ai-v1/hybrid-panels`. Review reference: `ai-v1-sprint6-review` (publication recorded in PROGRESS.md). Credentials, model weights, uploads, databases and runtime logs are excluded.
+Development branch: `ai-v1/hybrid-panels`. Implementation commit: `56729e7bcb234557a1aa74d1ff04602fff35876c`; verified remote tag: `ai-v1-sprint6-review`. Credentials, model weights, uploads, databases and runtime logs are excluded.
