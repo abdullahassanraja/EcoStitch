@@ -1,9 +1,9 @@
 # EcoStitch AI V1
 
 - Work only in this AI V1 worktree on `ai-v1/*`. Preserve the original sibling app.
-- Current authorization: updated Sprint 6 catalogue, verified photograph cutting layouts, actual patch extraction, reusable OpenCV product mockups and provenance-aware PDFs. Preserve original app and completed pipeline. Stop before stitching-guide integration.
+- Current authorization: Sprint 7 local Qwen3-1.7B/Ollama stitching guides, reviewed stored English recipes, strict validation, on-request caching/fallback and laptop evaluation. Preserve original app and completed pipeline; no training, paid APIs or later modules.
 - Sprint 0 prepares isolation. Obtain explicit Sprint 0 approval before Sprint 1.
-- Sprint 5 is approved. Sprint 6 is implemented and verified; stop before stitching-guide integration or later modules without new authorization.
+- Sprint 6 is approved. Sprint 7 is explicitly authorized. Stop after Sprint 7 without new authorization.
 - Reuse existing code and tests. Keep changes small, readable and scoped.
 - Keep secrets, databases, uploads, generated files and weights out of Git.
 - AI V1 uses API 8001, web 8081, `.venv/`, `.env` and `data/` inside this worktree.

@@ -1,0 +1,14 @@
+{
+  "model": "qwen3:1.7b",
+  "base_url": "http://127.0.0.1:11434",
+  "think": false,
+  "num_ctx": 2048,
+  "num_predict": 384,
+  "num_thread": 4,
+  "temperature": 0,
+  "timeout_seconds": 90,
+  "minimum_available_mb": 2500,
+  "maximum_prompt_characters": 6000,
+  "keep_alive": 0,
+  "version": 1
+}

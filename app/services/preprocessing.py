@@ -16,12 +16,14 @@ import cv2
 import numpy as np
 from PIL import Image, ImageOps
 import rembg
+from app.services.inference_budget import serialized
 
 logger = logging.getLogger("ecostitch.preprocessing")
 
 _rembg_session = None
 
 
+@serialized
 def get_rembg_session():
     """Returns the cached u2netp session for fast neural network segmentation."""
     global _rembg_session
@@ -127,6 +129,7 @@ def isolate_main_object_and_zoom(cutout_rgba: np.ndarray) -> np.ndarray:
     return cutout_rgba
 
 
+@serialized
 def preprocess_and_clean_garment(image_bytes: bytes) -> Tuple[bytes, bool, Optional[float]]:
     """Complete preprocessing pipeline:
     1. EXIF auto-orientation.
@@ -186,6 +189,7 @@ def preprocess_and_clean_garment(image_bytes: bytes) -> Tuple[bytes, bool, Optio
         return fallback_cutout, False, None
 
 
+@serialized
 def remove_background(image_bytes: bytes) -> bytes:
     """Removes the background from a garment image using rembg (u2net neural network).
 

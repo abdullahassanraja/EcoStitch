@@ -1,0 +1,99 @@
+{
+  "title": "Pocket tote · Pocket",
+  "language": "en",
+  "materials": [
+    "Matching thread"
+  ],
+  "tools": [
+    "Fabric scissors",
+    "Ruler and removable fabric marker",
+    "Pins or clips",
+    "Sewing needle or machine",
+    "Fabric-appropriate pressing equipment"
+  ],
+  "preparation": [
+    "Verify all labelled cut pieces against the locked panel list before sewing.",
+    "Check fabric care, stability, fraying and condition; test the stitch and pressing settings on scrap.",
+    "If washing, pressing or corrections change dimensions, return to measurement and cutting review before sewing."
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "number": 1,
+      "title": "Prepare body panels",
+      "panels": [
+        "P1"
+      ],
+      "instruction": "Place the body pair right sides together; align the sides and bottom."
+    },
+    {
+      "id": "S2",
+      "number": 2,
+      "title": "Join the body",
+      "panels": [
+        "P1"
+      ],
+      "instruction": "Sew the sides and bottom using the listed P1 seam allowance. Leave the top open."
+    },
+    {
+      "id": "S3",
+      "number": 3,
+      "title": "Finish and turn",
+      "panels": [
+        "P1"
+      ],
+      "instruction": "Finish the raw side and bottom seam edges against fraying. Turn the bag right side out."
+    },
+    {
+      "id": "S4",
+      "number": 4,
+      "title": "Finish the top",
+      "panels": [
+        "P1"
+      ],
+      "instruction": "Fold the opening edge twice within its total listed edge allowance; stitch the folded edge."
+    },
+    {
+      "id": "S5",
+      "number": 5,
+      "title": "Prepare flat handles",
+      "panels": [
+        "P2"
+      ],
+      "instruction": "Turn each handle long edge under by its listed allowance and topstitch. Finish the short ends within their allowances."
+    },
+    {
+      "id": "S6",
+      "number": 6,
+      "title": "Attach the handles",
+      "panels": [
+        "P1",
+        "P2"
+      ],
+      "instruction": "Position handle ends symmetrically inside the body opening. Secure every end with reinforced stitching; test only light loads."
+    },
+    {
+      "id": "S7",
+      "number": 7,
+      "title": "Final inspection",
+      "panels": [
+        "P1",
+        "P2"
+      ],
+      "instruction": "Check the opening, seam security, handle attachments and finished dimensions against the catalogue."
+    }
+  ],
+  "fabric_tips": [
+    "Follow the original garment care label and test pressing on scrap first.",
+    "Fabric is uncertain. Check the label, stretch, strength and fraying before using the guide; appearance is not composition verification.",
+    "These unreinforced tote prototypes are for light use. Check handle attachment strength; no load rating has been tested."
+  ],
+  "limitations": [
+    "Approximate size-based estimate; not a physically verified cutting pattern.",
+    "Digital cutting dimensions and mockups do not verify sewn fit, grain, strength or construction.",
+    "Quick/manual measurement limitations remain applicable. Inspect the real garment before cutting or sewing.",
+    "Stored instructions have been reviewed for data consistency, not independently sewn or certified."
+  ],
+  "review_status": "engineering_content_review_no_sewn_sample",
+  "physical_sewing_validated": false
+}

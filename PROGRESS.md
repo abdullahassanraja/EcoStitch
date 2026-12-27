@@ -382,3 +382,37 @@ Final packaging check: Sprint 6 PDF evidence is marked binary in scoped .gitattr
 
 ### Sprint 6 publication and completion
 Published implementation 56729e7bcb234557a1aa74d1ff04602fff35876c to origin/ai-v1/hybrid-panels and tag ai-v1-sprint6-review; both remote SHAs verified. Worktree clean at verification; original sibling clean. All 20/20 Sprint 6 checklist items complete = 100% software/representative browser acceptance. AI app is running on 8001/8081. Full suites: 235 AI + 95 original; final focused checks: 12 + 1 export-race; Node UI: 12. Desktop and 375×667 emulated-mobile evidence saved. No physical sewing, phone-device or measurement-accuracy claim. Stop now; no stitching-guide integration started.
+
+## Sprint 7 — stitching guides (in progress)
+User authorized local Qwen3-1.7B installation; all new large downloads, model files and temporary test data must stay on E: because C: has about 300 MB free. Original Python environment and sibling application remain unchanged.
+
+Checklist: 18/20 = 90%; browser acceptance deferred to user, publication pending.
+- [x] Audit confirmed cutting and catalogue contracts
+- [x] Create stored English recipes for all 10 active families / 12 sizes
+- [x] Lock dimensions, supplies, quantities and assembly sequence
+- [x] Validate structured reviewed-wording selections
+- [x] Require current cutting confirmation and ownership
+- [x] Persist revision-bound guides and validated cache
+- [x] Test unavailable/invalid/timeout/low-memory fallback
+- [x] Pass focused API/cache/invalidation tests (9 / 25.634 s)
+- [x] Verify on-request UI interactions
+- [x] Verify shared heavy-inference exclusion
+- [x] Install official Ollama onto E:
+- [x] Download qwen3:1.7b onto E:
+- [x] Measure actual local inference latency
+- [x] Measure actual local model RAM and unloading
+- [x] Compare stored and actual personalized guide preservation
+- [ ] Verify representative browser workflow
+- [x] Run complete AI regression suite
+- [x] Run original regression suite
+- [x] Finalize report, setup instructions and evidence
+- [ ] Commit, push and verify remote reference
+
+### Sprint 7 verification and local-model result
+Checklist advances to 18/20 = 90%: all implementation, installation, actual latency/RAM/preservation checks, full regressions and report/evidence are complete. Remaining: commit/push/remote verification and browser acceptance. User explicitly chose automated checks and will verify the UI; no screenshots or 100% visual claim.
+
+Official signed Ollama 0.40.26 installed on E:. qwen3:1.7b downloaded into E:\EcoStitch-local\models (digest 8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7). Downloads/temp/logs/raw evaluation are on E:; no Python packages changed. Only the newly installed idle Ollama GUI was closed, leaving local API service; existing user work and original app were preserved.
+
+Actual cold offline CPU diagnostic: 34.140 s, 929 prompt / 164 output tokens, thinking disabled, 4 threads, 2048 context / 384 output cap. Sampled aggregate Ollama/runner peak resident 1473.78 MB; private committed peak 1755.39 MB (63 samples). Seven steps, order, locked dimensions/quantities/layout facts and supplies preserved; model unloaded, /api/ps empty. Diagnostic-only memory-floor override was confined to a separate process; production retains its 2500 MB guard. Live app correctly fell back with about 1216 MB available. Stored guide HTTP 1.124 s; cache hit 0.709 s. Recommend stored default; actual LLM sample is not a sewing/readability study.
+
+Full AI regression: 248 passed / 806.341 s. Original: 95 / 113.375 s, clean sibling. Final focused: 10 / 57.824 s, covering final tip/tool/cache refinements after full run began. Node: 14 / 276.308 ms; JavaScript syntax passed. Evidence and limitations: docs/SPRINT7_REPORT.md, docs/STITCHING_SETUP.md and docs/evidence/sprint7/. No physical sewing validation or later sprint work.

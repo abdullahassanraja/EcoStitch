@@ -8,6 +8,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageOps, UnidentifiedImageError
 from app.services import model01_client
+from app.services.inference_budget import serialized
 
 logger = logging.getLogger(__name__)
 STRATEGIES = ('auto', 'yolo_largest', 'rembg')
@@ -78,6 +79,7 @@ def rembg_session():
     return new_session(name, providers=['CPUExecutionProvider'])
 
 
+@serialized
 def rembg_mask(image):
     from rembg import remove
     return np.asarray(remove(image, session=rembg_session(), only_mask=True, post_process_mask=True)) > 127

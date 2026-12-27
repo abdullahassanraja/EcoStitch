@@ -4,6 +4,7 @@
   let garment=null,product=null,record=null,ticket=0,busy=false,urls=[],confirmed=false;
   const message=text=>el('cutting-status').textContent=text;
   function controls(){
+    window.EcoStitching?.setProject(garment,Boolean(confirmed&&!busy),record?.id||null);
     ['cutting-generate','cutting-alternate','cutting-apply','cutting-confirm','cutting-pdf'].forEach(id=>el(id).disabled=busy);
     el('cutting-apply').disabled=busy||!record;
     el('cutting-confirm').disabled=busy||!record||confirmed;

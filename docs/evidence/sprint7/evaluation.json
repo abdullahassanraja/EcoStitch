@@ -1,0 +1,135 @@
+{
+  "hardware": {
+    "cpu": "Intel Core i5-1235U",
+    "total_visible_ram_mb": 7916.49,
+    "logical_processors": 12
+  },
+  "ollama_version": "0.40.26",
+  "model": {
+    "name": "qwen3:1.7b",
+    "model": "qwen3:1.7b",
+    "modified_at": "2026-12-28T02:10:25.819416+05:00",
+    "size": 1359293444,
+    "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "2.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 2048,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ]
+  },
+  "diagnostic": {
+    "comparison": {
+      "complete_steps": true,
+      "same_order": true,
+      "exact_locked_facts": true,
+      "exact_materials": true,
+      "stored_mean_words_per_step": 21.86,
+      "personalized_mean_words_per_step": 15.43,
+      "readability_note": "Word count is a descriptive proxy, not a human readability study."
+    },
+    "memory": {
+      "samples": 63,
+      "peak_working_set_mb": 1473.78,
+      "peak_private_commit_mb": 1755.39,
+      "baseline_working_set_mb": 49.94,
+      "first_sample": "2026-12-27T21:11:50.1424616Z",
+      "last_sample": "2026-12-27T21:12:23.9813563Z"
+    },
+    "seconds": 34.14,
+    "production_memory_guard_unchanged_mb": 2500,
+    "notes": "One bounded offline diagnostic after regression completion; production guard was not lowered. Sampled aggregate Ollama server/runner working set and private commit, not total system RAM. No physical sewing validation.",
+    "unloaded_models": [],
+    "product": "pocket_tote",
+    "metrics": {
+      "model": "qwen3:1.7b",
+      "actual_llm_inference": true,
+      "memory_before": {
+        "rss_mb": 27.69,
+        "available_mb": 1226.86,
+        "total_mb": 7916.49
+      },
+      "memory_before_model": {
+        "rss_mb": 31.6,
+        "available_mb": 1216.05,
+        "total_mb": 7916.49
+      },
+      "llm_request_sent": true,
+      "total_duration": 33539697200,
+      "load_duration": 9335991900,
+      "eval_count": 164,
+      "eval_duration": 14567169000,
+      "prompt_eval_count": 929,
+      "reason": null,
+      "latency_ms": 34139.27,
+      "unload_requested": true,
+      "memory_after": {
+        "rss_mb": 17.78,
+        "available_mb": 1863.89,
+        "total_mb": 7916.49
+      }
+    },
+    "diagnostic_only_memory_guard_mb": 0
+  },
+  "live_api": {
+    "guard_http_seconds": 1.542,
+    "guard_reason": "insufficient_available_memory",
+    "stored_http_seconds": 1.124,
+    "guard_metrics": {
+      "model": "qwen3:1.7b",
+      "actual_llm_inference": false,
+      "memory_before": {
+        "rss_mb": 203.77,
+        "available_mb": 1202.44,
+        "total_mb": 7916.49
+      },
+      "memory_before_model": {
+        "rss_mb": 205.07,
+        "available_mb": 1216.0,
+        "total_mb": 7916.49
+      },
+      "reason": "insufficient_available_memory",
+      "memory_after": {
+        "rss_mb": 205.07,
+        "available_mb": 1215.98,
+        "total_mb": 7916.49
+      },
+      "latency_ms": 601.9
+    },
+    "cache_hit": true,
+    "cached_stored_http_seconds": 0.709,
+    "stored_server_generation_ms": 238.56
+  },
+  "tests": {
+    "final_focused": {
+      "seconds": 57.824,
+      "passed": 10
+    },
+    "original": {
+      "seconds": 113.375,
+      "passed": 95
+    },
+    "note": "Full AI suite started before final tip, zipper-tool and cache-hardening refinements; final focused run covers those changes.",
+    "full_ai": {
+      "seconds": 806.341,
+      "passed": 248
+    },
+    "node_ui": {
+      "milliseconds": 276.3081,
+      "passed": 14
+    },
+    "browser": "Deferred by user; no Sprint 7 screenshots"
+  }
+}

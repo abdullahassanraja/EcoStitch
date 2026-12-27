@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="workspace-theme.css?v=20261205_01">
   <link rel="stylesheet" href="segmentation-review.css?v=sprint4">
   <link rel="stylesheet" href="panel-review.css?v=pattern5">
-  <link rel="stylesheet" href="recommendations.css?v=sprint6">
+  <link rel="stylesheet" href="recommendations.css?v=sprint7">
 </head>
 <body class="auth-pending">
   <div id="public-site">
@@ -832,6 +832,22 @@
                 <div class="cutting-actions"><button type="button" id="cutting-confirm">Confirm cutting review</button><label>Print paper<select id="cutting-paper"><option>A4</option><option>Letter</option></select></label><button type="button" id="cutting-pdf">Download reviewed cutting PDF</button></div>
                 <p class="ideas-note">Quick mode remains approximate. Verify actual garment dimensions and the 5 cm print square. No hidden fabric, guaranteed fit or sewing instructions are implied.</p>
               </section>
+              <section id="stitching-section" class="stitching-section" hidden aria-label="Personalized stitching guide">
+                <h3>Your stitching guide</h3>
+                <p>Reviewed English instructions using your confirmed product panels. Local AI can tailor reviewed wording; panel quantities and dimensions stay locked.</p>
+                <div class="cutting-actions"><button type="button" id="stitching-stored">Show stored guide</button><button type="button" id="stitching-personalize">Personalize with local Qwen</button></div>
+                <p id="stitching-status" role="status"></p>
+                <details><summary>Local model setup and fallback</summary><p id="stitching-setup"></p></details>
+                <div id="stitching-output" hidden>
+                  <h4 id="stitching-title"></h4>
+                  <div class="stitching-columns"><article><h4>Materials</h4><ul id="stitching-materials"></ul><h4>Tools</h4><ul id="stitching-tools"></ul></article>
+                    <article><h4>Confirmed panel list</h4><ul id="stitching-panels"></ul></article></div>
+                  <h4>Preparation</h4><ul id="stitching-preparation"></ul>
+                  <h4>Sewing steps</h4><ol id="stitching-steps"></ol>
+                  <h4>Fabric tips</h4><ul id="stitching-tips"></ul>
+                  <h4>Before you sew</h4><ul id="stitching-limitations"></ul>
+                </div>
+              </section>
               <details><summary>Panel cutting list</summary><div id="selected-idea-pieces"></div></details>
               <p id="selected-fit-explanation" class="ideas-note"></p>
               <div class="product-export-controls" hidden><label for="product-paper">Print paper</label><select id="product-paper"><option value="A4">A4</option><option value="Letter">Letter</option></select></div>
@@ -966,7 +982,8 @@
   <script src="pattern-view.js?v=pattern5"></script>
   <script src="panel-review.js?v=sprint5"></script>
   <script src="impact.js?v=sprint6"></script>
-  <script src="cutting-review.js?v=sprint6"></script>
+  <script src="cutting-review.js?v=sprint7"></script>
+  <script src="stitching-guide.js?v=sprint7"></script>
   <script src="marketplace.js?v=20261205_seller_orders_02"></script>
 </body>
 </html>

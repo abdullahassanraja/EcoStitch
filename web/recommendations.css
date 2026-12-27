@@ -33,3 +33,11 @@
 #recommendations-screen #source-placement-list { max-height:180px;overflow:auto; }
 @media(max-width:800px) { #recommendations-screen .cutting-results { grid-template-columns:minmax(0,1fr); } }
 @media(max-width:420px) { #recommendations-screen .cutting-form { grid-template-columns:minmax(0,1fr); } }
+#recommendations-screen .stitching-section { margin:24px 0;padding:20px;border:1px solid #829078;border-radius:18px;line-height:1.7; }
+#recommendations-screen .stitching-columns { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px; }
+#recommendations-screen #stitching-steps { padding-left:24px; }
+#recommendations-screen #stitching-steps>li { margin:18px 0;padding-left:5px; }
+#recommendations-screen #stitching-steps p { margin:5px 0; }
+#recommendations-screen :is(#stitching-panels,#stitching-setup,#stitching-status) { overflow-wrap:anywhere; }
+#recommendations-screen #stitching-limitations { font-size:.85rem; }
+@media(max-width:700px) { #recommendations-screen .stitching-columns { grid-template-columns:minmax(0,1fr);gap:4px; } }

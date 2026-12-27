@@ -1,0 +1,921 @@
+{
+  "version": 1,
+  "language": "en",
+  "physical_sewing_validated": false,
+  "recipes": {
+    "tote": {
+      "version": 1,
+      "review_status": "engineering_content_review_no_sewn_sample",
+      "review_checks": [
+        "ordered_complete_assembly",
+        "panel_ids_and_quantities",
+        "edge_allowance_consistency",
+        "no_extra_pattern_measurements"
+      ],
+      "tools": [
+        "Fabric scissors",
+        "Ruler and removable fabric marker",
+        "Pins or clips",
+        "Sewing needle or machine",
+        "Fabric-appropriate pressing equipment"
+      ],
+      "preparation": [
+        "Verify all labelled cut pieces against the locked panel list before sewing.",
+        "Check fabric care, stability, fraying and condition; test the stitch and pressing settings on scrap.",
+        "If washing, pressing or corrections change dimensions, return to measurement and cutting review before sewing."
+      ],
+      "steps": [
+        {
+          "id": "S1",
+          "title": "Prepare body panels",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Place the body pair right sides together; align the sides and bottom.",
+            "beginner": "The right side is the face you want outside. Put those faces together and match the body edges."
+          }
+        },
+        {
+          "id": "S2",
+          "title": "Join the body",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Sew the sides and bottom using the listed P1 seam allowance. Leave the top open.",
+            "beginner": "Pin or clip the body sides and bottom. Sew those edges at the listed allowance; keep the top opening free."
+          }
+        },
+        {
+          "id": "S3",
+          "title": "Finish and turn",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Finish the raw side and bottom seam edges against fraying. Turn the bag right side out.",
+            "beginner": "Secure loose seam edges with a suitable edge stitch. Turn the bag through its open top and gently shape the corners."
+          }
+        },
+        {
+          "id": "S4",
+          "title": "Finish the top",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Fold the opening edge twice within its total listed edge allowance; stitch the folded edge.",
+            "beginner": "Press a narrow fold, then fold again so the raw top edge is hidden. Keep both folds inside the listed total allowance."
+          }
+        },
+        {
+          "id": "S5",
+          "title": "Prepare flat handles",
+          "panels": [
+            "P2"
+          ],
+          "variants": {
+            "standard": "Turn each handle long edge under by its listed allowance and topstitch. Finish the short ends within their allowances.",
+            "beginner": "Use the supplied handle pair as flat straps. Fold each long edge to the wrong side by its allowance and secure the fold; finish the ends too."
+          }
+        },
+        {
+          "id": "S6",
+          "title": "Attach the handles",
+          "panels": [
+            "P1",
+            "P2"
+          ],
+          "variants": {
+            "standard": "Position handle ends symmetrically inside the body opening. Secure every end with reinforced stitching; test only light loads.",
+            "beginner": "Pin the handle ends to the inside rim without twisting the straps. Reinforce the attachments and test their strength gently before use."
+          }
+        },
+        {
+          "id": "S7",
+          "title": "Final inspection",
+          "panels": [
+            "P1",
+            "P2"
+          ],
+          "variants": {
+            "standard": "Check the opening, seam security, handle attachments and finished dimensions against the catalogue.",
+            "beginner": "Look for missed stitches, raw edges and weak attachments. Check the size on the real bag; the digital preview does not verify strength."
+          }
+        }
+      ]
+    },
+    "mini_tote": {
+      "version": 1,
+      "review_status": "engineering_content_review_no_sewn_sample",
+      "review_checks": [
+        "ordered_complete_assembly",
+        "panel_ids_and_quantities",
+        "edge_allowance_consistency",
+        "no_extra_pattern_measurements"
+      ],
+      "tools": [
+        "Fabric scissors",
+        "Ruler and removable fabric marker",
+        "Pins or clips",
+        "Sewing needle or machine",
+        "Fabric-appropriate pressing equipment"
+      ],
+      "preparation": [
+        "Verify all labelled cut pieces against the locked panel list before sewing.",
+        "Check fabric care, stability, fraying and condition; test the stitch and pressing settings on scrap.",
+        "If washing, pressing or corrections change dimensions, return to measurement and cutting review before sewing."
+      ],
+      "steps": [
+        {
+          "id": "S1",
+          "title": "Prepare body panels",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Place the body pair right sides together; align the sides and bottom.",
+            "beginner": "The right side is the face you want outside. Put those faces together and match the body edges."
+          }
+        },
+        {
+          "id": "S2",
+          "title": "Join the body",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Sew the sides and bottom using the listed P1 seam allowance. Leave the top open.",
+            "beginner": "Pin or clip the body sides and bottom. Sew those edges at the listed allowance; keep the top opening free."
+          }
+        },
+        {
+          "id": "S3",
+          "title": "Finish and turn",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Finish the raw side and bottom seam edges against fraying. Turn the bag right side out.",
+            "beginner": "Secure loose seam edges with a suitable edge stitch. Turn the bag through its open top and gently shape the corners."
+          }
+        },
+        {
+          "id": "S4",
+          "title": "Finish the top",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Fold the opening edge twice within its total listed edge allowance; stitch the folded edge.",
+            "beginner": "Press a narrow fold, then fold again so the raw top edge is hidden. Keep both folds inside the listed total allowance."
+          }
+        },
+        {
+          "id": "S5",
+          "title": "Prepare flat handles",
+          "panels": [
+            "P2"
+          ],
+          "variants": {
+            "standard": "Turn each handle long edge under by its listed allowance and topstitch. Finish the short ends within their allowances.",
+            "beginner": "Use the supplied handle pair as flat straps. Fold each long edge to the wrong side by its allowance and secure the fold; finish the ends too."
+          }
+        },
+        {
+          "id": "S6",
+          "title": "Attach the handles",
+          "panels": [
+            "P1",
+            "P2"
+          ],
+          "variants": {
+            "standard": "Position handle ends symmetrically inside the body opening. Secure every end with reinforced stitching; test only light loads.",
+            "beginner": "Pin the handle ends to the inside rim without twisting the straps. Reinforce the attachments and test their strength gently before use."
+          }
+        },
+        {
+          "id": "S7",
+          "title": "Final inspection",
+          "panels": [
+            "P1",
+            "P2"
+          ],
+          "variants": {
+            "standard": "Check the opening, seam security, handle attachments and finished dimensions against the catalogue.",
+            "beginner": "Look for missed stitches, raw edges and weak attachments. Check the size on the real bag; the digital preview does not verify strength."
+          }
+        }
+      ]
+    },
+    "zipper_pouch": {
+      "version": 1,
+      "review_status": "engineering_content_review_no_sewn_sample",
+      "review_checks": [
+        "ordered_complete_assembly",
+        "panel_ids_and_quantities",
+        "edge_allowance_consistency",
+        "no_extra_pattern_measurements"
+      ],
+      "tools": [
+        "Fabric scissors",
+        "Ruler and removable fabric marker",
+        "Pins or clips",
+        "Sewing needle or machine",
+        "Fabric-appropriate pressing equipment",
+        "Zipper foot (if machine sewing)"
+      ],
+      "preparation": [
+        "Verify all labelled cut pieces against the locked panel list before sewing.",
+        "Check fabric care, stability, fraying and condition; test the stitch and pressing settings on scrap.",
+        "If washing, pressing or corrections change dimensions, return to measurement and cutting review before sewing."
+      ],
+      "steps": [
+        {
+          "id": "S1",
+          "title": "Check zipper and body pair",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Identify the top edge on both body panels and check the listed zipper against the opening.",
+            "beginner": "Lay out the body pair and required zipper. Check which edges form the opening before sewing; do not alter the recorded panel sizes."
+          }
+        },
+        {
+          "id": "S2",
+          "title": "Attach first zipper side",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Place one zipper tape right sides together with the first body top edge. Stitch within the listed allowance.",
+            "beginner": "Pin one zipper tape face down along the first body top edge. Keep the teeth clear of the seam; use a zipper foot if machine sewing."
+          }
+        },
+        {
+          "id": "S3",
+          "title": "Attach the second body",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Attach the remaining zipper tape to the second body top edge at the same listed allowance.",
+            "beginner": "Match the other body panel to the free zipper tape, right sides together. Sew it evenly and check that both ends align."
+          }
+        },
+        {
+          "id": "S4",
+          "title": "Test the opening",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Press away from the zipper as the fabric label permits. Test the zipper, then leave it partly open.",
+            "beginner": "Move fabric away from the teeth and test the slider. Leave the zipper partly open so you can turn the pouch later."
+          }
+        },
+        {
+          "id": "S5",
+          "title": "Join the remaining edges",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Place body right sides together and join the sides and bottom at the listed allowance. Avoid sewing through metal zipper parts.",
+            "beginner": "Align the body pair face to face. Pin and sew the side and bottom seams, keeping the zipper opening clear and avoiding hard zipper parts."
+          }
+        },
+        {
+          "id": "S6",
+          "title": "Finish and turn",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Finish raw seams against fraying, turn through the zipper and inspect the opening and corners.",
+            "beginner": "Secure fraying seam edges with a suitable finish. Turn through the open zipper, shape gently and check seams and finished dimensions."
+          }
+        }
+      ]
+    },
+    "cushion_cover": {
+      "version": 1,
+      "review_status": "engineering_content_review_no_sewn_sample",
+      "review_checks": [
+        "ordered_complete_assembly",
+        "panel_ids_and_quantities",
+        "edge_allowance_consistency",
+        "no_extra_pattern_measurements"
+      ],
+      "tools": [
+        "Fabric scissors",
+        "Ruler and removable fabric marker",
+        "Pins or clips",
+        "Sewing needle or machine",
+        "Fabric-appropriate pressing equipment"
+      ],
+      "preparation": [
+        "Verify all labelled cut pieces against the locked panel list before sewing.",
+        "Check fabric care, stability, fraying and condition; test the stitch and pressing settings on scrap.",
+        "If washing, pressing or corrections change dimensions, return to measurement and cutting review before sewing."
+      ],
+      "steps": [
+        {
+          "id": "S1",
+          "title": "Identify the envelope pieces",
+          "panels": [
+            "P1",
+            "P2"
+          ],
+          "variants": {
+            "standard": "Set out the front and the back pair. Mark one opening edge on each back panel.",
+            "beginner": "P1 is the front. The P2 pair forms the overlapping back; identify their opening edges before folding anything."
+          }
+        },
+        {
+          "id": "S2",
+          "title": "Hem back opening edges",
+          "panels": [
+            "P2"
+          ],
+          "variants": {
+            "standard": "Double-fold each back opening edge within its listed total allowance and stitch it flat.",
+            "beginner": "Hide the raw edge with two narrow folds. Keep both folds within the listed allowance and sew along the inner fold."
+          }
+        },
+        {
+          "id": "S3",
+          "title": "Arrange the envelope",
+          "panels": [
+            "P1",
+            "P2"
+          ],
+          "variants": {
+            "standard": "Place the front right side up. Lay the backs right side down, overlap the hemmed edges and align outer raw edges with the front.",
+            "beginner": "Lay P1 face up. Place both P2 pieces face down on it, with their finished opening edges overlapping in the middle. Match the outside edges."
+          }
+        },
+        {
+          "id": "S4",
+          "title": "Join the perimeter",
+          "panels": [
+            "P1",
+            "P2"
+          ],
+          "variants": {
+            "standard": "Pin all layers and sew the outside perimeter at the listed allowance, catching the overlapping back ends.",
+            "beginner": "Clip the outside edges together. Sew around the cover at the stated allowance; make sure the back overlap is secured at both sides."
+          }
+        },
+        {
+          "id": "S5",
+          "title": "Finish and inspect",
+          "panels": [
+            "P1",
+            "P2"
+          ],
+          "variants": {
+            "standard": "Finish raw seams, turn through the envelope and check fit before inserting the intended cushion.",
+            "beginner": "Secure the raw seam edges, turn through the back opening and gently shape the corners. Check the actual insert fit without forcing it."
+          }
+        }
+      ]
+    },
+    "placemat": {
+      "version": 1,
+      "review_status": "engineering_content_review_no_sewn_sample",
+      "review_checks": [
+        "ordered_complete_assembly",
+        "panel_ids_and_quantities",
+        "edge_allowance_consistency",
+        "no_extra_pattern_measurements"
+      ],
+      "tools": [
+        "Fabric scissors",
+        "Ruler and removable fabric marker",
+        "Pins or clips",
+        "Sewing needle or machine",
+        "Fabric-appropriate pressing equipment"
+      ],
+      "preparation": [
+        "Verify all labelled cut pieces against the locked panel list before sewing.",
+        "Check fabric care, stability, fraying and condition; test the stitch and pressing settings on scrap.",
+        "If washing, pressing or corrections change dimensions, return to measurement and cutting review before sewing."
+      ],
+      "steps": [
+        {
+          "id": "S1",
+          "title": "Align the pair",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Place the front/back pair right sides together and match the outer edges.",
+            "beginner": "Put the faces you want visible against each other. Match the panel edges and hold them with pins or clips."
+          }
+        },
+        {
+          "id": "S2",
+          "title": "Mark a turning opening",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Mark an unsewn opening along a straight edge; keep the rest of the seam at the listed allowance.",
+            "beginner": "Choose a straight edge and mark a gap large enough to turn the fabric. This gap stays open while the remaining edges are sewn."
+          }
+        },
+        {
+          "id": "S3",
+          "title": "Sew the perimeter",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Sew at the listed allowance, leaving the marked turning opening unsewn.",
+            "beginner": "Sew around the panel edges at the stated allowance. Stop at the opening marks and secure the thread ends."
+          }
+        },
+        {
+          "id": "S4",
+          "title": "Turn and press",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Trim only excess corner allowance without cutting stitches. Turn through the opening and press as the label permits.",
+            "beginner": "Reduce bulky corner allowance carefully, keeping the seam intact. Turn right side out and gently shape the corners; use suitable pressing heat."
+          }
+        },
+        {
+          "id": "S5",
+          "title": "Close and finish",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Turn the opening allowance inward and close it securely. Check edges and finished dimensions.",
+            "beginner": "Fold the gap edges inward on the seam line and secure them with a closing stitch. Check for loose threads and compare the real size to the listed dimensions."
+          }
+        }
+      ]
+    },
+    "coaster": {
+      "version": 1,
+      "review_status": "engineering_content_review_no_sewn_sample",
+      "review_checks": [
+        "ordered_complete_assembly",
+        "panel_ids_and_quantities",
+        "edge_allowance_consistency",
+        "no_extra_pattern_measurements"
+      ],
+      "tools": [
+        "Fabric scissors",
+        "Ruler and removable fabric marker",
+        "Pins or clips",
+        "Sewing needle or machine",
+        "Fabric-appropriate pressing equipment"
+      ],
+      "preparation": [
+        "Verify all labelled cut pieces against the locked panel list before sewing.",
+        "Check fabric care, stability, fraying and condition; test the stitch and pressing settings on scrap.",
+        "If washing, pressing or corrections change dimensions, return to measurement and cutting review before sewing."
+      ],
+      "steps": [
+        {
+          "id": "S1",
+          "title": "Align the pair",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Place the front/back pair right sides together and match the outer edges.",
+            "beginner": "Put the faces you want visible against each other. Match the panel edges and hold them with pins or clips."
+          }
+        },
+        {
+          "id": "S2",
+          "title": "Mark a turning opening",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Mark an unsewn opening along a straight edge; keep the rest of the seam at the listed allowance.",
+            "beginner": "Choose a straight edge and mark a gap large enough to turn the fabric. This gap stays open while the remaining edges are sewn."
+          }
+        },
+        {
+          "id": "S3",
+          "title": "Sew the perimeter",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Sew at the listed allowance, leaving the marked turning opening unsewn.",
+            "beginner": "Sew around the panel edges at the stated allowance. Stop at the opening marks and secure the thread ends."
+          }
+        },
+        {
+          "id": "S4",
+          "title": "Turn and press",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Trim only excess corner allowance without cutting stitches. Turn through the opening and press as the label permits.",
+            "beginner": "Reduce bulky corner allowance carefully, keeping the seam intact. Turn right side out and gently shape the corners; use suitable pressing heat."
+          }
+        },
+        {
+          "id": "S5",
+          "title": "Close and finish",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Turn the opening allowance inward and close it securely. Check edges and finished dimensions.",
+            "beginner": "Fold the gap edges inward on the seam line and secure them with a closing stitch. Check for loose threads and compare the real size to the listed dimensions."
+          }
+        }
+      ]
+    },
+    "bookmark": {
+      "version": 1,
+      "review_status": "engineering_content_review_no_sewn_sample",
+      "review_checks": [
+        "ordered_complete_assembly",
+        "panel_ids_and_quantities",
+        "edge_allowance_consistency",
+        "no_extra_pattern_measurements"
+      ],
+      "tools": [
+        "Fabric scissors",
+        "Ruler and removable fabric marker",
+        "Pins or clips",
+        "Sewing needle or machine",
+        "Fabric-appropriate pressing equipment"
+      ],
+      "preparation": [
+        "Verify all labelled cut pieces against the locked panel list before sewing.",
+        "Check fabric care, stability, fraying and condition; test the stitch and pressing settings on scrap.",
+        "If washing, pressing or corrections change dimensions, return to measurement and cutting review before sewing."
+      ],
+      "steps": [
+        {
+          "id": "S1",
+          "title": "Align the pair",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Place the front/back pair right sides together and match the outer edges.",
+            "beginner": "Put the faces you want visible against each other. Match the panel edges and hold them with pins or clips."
+          }
+        },
+        {
+          "id": "S2",
+          "title": "Mark a turning opening",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Mark an unsewn opening along a straight edge; keep the rest of the seam at the listed allowance.",
+            "beginner": "Choose a straight edge and mark a gap large enough to turn the fabric. This gap stays open while the remaining edges are sewn."
+          }
+        },
+        {
+          "id": "S3",
+          "title": "Sew the perimeter",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Sew at the listed allowance, leaving the marked turning opening unsewn.",
+            "beginner": "Sew around the panel edges at the stated allowance. Stop at the opening marks and secure the thread ends."
+          }
+        },
+        {
+          "id": "S4",
+          "title": "Turn and press",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Trim only excess corner allowance without cutting stitches. Turn through the opening and press as the label permits.",
+            "beginner": "Reduce bulky corner allowance carefully, keeping the seam intact. Turn right side out and gently shape the corners; use suitable pressing heat."
+          }
+        },
+        {
+          "id": "S5",
+          "title": "Close and finish",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Turn the opening allowance inward and close it securely. Check edges and finished dimensions.",
+            "beginner": "Fold the gap edges inward on the seam line and secure them with a closing stitch. Check for loose threads and compare the real size to the listed dimensions."
+          }
+        }
+      ]
+    },
+    "scarf": {
+      "version": 1,
+      "review_status": "engineering_content_review_no_sewn_sample",
+      "review_checks": [
+        "ordered_complete_assembly",
+        "panel_ids_and_quantities",
+        "edge_allowance_consistency",
+        "no_extra_pattern_measurements"
+      ],
+      "tools": [
+        "Fabric scissors",
+        "Ruler and removable fabric marker",
+        "Pins or clips",
+        "Sewing needle or machine",
+        "Fabric-appropriate pressing equipment"
+      ],
+      "preparation": [
+        "Verify all labelled cut pieces against the locked panel list before sewing.",
+        "Check fabric care, stability, fraying and condition; test the stitch and pressing settings on scrap.",
+        "If washing, pressing or corrections change dimensions, return to measurement and cutting review before sewing."
+      ],
+      "steps": [
+        {
+          "id": "S1",
+          "title": "Prepare the flat panel",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Lay the panel flat, check its grain and confirm the listed double-fold edge allowance.",
+            "beginner": "Smooth the fabric without stretching it. The cut size includes the listed total allowance for finishing each edge."
+          }
+        },
+        {
+          "id": "S2",
+          "title": "Prepare opposite edges",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Double-fold one pair of opposite edges within the total listed allowance; press or pin the folds.",
+            "beginner": "Turn a narrow edge under, then fold again to hide the raw edge. Keep the combined folds inside the allowance; repeat on the opposite side."
+          }
+        },
+        {
+          "id": "S3",
+          "title": "Secure the first hems",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Stitch the prepared folds without stretching the panel.",
+            "beginner": "Sew close to the inner folded edge so it stays closed. Guide the cloth gently instead of pulling it."
+          }
+        },
+        {
+          "id": "S4",
+          "title": "Finish the remaining edges",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Double-fold and stitch the remaining edge pair within their allowances. Keep corners flat.",
+            "beginner": "Repeat the same finishing method on the other two edges. Arrange the corner folds neatly before stitching them down."
+          }
+        },
+        {
+          "id": "S5",
+          "title": "Inspect the finish",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Check the hems, fraying and finished dimensions. Press only as the garment care label permits.",
+            "beginner": "Check that raw edges are covered and stitches are secure. Measure the real piece and use a pressing temperature suitable for the fabric."
+          }
+        }
+      ]
+    },
+    "table_runner": {
+      "version": 1,
+      "review_status": "engineering_content_review_no_sewn_sample",
+      "review_checks": [
+        "ordered_complete_assembly",
+        "panel_ids_and_quantities",
+        "edge_allowance_consistency",
+        "no_extra_pattern_measurements"
+      ],
+      "tools": [
+        "Fabric scissors",
+        "Ruler and removable fabric marker",
+        "Pins or clips",
+        "Sewing needle or machine",
+        "Fabric-appropriate pressing equipment"
+      ],
+      "preparation": [
+        "Verify all labelled cut pieces against the locked panel list before sewing.",
+        "Check fabric care, stability, fraying and condition; test the stitch and pressing settings on scrap.",
+        "If washing, pressing or corrections change dimensions, return to measurement and cutting review before sewing."
+      ],
+      "steps": [
+        {
+          "id": "S1",
+          "title": "Prepare the flat panel",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Lay the panel flat, check its grain and confirm the listed double-fold edge allowance.",
+            "beginner": "Smooth the fabric without stretching it. The cut size includes the listed total allowance for finishing each edge."
+          }
+        },
+        {
+          "id": "S2",
+          "title": "Prepare opposite edges",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Double-fold one pair of opposite edges within the total listed allowance; press or pin the folds.",
+            "beginner": "Turn a narrow edge under, then fold again to hide the raw edge. Keep the combined folds inside the allowance; repeat on the opposite side."
+          }
+        },
+        {
+          "id": "S3",
+          "title": "Secure the first hems",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Stitch the prepared folds without stretching the panel.",
+            "beginner": "Sew close to the inner folded edge so it stays closed. Guide the cloth gently instead of pulling it."
+          }
+        },
+        {
+          "id": "S4",
+          "title": "Finish the remaining edges",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Double-fold and stitch the remaining edge pair within their allowances. Keep corners flat.",
+            "beginner": "Repeat the same finishing method on the other two edges. Arrange the corner folds neatly before stitching them down."
+          }
+        },
+        {
+          "id": "S5",
+          "title": "Inspect the finish",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Check the hems, fraying and finished dimensions. Press only as the garment care label permits.",
+            "beginner": "Check that raw edges are covered and stitches are secure. Measure the real piece and use a pressing temperature suitable for the fabric."
+          }
+        }
+      ]
+    },
+    "patchwork_patch": {
+      "version": 1,
+      "review_status": "engineering_content_review_no_sewn_sample",
+      "review_checks": [
+        "ordered_complete_assembly",
+        "panel_ids_and_quantities",
+        "edge_allowance_consistency",
+        "no_extra_pattern_measurements"
+      ],
+      "tools": [
+        "Fabric scissors",
+        "Ruler and removable fabric marker",
+        "Pins or clips",
+        "Sewing needle or machine",
+        "Fabric-appropriate pressing equipment"
+      ],
+      "preparation": [
+        "Verify all labelled cut pieces against the locked panel list before sewing.",
+        "Check fabric care, stability, fraying and condition; test the stitch and pressing settings on scrap.",
+        "If washing, pressing or corrections change dimensions, return to measurement and cutting review before sewing."
+      ],
+      "steps": [
+        {
+          "id": "S1",
+          "title": "Check the patch",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Confirm the panel ID, cut size and joining allowance before marking.",
+            "beginner": "Lay the patch flat and compare it with the locked panel list. Do not trim it below the recorded cut dimensions."
+          }
+        },
+        {
+          "id": "S2",
+          "title": "Mark joining references",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Mark the seam reference within the listed allowance on the wrong side.",
+            "beginner": "Use a removable fabric marker to show where a future joining seam belongs. Leave the full allowance available."
+          }
+        },
+        {
+          "id": "S3",
+          "title": "Preserve the edges",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Keep the joining allowances available. Control fraying within the allowance without reducing the panel size.",
+            "beginner": "If the edges fray, secure them with a suitable edge finish inside the allowance. Do not consume fabric needed for joining."
+          }
+        },
+        {
+          "id": "S4",
+          "title": "Label for later assembly",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Store the patch flat with its panel ID and dimensions. Join only after the receiving layout is reviewed.",
+            "beginner": "Keep the prepared patch labelled and flat. It is a patchwork component; a separate verified layout is needed before attaching it to another item."
+          }
+        }
+      ]
+    }
+  },
+  "tips": {
+    "care": {
+      "text": "Follow the original garment care label and test pressing on scrap first.",
+      "fabrics": [
+        "all"
+      ]
+    },
+    "denim_bulk": {
+      "text": "Denim seams can be bulky. Use equipment suitable for the weight and test layered seams on scrap; do not force the machine.",
+      "fabrics": [
+        "denim"
+      ]
+    },
+    "cotton_stability": {
+      "text": "Cotton appearance does not prove a stable weave. Check stretch and shrinkage; remeasure if preparation changes the fabric.",
+      "fabrics": [
+        "cotton",
+        "cotton_mixed"
+      ]
+    },
+    "synthetic_heat": {
+      "text": "Polyester may be heat-sensitive. Test a suitable pressing setting on scrap and avoid heat damage.",
+      "fabrics": [
+        "polyester"
+      ]
+    },
+    "delicate_edges": {
+      "text": "Silk and viscose can slip or fray. Handle gently, use suitable pins or clips, and test seam finishing on scrap.",
+      "fabrics": [
+        "silk",
+        "viscose"
+      ]
+    },
+    "wool_care": {
+      "text": "Wool can shrink or felt. Follow the care label and test pressing without distorting the cloth.",
+      "fabrics": [
+        "wool"
+      ]
+    },
+    "unknown": {
+      "text": "Fabric is uncertain. Check the label, stretch, strength and fraying before using the guide; appearance is not composition verification.",
+      "fabrics": [
+        "unknown"
+      ]
+    },
+    "light_load": {
+      "text": "These unreinforced tote prototypes are for light use. Check handle attachment strength; no load rating has been tested.",
+      "fabrics": [
+        "all"
+      ],
+      "families": [
+        "tote",
+        "mini_tote"
+      ]
+    },
+    "decorative": {
+      "text": "This decorative textile has no tested heat-protection or absorbency rating.",
+      "fabrics": [
+        "all"
+      ],
+      "families": [
+        "coaster",
+        "placemat"
+      ]
+    }
+  },
+  "limitations": [
+    "Digital cutting dimensions and mockups do not verify sewn fit, grain, strength or construction.",
+    "Quick/manual measurement limitations remain applicable. Inspect the real garment before cutting or sewing.",
+    "Stored instructions have been reviewed for data consistency, not independently sewn or certified."
+  ]
+}

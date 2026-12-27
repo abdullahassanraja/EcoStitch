@@ -7,6 +7,7 @@ from pathlib import Path
 from queue import Empty, Queue
 import subprocess
 from threading import Lock, Thread
+from app.services.inference_budget import HEAVY_LOCK,WORKERS
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG_DIR = ROOT / 'config/model01'
@@ -30,6 +31,7 @@ class Model01Client:
         self.lock = Lock()
         self.responses = Queue()
         self.log = None
+        WORKERS.add(self)
 
     def close(self):
         if self.process is not None:
@@ -70,7 +72,7 @@ class Model01Client:
         Thread(target=read_responses, daemon=True).start()
 
     def predict(self, image, strategy='auto'):
-        with self.lock:
+        with HEAVY_LOCK,self.lock:
             if self.process is None or self.process.poll() is not None:
                 self.close(); self.start()
             try:

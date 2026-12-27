@@ -9,7 +9,7 @@ import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
-from app.routers import garments, local_data, auth, marketplace, try_on, segmentation, measurements, damage, fabric, panels, cutting
+from app.routers import garments, local_data, auth, marketplace, try_on, segmentation, measurements, damage, fabric, panels, cutting, stitching
 from app.services import local_store
 
 # Configure logging
@@ -33,6 +33,7 @@ app = FastAPI(
 # Include API Routers
 app.include_router(auth.router)
 app.include_router(cutting.router)
+app.include_router(stitching.router)
 app.include_router(marketplace.router)
 app.include_router(try_on.router)
 app.include_router(local_data.router)
@@ -80,7 +81,7 @@ async def authentication_boundary(request, call_next):
             return JSONResponse({'detail':'Garment not found'},status_code=404)
         downstream = request.url.path in ('/generate-panels','/generate-ai-mockup','/export-pdf') or any(
             part in request.url.path for part in ('/generate-panels','/generate-ai-mockup','/export-pdf',
-                '/recommendations','/selection','/product-blueprint','/product-pattern.pdf','/cutting-review','/cutting-pattern.pdf'))
+                '/recommendations','/selection','/product-blueprint','/product-pattern.pdf','/cutting-review','/cutting-pattern.pdf','/stitching-guide'))
         downstream = downstream or (request.method == 'PUT' and request.url.path.endswith('/completion'))
         if downstream and request.method != 'OPTIONS':
             if not identifier:
@@ -94,7 +95,7 @@ async def authentication_boundary(request, call_next):
                 require_damage(identifier)
                 from app.services.fabric_store import require_confirmation as require_fabric
                 require_fabric(identifier)
-                if any(part in request.url.path for part in ('/recommendations','/selection','/product-blueprint','/product-pattern.pdf','/export-pdf','/completion','/cutting-review','/cutting-pattern.pdf')):
+                if any(part in request.url.path for part in ('/recommendations','/selection','/product-blueprint','/product-pattern.pdf','/export-pdf','/completion','/cutting-review','/cutting-pattern.pdf','/stitching-guide')):
                     from app.services.panel_store import require_confirmation as require_panels
                     require_panels(identifier)
             except ValueError as exc:
