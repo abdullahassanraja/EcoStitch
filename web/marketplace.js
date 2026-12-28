@@ -37,8 +37,8 @@ document.addEventListener('eco:authenticated',()=>{
     finally{if(current===serial)loading=false;}
   }
   function show(){document.dispatchEvent(new Event('eco:marketplace-open'));document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active-screen'));screen.classList.add('active-screen');screen.querySelector('.screen-content').scrollTop=0;page=1;load();}
-  byId('btn-open-marketplace').onclick=show;document.querySelector('[data-tab="gallery"]').addEventListener('click',show);
-  byId('market-back').onclick=()=>{++serial;screen.classList.remove('active-screen');document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active',el.dataset.tab==='home'));document.dispatchEvent(new Event('eco:marketplace-close'));};
+  byId('btn-open-marketplace').onclick=show;
+  byId('market-back').onclick=()=>{++serial;screen.classList.remove('active-screen');document.dispatchEvent(new Event('eco:marketplace-close'));};
   byId('market-browse-tab').onclick=()=>{mine=false;seller=null;page=1;load();};byId('market-mine-tab').onclick=()=>{mine=true;seller=null;page=1;load();};
   byId('market-search-form').onsubmit=event=>{event.preventDefault();page=1;load();};
   for(const name of ['market-category','market-sort','market-status'])byId(name).onchange=()=>{page=1;load();};

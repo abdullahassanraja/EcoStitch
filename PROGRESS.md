@@ -419,3 +419,9 @@ Full AI regression: 248 passed / 806.341 s. Original: 95 / 113.375 s, clean sibl
 
 ### Sprint 7 publication
 Implementation ad06cf10b6b241beb1f14517e0072cc335da6203 published and verified on origin/ai-v1/hybrid-panels and tag ai-v1-sprint7-review. Sprint 7 software and automated/evaluated acceptance complete; 19/20 = 95%, with user desktop/mobile verification deliberately outstanding. AI API release startup and new route verified; original API and both frontends return HTTP 200. No subsequent sprint started. Final report: docs/SPRINT7_REPORT.md.
+
+## Dashboard and Green Meter redesign
+
+Replaced the floating navigation with a desktop sidebar and mobile menu. The dashboard shows three saved-project and impact figures, real garment thumbnails, readable statuses and direct project actions. Green Meter shows stored contribution totals, dates and weight provenance. Completion and impact calculations remain in the existing API.
+
+Verified in Edge on the signed-in workspace: dashboard thumbnails and totals, My Projects, continuing a saved garment into mask review, Green Meter history and theme switching. Captured desktop before and after views locally. The before image shows the lower dashboard. The requested exact-width matrix is pending because the shared browser switched to another active tab during viewport setup. Local regression results: 24 JavaScript and 8 Python tests passed. The sidebar discovers the locally integrated Sprint 10 try-on entry when present in the checkout.

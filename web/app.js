@@ -20,7 +20,10 @@ document.addEventListener('eco:authenticated', () => {
   const btnBackToHome = document.getElementById('btn-back-to-home');
   const ctrlToggleScreen = document.getElementById('ctrl-toggle-screen');
   const ctrlSampleDemo = document.getElementById('ctrl-sample-demo');
-  const navItems = document.querySelectorAll('.nav-item');
+  const workspaceNavigation = document.getElementById('workspace-navigation');
+  const workspaceMenu = document.getElementById('workspace-menu');
+  let showAllProjects = false;
+  let projectLoadVersion = 0;
 
   // Size Selector Screen Elements
   const btnSizeSelectorBack = document.getElementById('btn-size-selector-back');
@@ -136,7 +139,20 @@ document.addEventListener('eco:authenticated', () => {
     });
   }
 
-  function showHomeScreen() {
+  function selectWorkspacePage(page) {
+    for (const button of workspaceNavigation.querySelectorAll('button')) {
+      if (button.dataset.tab === page) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    }
+  }
+
+  function showHomeScreen(allProjects = false) {
+    showAllProjects = allProjects === true;
+    selectWorkspacePage(showAllProjects ? 'projects' : 'home');
+    document.getElementById('dashboard-title').textContent = showAllProjects ? 'My Projects' : 'Dashboard';
+    document.getElementById('dashboard-stats').hidden = showAllProjects;
+    document.getElementById('recent-projects-heading').hidden = showAllProjects;
+    homeScreen.querySelector('.screen-content').scrollTop = 0;
     stopCameraStream();
     hideAllScreens();
     if (homeScreen) homeScreen.classList.add('active-screen');
@@ -236,12 +252,42 @@ document.addEventListener('eco:authenticated', () => {
     });
   }
 
-  // Bottom Navigation Bar tabs
-  navItems.forEach(item => {
-    item.addEventListener('click', () => {
-      navItems.forEach(nav => {nav.classList.remove('active');nav.removeAttribute('aria-current');});
-      item.classList.add('active');item.setAttribute('aria-current','page');
-    });
+  function setWorkspaceMenu(open) {
+    workspaceMenu.setAttribute('aria-expanded', String(open));
+    workspaceNavigation.classList.toggle('is-open', open);
+  }
+  workspaceMenu.addEventListener('click', () => setWorkspaceMenu(workspaceMenu.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && workspaceMenu.getAttribute('aria-expanded') === 'true') {
+      setWorkspaceMenu(false);
+      workspaceMenu.focus();
+    }
+  });
+  workspaceNavigation.addEventListener('click', event => {
+    const button = event.target.closest('[data-tab]');
+    if (!button) return;
+    setWorkspaceMenu(false);
+    switch (button.dataset.tab) {
+      case 'home': showHomeScreen(); break;
+      case 'projects': showHomeScreen(true); break;
+      case 'try-on': document.getElementById('btn-open-tryon')?.click(); break;
+      case 'green':
+        stopCameraStream();
+        hideAllScreens();
+        selectWorkspacePage('green');
+        document.getElementById('green-screen').classList.add('active-screen');
+        document.dispatchEvent(new Event('eco:green-open'));
+        break;
+    }
+  });
+  document.getElementById('workspace-logo').addEventListener('click', event => {
+    event.preventDefault();
+    setWorkspaceMenu(false);
+    showHomeScreen();
+  });
+  document.getElementById('view-all-projects').addEventListener('click', event => {
+    event.preventDefault();
+    showHomeScreen(true);
   });
 
   // =========================================================================
@@ -1268,44 +1314,73 @@ document.addEventListener('eco:authenticated', () => {
       exportTailoringPdf();
     });
   }
-  async function loadLocalProjects() {
-    const carousel = document.querySelector('.projects-carousel');
-    carousel.textContent = 'Loading local projects…';
+  async function openSavedProject(project) {
+    resetCaptureScreen();
+    activeGarmentId = project.id;
+    selectedGarmentType = project.garment_type;
+    selectedSizeLabel = project.size_label;
+    originalCapturedUrl = new URL('/local/files/' + project.image_url, api).href;
+    processedCutoutUrl = project.cutout_image_url ? new URL('/local/files/' + project.cutout_image_url, api).href : null;
+    showCaptureScreen();
+    showPreprocessedResultView();
     try {
-      const response = await fetch(api+'/local/garments', {signal:AbortSignal.timeout(10000)});
-      if (!response.ok) throw new Error('Database unavailable');
-      const projects = await response.json();
-      carousel.replaceChildren();
-      const stats = homeScreen.querySelectorAll('.stat-num');
-      stats[0].textContent = projects.length;
-      stats[1].textContent = projects.filter(p => p.computed_panels?.length).length;
-      stats[2].textContent = new Set(projects.map(p => p.garment_type)).size;
-      if (!projects.length) carousel.textContent = 'Your saved garments will appear here.';
-      for (const project of projects) {
-        const card = document.createElement('button'); card.type='button'; card.className='project-card';
-        const name = document.createElement('strong'); name.textContent = `${GARMENT_LABELS[project.garment_type] || project.garment_type} • ${project.size_label}`;
-        const status = document.createElement('span'); status.textContent = project.status.replaceAll('_',' ');
-        const date = document.createElement('small'); date.textContent = new Date(project.updated_at).toLocaleDateString();
-        card.append(name,status,date);
-        card.addEventListener('click', async () => {
-          resetCaptureScreen();
-          activeGarmentId=project.id; selectedGarmentType=project.garment_type; selectedSizeLabel=project.size_label;
-          originalCapturedUrl=new URL('/local/files/'+project.image_url,api).href;
-          processedCutoutUrl=project.cutout_image_url ? new URL('/local/files/'+project.cutout_image_url,api).href : null;
-          showCaptureScreen();
-          showPreprocessedResultView();
-          try { await window.EcoSegmentation.open(project.id); }
-          catch (error) { resultGarmentIdText.textContent=error.message; }
-        });
-        carousel.appendChild(card);
-      }
+      await window.EcoSegmentation.open(project.id);
     } catch (error) {
-      carousel.textContent='Local database unavailable. Start the backend, then press Refresh.';
+      resultGarmentIdText.textContent = error.message;
     }
   }
-  const refreshProjects = document.querySelector('.recent-projects-section .text-link-btn');
-  refreshProjects.textContent='Refresh';
-  refreshProjects.addEventListener('click',loadLocalProjects);
+
+  function projectRow(project) {
+    const row = document.createElement('li');
+    const thumbnail = document.createElement('div');
+    thumbnail.className = 'workspace-thumbnail';
+    if (project.image_url) {
+      const image = document.createElement('img');
+      image.alt = '';
+      image.loading = 'lazy';
+      image.src = new URL('/local/files/' + project.image_url, api).href;
+      image.addEventListener('error', () => image.remove(), { once: true });
+      thumbnail.append(image);
+    }
+    const info = document.createElement('div');
+    const name = document.createElement('strong');
+    const garment = GARMENT_LABELS[project.garment_type] || project.garment_type || 'Garment';
+    name.textContent = project.size_label ? garment + ' · ' + project.size_label : garment;
+    const status = document.createElement('small');
+    const complete = project.status === 'upcycled';
+    status.textContent = complete ? 'Completed' : project.status === 'uploaded' ? 'Saved' : 'In progress';
+    info.append(name, status);
+    const action = document.createElement('button');
+    action.type = 'button';
+    action.textContent = complete ? 'View' : 'Continue';
+    action.setAttribute('aria-label', action.textContent + ' ' + name.textContent);
+    action.addEventListener('click', () => openSavedProject(project));
+    row.append(thumbnail, info, action);
+    return row;
+  }
+
+  async function loadLocalProjects() {
+    const version = ++projectLoadVersion;
+    const list = document.getElementById('dashboard-projects');
+    const message = document.getElementById('dashboard-project-message');
+    if (!list.children.length) message.textContent = 'Loading projects…';
+    try {
+      const response = await fetch(api + '/local/garments', { signal: AbortSignal.timeout(10000) });
+      if (!response.ok) throw new Error('Could not load projects.');
+      const projects = await response.json();
+      if (version !== projectLoadVersion) return;
+      document.getElementById('dashboard-saved').textContent = projects.length.toLocaleString();
+      message.textContent = projects.length ? '' : 'No saved projects yet.';
+      list.replaceChildren(...(showAllProjects ? projects : projects.slice(0, 4)).map(projectRow));
+    } catch {
+      if (version !== projectLoadVersion) return;
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.textContent = 'Retry';
+      retry.addEventListener('click', loadLocalProjects);
+      message.replaceChildren('Could not load projects. ', retry);
+    }
+  }
   loadLocalProjects();
 
   document.getElementById('btn-find-products').addEventListener('click',()=>{
@@ -1320,6 +1395,6 @@ document.addEventListener('eco:authenticated', () => {
     if(result){processedCutoutUrl=new URL(result.cutout_url,api).href;cutoutDisplayImg.src=processedCutoutUrl;}
   });
   document.addEventListener('eco:marketplace-close',showHomeScreen);
-  document.addEventListener('eco:marketplace-open',stopCameraStream);
+  document.addEventListener('eco:marketplace-open', () => { stopCameraStream(); selectWorkspacePage('gallery'); });
 
 });

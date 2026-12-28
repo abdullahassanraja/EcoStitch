@@ -5,7 +5,6 @@ document.addEventListener('eco:authenticated', () => {
   const number = value => Number(value).toLocaleString(undefined,{maximumFractionDigits:2});
   let summary = null, activeId = null, ideas = null, selected = null, requestVersion = 0;
   const screen = byId('recommendations-screen');
-  const greenDialog = byId('green-dialog');
   const completeDialog = byId('completion-dialog');
 
   async function request(path, method='GET', body) {
@@ -17,49 +16,52 @@ document.addEventListener('eco:authenticated', () => {
   }
 
   async function refreshGreen() {
-    const card=byId('hero-impact-card');
+  let greenRequest = 0;
+
+    const requestId = ++greenRequest;
+    const message = byId('green-message');
     try {
-      summary=await request('/local/green-meter');
-      const empty=summary.total_kg.toFixed(2)==='0.00';
-      card.classList.toggle('green-meter-empty',empty);
-      card.querySelector('.hero-stat-number').textContent=empty?'Start greener.':`${summary.total_kg.toFixed(2)} kg`;
-      card.querySelector('.impact-pill-badge span').textContent=empty?'Your first chapter':summary.estimated_events?'Estimated impact':'Completed upcycles';
-      card.querySelector('.hero-stat-subtitle').textContent=!empty&&summary.completed_upcycles
-        ? `${summary.completed_upcycles} completed upcycle${summary.completed_upcycles===1?'':'s'}. Clothing waste diverted, based on ${summary.estimated_events?'estimated and reported':'reported'} garment weights.`
-        : 'Help make the world greener. Give one garment a second life and watch your contribution grow.';
+      const data = await request('/local/green-meter');
+      if (requestId !== greenRequest) return summary;
+      summary = data;
+      const weight = number(data.total_kg) + ' kg';
+      byId('dashboard-completed').textContent = number(data.completed_upcycles);
+      byId('dashboard-waste').textContent = weight;
+      byId('green-completed').textContent = number(data.completed_upcycles);
+      byId('green-waste').textContent = weight;
+      byId('green-estimated').textContent = number(data.estimated_events);
+      const rows = data.events.map(event => {
+        const row = document.createElement('li');
+        const info = document.createElement('div');
+        const name = document.createElement('strong');
+        name.textContent = event.product_name;
+        const date = document.createElement('small');
+        date.textContent = new Date(event.created_at).toLocaleDateString();
+        info.append(name, date);
+        const contribution = document.createElement('div');
+        const amount = document.createElement('strong');
+        amount.textContent = number(event.weight_kg) + ' kg';
+        const basis = document.createElement('small');
+        basis.textContent = event.weight_basis === 'seeded_estimate' ? 'Estimated' : 'Reported';
+        contribution.append(amount, basis);
+        row.append(info, contribution);
+        return row;
+      });
+      byId('green-history').replaceChildren(...rows);
+      message.textContent = rows.length ? '' : 'No completed upcycles yet.';
       return summary;
     } catch (error) {
-      card.classList.remove('green-meter-empty');
-      card.querySelector('.hero-stat-number').textContent='— kg';
-      card.querySelector('.hero-stat-subtitle').textContent='Green Meter unavailable. Open this card to retry.';
+      if (requestId !== greenRequest) return summary;
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.textContent = 'Retry';
+      retry.addEventListener('click', () => refreshGreen().catch(() => {}));
+      message.replaceChildren('Could not load Green Meter. ', retry);
       throw error;
     }
   }
 
-  async function openGreen() {
-    const content=byId('green-dialog-content');content.textContent='Loading your contributions…';
-    if(!greenDialog.open)greenDialog.showModal();
-    try {
-      const data=await refreshGreen();content.replaceChildren();
-      const total=document.createElement('div');total.className='green-total';
-      const mass=document.createElement('strong');mass.textContent=`${data.total_kg.toFixed(2)} kg`;
-      const count=document.createElement('span');count.textContent=`Clothing waste diverted • ${data.completed_upcycles} completed upcycles`;
-      total.append(mass,count);content.append(total);
-      const method=document.createElement('p');method.textContent='Only completed upcycles count. Default garment weights are project estimates; enter your own weighed value when completing a project.';content.append(method);
-      if(!data.events.length){const empty=document.createElement('p');empty.textContent='Your greener chapter starts with one garment. Complete your first upcycle to see your contribution here.';content.append(empty);}
-      for(const event of data.events){
-        const row=document.createElement('div');row.className='green-event';
-        const info=document.createElement('div');const title=document.createElement('strong');title.textContent=event.product_name;
-        const detail=document.createElement('small');detail.textContent=`${number(event.weight_kg)} kg • ${event.weight_basis==='seeded_estimate'?'Default estimate':'Reported weight'} • ${new Date(event.created_at).toLocaleDateString()}`;
-        info.append(title,document.createElement('br'),detail);
-        const undo=document.createElement('button');undo.type='button';undo.textContent='Undo';
-        undo.addEventListener('click',async()=>{undo.disabled=true;try{await request(`/local/garments/${event.garment_id}/completion`,'DELETE');document.dispatchEvent(new Event('eco:impact-changed'));await openGreen();if(activeId===event.garment_id)await loadIdeas();}catch(error){undo.disabled=false;detail.textContent=error.message;}});
-        row.append(info,undo);content.append(row);
-      }
-    } catch(error){content.textContent=error.message;}
-  }
-  byId('hero-impact-card').addEventListener('click',openGreen);
-  byId('hero-impact-card').addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openGreen();}});
+  document.addEventListener('eco:green-open', () => refreshGreen().catch(() => {}));
   document.querySelectorAll('[data-close-dialog]').forEach(button=>button.addEventListener('click',()=>byId(button.dataset.closeDialog).close()));
 
   function productIcon(product){
@@ -132,7 +134,7 @@ document.addEventListener('eco:authenticated', () => {
     product.pieces.forEach(piece=>{const row=document.createElement('div');row.className='idea-piece';const title=document.createElement('strong');title.textContent=`${piece.name} × ${piece.quantity}`;const dims=document.createElement('span');dims.textContent=`${piece.width_cm} × ${piece.height_cm} cm (cut)`;row.append(title,dims);pieces.append(row);});
     byId('selected-idea-extras').textContent='Difficulty: '+product.difficulty+'. Tools: needle or sewing machine, scissors and ruler. Supplies: '+(product.additional_supplies||product.extras).join(', ')+'. '+product.fabric_requirements.construction;
     byId('btn-complete-upcycle').disabled=ideas.completed;
-    byId('idea-completion-status').textContent=ideas.completed?'Completed and recorded in your Green Meter. You can undo this from the meter.':'Mark complete only after you finish making the product.';
+    byId('idea-completion-status').textContent=ideas.completed?'Completed and recorded in Green Meter.':'Mark complete only after you finish making the product.';
   }
 
   async function loadIdeas(initial=false){
