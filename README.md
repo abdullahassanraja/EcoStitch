@@ -3,6 +3,16 @@
 Give an old garment a second life. EcoStitch combines a responsive web workspace,
 a local FastAPI backend and Flutter application source for garment upcycling.
 
+## EcoStitch AI V1 screenshots
+
+| Dashboard | Garment and mask review |
+| --- | --- |
+| ![Signed-in dashboard with recent projects](docs/evidence/appendix-d/D.02-signed-in-dashboard.png) | ![Maroon maxi dress with its segmentation mask](docs/evidence/appendix-d/D.04-garment-category-and-mask-review.png) |
+| **Tote preview and cutting layout** | **Marketplace** |
+| ![Tote panels and their placements on the maxi dress](docs/evidence/appendix-d/D.14-selected-product-panels-and-placement-map.png) | ![Marketplace with published upcycled listings](docs/evidence/appendix-d/EcoStitch-Marketplace.png) |
+
+[Browse the full Appendix D screenshot set](docs/evidence/appendix-d).
+
 ## Current features
 
 - Sustainability landing page with linked UNEP textile-waste estimates.
