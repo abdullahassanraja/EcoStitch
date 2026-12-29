@@ -21,6 +21,15 @@ def fixture():
 
 
 class CuttingGeometryTests(unittest.TestCase):
+    def test_panel_map_uses_saved_geometry_and_keeps_damage_white(self):
+        layout=[dict(id='V1',source_id='V1',name='Body',width_cm=100,height_cm=100,
+            outline=[[0,0],[1,0],[1,1],[0,1]],holes=[[[.6,.6],[.9,.6],[.9,.9],[.6,.9]]],
+            placements=[dict(piece_id='1:1',x_cm=10,y_cm=10,width_cm=20,height_cm=20)])]
+        diagram=geo.panel_map(layout)
+        self.assertEqual(diagram.getpixel((145,125)),(204,255,0))
+        self.assertEqual(diagram.getpixel((310,290)),(255,255,255))
+        self.assertEqual(diagram.tobytes(),geo.panel_map(layout).tobytes())
+
     def test_every_active_product_extracts_complete_real_patches_and_renders(self):
         photo,mask,panel,stocks=fixture();allowed={tuple(c) for c in np.asarray(photo)[mask]}
         for product in CATALOGUE:
@@ -33,10 +42,12 @@ class CuttingGeometryTests(unittest.TestCase):
                     self.assertEqual(len(p['photo_quad']),4)
                     self.assertGreaterEqual(min(x for x,y in p['photo_quad']),25)
                 mockup,masks,mapping=product_mockup.render(product['id'],patches)
-                self.assertEqual(mockup.size,(900,900));np.testing.assert_array_equal(np.asarray(mockup)[0,0],[255,255,255])
+                self.assertEqual(mockup.size,tuple(product_mockup.SCENES[product['id']]['canvas']))
+                np.testing.assert_array_equal(np.asarray(mockup)[0,0],[255,255,255])
                 self.assertFalse(np.all(np.asarray(mockup)==[255,0,255],axis=-1).any())
                 self.assertEqual({m['patch_id'] for m in mapping},set(patches))
-                self.assertTrue(masks);self.assertEqual(overlay.size,photo.size)
+                self.assertTrue(masks);self.assertNotEqual(overlay.size,photo.size)
+                self.assertEqual(overlay.tobytes(),geo.panel_map(layout).tobytes())
                 self.assertEqual(geo.patch_sheet(patches,product).width,1000)
     def test_damage_overlap_missing_and_duplicate_panels_rejected(self):
         _,_,panel,stocks=fixture();product=next(p for p in CATALOGUE if p['id']=='small_pouch')

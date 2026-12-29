@@ -50,9 +50,11 @@ body.signed-in #app-phone-frame { flex-direction: row; }
 
 body.signed-in :is(#home-screen, #green-screen) .workspace-page.screen-content.scrollable {
   width: 100%;
-  max-width: 1500px;
+  max-width: none;
+  box-sizing: border-box;
   margin: 0 auto;
   padding: 28px clamp(20px, 3vw, 52px);
+  padding-inline: max(clamp(20px, 3vw, 52px), calc((100% - 1400px) / 2));
   scrollbar-width: thin;
 }
 .workspace-page-heading, .workspace-section-heading {
@@ -72,7 +74,7 @@ body.signed-in :is(#home-screen, #green-screen) .workspace-page.screen-content.s
   border: 0;
   border-radius: 8px;
   background: var(--electric-lime);
-  color: var(--onyx-black);
+  color: var(--on-lime);
   font: 700 14px var(--font-main);
   cursor: pointer;
 }
@@ -156,3 +158,7 @@ body.signed-in :is(#home-screen, #green-screen) .workspace-page.screen-content.s
   .workspace-projects, .workspace-history { grid-template-columns: minmax(0, 1fr); }
   .workspace-projects li, .workspace-history li { padding: 8px 10px; }
 }
+
+#account-dialog form > .workspace-primary { margin-top: 12px; }
+#account-dialog [role="status"]:empty { display: none; }
+#account-dialog h3 { border-color: var(--surface-border); margin-top: 18px; padding-top: 16px; }

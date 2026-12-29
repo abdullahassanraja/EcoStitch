@@ -1,6 +1,6 @@
 # EcoStitch Virtual Try-On — scope and implementation plan
 
-Status: Phase 1 implementation started. Live model inference is not deployed.
+Status: Sprint 10 adds optional hosted inference through the official FASHN Space, explicitly requested by the user. Real tops inference passed before integration; free GPU quota subsequently blocked additional category validation. See `SPRINT10_REPORT.md` and `SPRINT10_SETUP.md`. The original owned-worker proposal below remains historical planning, not a deployment claim.
 
 ## Goal
 Let a signed-in user choose a 2D avatar or upload a person photograph, select a finished product, and generate an image of that person wearing or carrying it. No model training is required for the initial release.

@@ -20,5 +20,9 @@ def run(function,*args):
 def state(garment_id:str):return run(stitching_store.state,garment_id)
 
 
+@router.get('/stored')
+def stored(garment_id:str):return run(stitching_store.stored,garment_id)
+
+
 @router.post('')
 def generate(garment_id:str,payload:Generate):return run(stitching_store.generate,garment_id,payload.personalize)

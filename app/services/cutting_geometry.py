@@ -64,8 +64,7 @@ def validate(layout,product,stocks):
 
 
 def extract(photo,usable,stocks,layout):
-    rgb=np.asarray(photo.convert('RGB'));patches={};details=[];overlay=photo.convert('RGBA')
-    tint=Image.new('RGBA',photo.size);draw=ImageDraw.Draw(tint)
+    rgb=np.asarray(photo.convert('RGB'));patches={};details=[]
     for row in layout:
         stock=stocks[row['id']];inverse=np.linalg.inv(stock['plane'])
         for p in row['placements']:
@@ -82,10 +81,60 @@ def extract(photo,usable,stocks,layout):
             if p['rotated']:patch=patch.transpose(Image.Transpose.ROTATE_90)
             patches[p['piece_id']]=patch
             corners=np.array([[x,y],[x+w,y],[x+w,y+h],[x,y+h]])+stock['low']
-            quad=calibration.transform(corners,inverse).tolist();draw.polygon([tuple(v) for v in quad],fill=(190,255,0,75),outline=(75,110,0,255),width=2)
-            center=np.mean(quad,axis=0);draw.text(tuple(center),'P'+p['piece_id'],fill='#101313',stroke_width=1,stroke_fill='white')
+            quad=calibration.transform(corners,inverse).tolist()
             details.append(dict(**p,stock_id=row['id'],photo_quad=quad,patch_key='patch_'+p['piece_id'].replace(':','_')))
-    return patches,details,Image.alpha_composite(overlay,tint).convert('RGB')
+    return patches,details,panel_map(layout)
+
+
+def photo_map(photo, patches):
+    """Project each verified cut boundary onto the original garment photograph."""
+    width, height = photo.size
+    photo = photo.convert('RGBA')
+    photo.thumbnail((1100, 1100))
+    scale = np.array([photo.width / width, photo.height / height])
+    layer = Image.new('RGBA', photo.size)
+    draw = ImageDraw.Draw(layer)
+    square = np.array([[0, 0], [1, 0], [1, 1], [0, 1]], dtype=np.float32)
+    for patch in patches:
+        quad = (np.array(patch['photo_quad']) * scale).astype(np.float32)
+        transform = cv2.getPerspectiveTransform(square, quad)
+        points = calibration.transform(np.asarray(patch.get('cut_outline', square), dtype=float), transform)
+        boundary = [tuple(point) for point in points]
+        draw.polygon(boundary, fill=(204, 255, 0, 115), outline='#283c0d', width=2)
+        x, y = quad.mean(axis=0)
+        label = 'P' + patch['piece_id']
+        left, top, right, bottom = draw.textbbox((x, y), label, anchor='mm')
+        draw.rounded_rectangle((left-4, top-3, right+4, bottom+3), radius=3, fill='#ccff00')
+        draw.text((x, y), label, fill='#101313', anchor='mm')
+    return Image.alpha_composite(photo, layer).convert('RGB')
+
+
+def panel_map(layout):
+    """Draw placements in the saved source-panel coordinate system, without photo pixels."""
+    if not layout:raise ValueError('No source panels to map')
+    columns=2;cell_w,cell_h=480,380
+    image=Image.new('RGB',(columns*cell_w,math.ceil(len(layout)/columns)*cell_h+35),'white')
+    draw=ImageDraw.Draw(image)
+    draw.text((16,10),'SAVED SOURCE PANELS | target placements and excluded areas',fill='#263b30')
+    scale=min(430/max(s['width_cm'] for s in layout),300/max(s['height_cm'] for s in layout))
+    for i,stock in enumerate(layout):
+        left=(i%columns)*cell_w+20;top=(i//columns)*cell_h+65
+        w,h=stock['width_cm']*scale,stock['height_cm']*scale
+        x=left+(430-w)/2
+        def points(outline):
+            return [(x+u*w,top+v*h) for u,v in outline]
+        draw.text((left,top-22),stock['id']+' - '+stock.get('name',stock['source_id']),fill='#263b30')
+        draw.polygon(points(stock['outline']),fill='#d9e2e8',outline='#6c8495',width=2)
+        for hole in stock.get('holes',[]):
+            draw.polygon(points(hole),fill='white',outline='#a84c59',width=2)
+        for p in stock['placements']:
+            px,py=x+p['x_cm']*scale,top+p['y_cm']*scale
+            pw,ph=p['width_cm']*scale,p['height_cm']*scale
+            outline=p.get('cut_outline',[[0,0],[1,0],[1,1],[0,1]])
+            draw.polygon([(px+u*pw,py+v*ph) for u,v in outline],fill='#ccff00',outline='#4e6a16',width=2)
+            if pw>25 and ph>12:draw.text((px+3,py+2),'P'+p['piece_id'],fill='#20320d')
+        draw.text((left,(i//columns+1)*cell_h+25),f"{stock['width_cm']:.1f} x {stock['height_cm']:.1f} cm",fill='#263b30')
+    return image
 
 
 def patch_sheet(patches,product):

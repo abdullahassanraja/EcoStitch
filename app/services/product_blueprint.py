@@ -6,16 +6,19 @@ from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4, letter
 from reportlab.lib.units import cm
-from app.services.recommendations import recommend, fingerprint
+from app.services.recommendations import recommend, fingerprint, PLANNING_IDS
+from app.services.project_pdf import draw_logo, draw_project_report
 
 
 def blueprint(garment):
     selected = garment.get('selected_product')
+    if selected and (selected.get('preview_only') or selected.get('id') in PLANNING_IDS):
+        raise ValueError('Prototype plans require pattern and fit review before cutting')
     if not selected:
         raise ValueError('Choose a product before opening its blueprint')
     if selected.get('source_fingerprint') != fingerprint(garment.get('computed_panels', [])):
         raise ValueError('Source panels changed. Choose a product again')
-    result = recommend(garment, selected['loss_percent'])
+    result = recommend(garment, selected['loss_percent'], include_saved_pocket_tote=selected['id']=='pocket_tote')
     current = next((p for p in result['candidates'] if p['id'] == selected['id']), None)
     if current is None:
         raise ValueError('This product no longer passes the current fit checks. Choose another product')
@@ -41,19 +44,32 @@ def pattern_pdf(data, paper='A4'):
     out=io.BytesIO()
     page_w,page_h=A4 if paper=='A4' else letter
     c=canvas.Canvas(out,pagesize=(page_w,page_h))
-    c.setTitle('EcoStitch - '+data['name']+' cutting panels')
+    project=data.get('project_report')
+    c.setTitle('EcoStitch - '+(project['name'] if project else data['name']+' cutting panels'))
     c.setAuthor('EcoStitch')
     green=(.07,.24,.16)
     def header(subtitle):
+        draw_logo(c,36,page_h)
         c.setFillColorRGB(*green);c.setFont('Helvetica-Bold',20)
-        c.drawString(36,page_h-42,'EcoStitch | '+data['name'])
+        c.drawString(36,page_h-49,data['name'])
         c.setFont('Helvetica',10);c.drawString(36,page_h-62,subtitle)
     def footer():
         c.setFillColorRGB(.3,.36,.32);c.setFont('Helvetica',8)
         c.drawString(36,23,'Source geometry estimate | Verify actual fabric before cutting | Page '+str(c.getPageNumber()))
         c.showPage()
-    header('Selected product cutting specifications')
     full_size=data.get('full_size_patterns',True)
+    if project:
+        draw_project_report(c,data,page_w,page_h,footer)
+    else:
+        draw_cutting_overview(c,data,page_w,page_h,header,footer,green,full_size)
+    if full_size:
+        draw_pattern_masters(c,data,paper,page_w,page_h,header,footer,green)
+    c.save()
+    return out.getvalue()
+
+
+def draw_cutting_overview(c,data,page_w,page_h,header,footer,green,full_size):
+    header('Selected product cutting specifications')
     y=page_h-95
     lines=[f"Source: {data['garment_type'].replace('_',' ').title()} / {data['size_label']}",
            'Measurement basis: '+data.get('measurement_basis','unknown').replace('_',' '),
@@ -84,7 +100,7 @@ def pattern_pdf(data, paper='A4'):
     c.rect(36,y-12-5*cm,5*cm,5*cm)
     footer()
     if data.get('cutting_overlay'):
-        header('Reviewed placements on original garment photograph')
+        header('Reviewed placements on saved source panels')
         c.drawImage(ImageReader(io.BytesIO(data['cutting_overlay'])),40,90,width=page_w-80,height=page_h-200,preserveAspectRatio=True,anchor='c')
         c.setFont('Helvetica',9);c.drawString(36,55,'Labels match the target panel IDs. Visible confirmed material only; damage/clearance excluded.')
         footer()
@@ -104,8 +120,9 @@ def pattern_pdf(data, paper='A4'):
             c.drawString(x+3,y+5,'P'+p['piece_id']+' '+p['name'][:16])
         c.setFont('Helvetica',9);c.drawString(36,45,'Use the following full-size masters, not this scaled layout.' if full_size else 'Estimated overview only. Verify measurements before generating physical cutting masters.')
         footer()
-    if not full_size:
-        c.save();return out.getvalue()
+
+
+def draw_pattern_masters(c,data,paper,page_w,page_h,header,footer,green):
     left,bottom=36,64
     tile_w=(page_w-72)/cm;tile_h=(page_h-160)/cm
     overlap=1.0
@@ -140,5 +157,3 @@ def pattern_pdf(data, paper='A4'):
                 c.setFont('Helvetica',8);c.setFillColorRGB(*green)
                 c.drawString(36,47,'Trim page margins; align matching 5 cm grid crosses. Overlap tiles by 1 cm, then tape.')
                 footer()
-    c.save()
-    return out.getvalue()

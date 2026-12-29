@@ -1,7 +1,7 @@
 """Visible fabric measurements and disjoint, approximate garment regions."""
 import cv2
 import numpy as np
-from app.services import calibration, landmarks, local_store, segmentation
+from app.services import calibration, landmarks, local_store, panel_generator, segmentation
 
 
 def part_masks(mask, points, category):
@@ -36,6 +36,9 @@ def calculate(image, mask, points, category, garment_type, size_label, mode='qui
             row=next((r for r in local_store.size_chart(garment_type) if r['size_label']==size_label),None)
             if row is None:raise ValueError('Size template unavailable')
             dims=row['dimensions'];target_w=dims['panel_width_cm'];target_h=dims['panel_height_cm']
+            if garment_type=='maxi_dress':
+                skirt=next(p for p in panel_generator.generate_panels_for_garment(garment_type,size_label) if p['id']=='B1')
+                target_h+=skirt['dimensions_cm']['height']
             basis='approximate_standard_size_template'
         else:
             if not manual or set(manual)!={'width_cm','height_cm'}:
@@ -47,6 +50,8 @@ def calculate(image, mask, points, category, garment_type, size_label, mode='qui
         matrix=np.diag([target_w/width,target_h/height,1.])
         calibration_info=dict(homography=matrix.tolist(),manual_dimensions=manual if mode=='manual' else None,
             template_size=size_label if mode=='quick' else None,template_garment_type=garment_type if mode=='quick' else None)
+        if mode=='quick' and garment_type=='maxi_dress':
+            calibration_info['template_scope']='full_dress'
     else:raise ValueError('Unknown measurement mode')
     xy=calibration.transform([[p['x'],p['y']] for p in points],matrix)
     named={p['name']:v for p,v in zip(points,xy)}

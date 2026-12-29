@@ -11,13 +11,19 @@
   let state = null, original = null, projectId = null, busy = false, dirty = false, version = 0;
   let drawing = false, previous = null, scheduled = false;
 
-  async function request(path, body) {
-    const response = await fetch(api + path, {method: body ? 'POST' : 'GET',
-      headers: body ? {'Content-Type': 'application/json'} : {},
-      body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(180000)});
-    const result = await response.json();
-    if (!response.ok) throw new Error(typeof result.detail === 'string' ? result.detail : 'Could not save segmentation. Please retry.');
-    return result;
+  async function request(path, body, cancellation) {
+    const finish = body && !cancellation ? window.EcoWorkflowLoading?.begin(path) : undefined;
+    const timeout = AbortSignal.timeout(180000);
+    try {
+      const response = await fetch(api + path, {method: body ? 'POST' : 'GET',
+        headers: body ? {'Content-Type': 'application/json'} : {},
+        body: body ? JSON.stringify(body) : undefined, signal: cancellation ? AbortSignal.any([cancellation, timeout]) : timeout});
+      const result = await response.json();
+      if (!response.ok) throw new Error(typeof result.detail === 'string' ? result.detail : 'Could not save segmentation. Please retry.');
+      return result;
+    } finally {
+      finish?.();
+    }
   }
 
   function ready() {
@@ -28,7 +34,7 @@
     panel.querySelectorAll('button,input,select').forEach(element => element.disabled = busy);
     confirm.disabled = busy || !state?.prediction || !category.value;
     editor.setAttribute('aria-disabled', String(busy));
-    if (!busy) confirmLabel.textContent = ready() ? 'Review measurements' : 'Confirm category and mask';
+    if (!busy) confirmLabel.textContent = 'Confirm & continue';
   }
 
   function changed() {
@@ -80,15 +86,15 @@
     const confidence = prediction.confidence == null ? '' : ` · ${Math.round(prediction.confidence * 100)}% confidence`;
     const detected = Array.from(category.options).find(option => option.value && option.value === prediction.category);
     byId('segmentation-detection').textContent = detected
-      ? `AI detected: ${detected.textContent}${confidence}${prediction.fallback ? ' · Foreground fallback used for the mask' : ''}`
+      ? `Detected: ${detected.textContent}${confidence}${prediction.fallback ? ' · Outline estimated' : ''}`
       : 'No AI category detected. Foreground removal cannot classify garments; choose the category below.';
     byId('segmentation-original-prediction').href = new URL(value.original_prediction.overlay_url, api).href;
     const warnings = {low_confidence: 'The garment category is uncertain.', multiple_garments: 'More than one garment was detected.',
       implausible_mask_area: 'The detected area needs checking.', model_unavailable: 'The garment model is unavailable.',
       no_supported_garment_detected: 'No supported garment was detected.',
       fallback_requires_category_and_mask_review: 'Foreground removal was used. Choose the category and check its outline.'};
-    message.textContent = value.confirmed ? (value.confirmed.panels_supported ? 'Saved confirmation. You can continue or make corrections.' : 'Mask saved. This category is not supported for automatic panels.') :
-      prediction.review_reasons.map(reason => warnings[reason] || 'Check this result carefully.').join(' ') || 'Check the category and outline, then confirm.';
+    message.textContent = value.confirmed ? (value.confirmed.panels_supported ? '' : 'Mask saved. This category is not supported for automatic panels.') :
+      prediction.review_reasons.map(reason => warnings[reason] || 'Check this result carefully.').join(' ') || '';
     document.dispatchEvent(new CustomEvent('eco:segmentation-changed', {detail: value}));
     draw(); controls();
   }

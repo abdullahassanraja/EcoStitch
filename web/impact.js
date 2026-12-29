@@ -3,9 +3,11 @@ document.addEventListener('eco:authenticated', () => {
   const api = window.ECOSTITCH_API_BASE;
   const byId = id => document.getElementById(id);
   const number = value => Number(value).toLocaleString(undefined,{maximumFractionDigits:2});
+  const reserve=1;
   let summary = null, activeId = null, ideas = null, selected = null, requestVersion = 0;
   const screen = byId('recommendations-screen');
   const completeDialog = byId('completion-dialog');
+  window.EcoPanelMap={draw:drawLayout};
 
   async function request(path, method='GET', body) {
     const response = await fetch(api+path,{method,headers:body===undefined?{}:{'Content-Type':'application/json'},
@@ -15,9 +17,9 @@ document.addEventListener('eco:authenticated', () => {
     return data;
   }
 
-  async function refreshGreen() {
   let greenRequest = 0;
 
+  async function refreshGreen() {
     const requestId = ++greenRequest;
     const message = byId('green-message');
     try {
@@ -63,16 +65,6 @@ document.addEventListener('eco:authenticated', () => {
 
   document.addEventListener('eco:green-open', () => refreshGreen().catch(() => {}));
   document.querySelectorAll('[data-close-dialog]').forEach(button=>button.addEventListener('click',()=>byId(button.dataset.closeDialog).close()));
-
-  function productIcon(product){
-    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 64 64');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','2');
-    const path=document.createElementNS(ns,'path');
-    const clothing={shorts:'M14 12h36l5 40H35l-3-20-3 20H9z M14 20h36 M32 20v12',
-      child_shirt:'M22 12L8 21l8 12 6-4v25h22V29l6 4 8-12-14-9c-3 9-19 9-22 0z',
-      vest:'M23 10l9 12 9-12 12 15-9 7v22H20V32l-9-7z M32 22v32'};
-    if(clothing[product.family]){path.setAttribute('d',clothing[product.family]);svg.append(path);return svg;}
-    path.setAttribute('d',product.id==='cushion_cover'?'M10 10h44v44H10z M16 16h32v32H16z M16 39l32-17':product.id==='scrunchie'?'M32 10C48 3 62 22 52 34C62 48 42 62 31 52C16 61 2 42 12 31C3 16 22 3 32 10Z M24 25c-8 10 8 22 15 10c5-10-9-17-15-10Z':product.category==='Bag'?'M12 22h40l4 34H8z M22 24V15c0-13 20-13 20 0v9 M14 48h36':'M9 19h46v31H9z M9 24h46 M15 19v-5h8v5 M17 30h29');svg.append(path);return svg;
-  }
 
   function tracePattern(ctx,outline,x,y,w,h){
     ctx.beginPath();outline.forEach(([u,v],i)=>i?ctx.lineTo(x+u*w,y+v*h):ctx.moveTo(x+u*w,y+v*h));ctx.closePath();
@@ -121,81 +113,222 @@ document.addEventListener('eco:authenticated', () => {
     });
   }
 
-  function showSelected(product){
+  function openScreen(target){
+    document.querySelectorAll('.screen').forEach(node=>node.classList.remove('active-screen'));
+    target.classList.add('active-screen');
+    target.querySelector('.screen-content').scrollTop=0;
+  }
+
+  async function showSelected(product,finish=false){
+    if(!product||product.preview_only)return;
     selected=product;
-    byId('selected-idea').hidden=!product;
-    if(!product)return;
+    const id=activeId;
+    byId('selected-idea').hidden=false;
     byId('selected-idea-title').textContent=product.name;
-    window.EcoCutting?.open(activeId,product);
+    byId('finish-product').textContent=product.name+' · '+product.size_label;
+    byId('btn-complete-upcycle').disabled=ideas.completed;
+    byId('idea-completion-status').textContent=ideas.completed?'Recorded in Green Meter.':'';
+    byId('finish-export-status').textContent='';
+    byId('stitching-export-status').textContent='';
+    byId('stitching-section').hidden=true;
+    openScreen(byId('product-preview-screen'));
     drawLayout(product);
     renderProductPanels(product);
-    byId('selected-fit-explanation').textContent=product.fit_explanation || 'All cut pieces fit within the estimated source panels.';
-    const pieces=byId('selected-idea-pieces');pieces.replaceChildren();
-    product.pieces.forEach(piece=>{const row=document.createElement('div');row.className='idea-piece';const title=document.createElement('strong');title.textContent=`${piece.name} × ${piece.quantity}`;const dims=document.createElement('span');dims.textContent=`${piece.width_cm} × ${piece.height_cm} cm (cut)`;row.append(title,dims);pieces.append(row);});
-    byId('selected-idea-extras').textContent='Difficulty: '+product.difficulty+'. Tools: needle or sewing machine, scissors and ruler. Supplies: '+(product.additional_supplies||product.extras).join(', ')+'. '+product.fabric_requirements.construction;
-    byId('btn-complete-upcycle').disabled=ideas.completed;
-    byId('idea-completion-status').textContent=ideas.completed?'Completed and recorded in Green Meter.':'Mark complete only after you finish making the product.';
+    await window.EcoCutting.open(id,product,!ideas.completed);
+    if(finish&&id===activeId){
+      if(window.EcoCutting.isConfirmed(id)){
+        document.dispatchEvent(new CustomEvent('eco:finish-project',{detail:{garmentId:id}}));
+      }else if(ideas.completed){
+        showHistoricalFinish(product);
+      }
+    }
   }
 
-  async function loadIdeas(initial=false){
-    const version=++requestVersion,id=activeId;
-    byId('ideas-error').textContent='';byId('ideas-products').textContent='Checking area and template layouts…';byId('selected-idea').hidden=true;
-    byId('btn-refresh-ideas').disabled=true;
+  const referencePhotos={
+    everyday_tote:'tote',mini_tote:'tote',pocket_tote:'tote',zip_pouch:'pouch',small_pouch:'pouch',
+    cushion_cover:'cushion',coaster:'coaster',bookmark:'bookmark',scarf:'scarf',
+    placemat:'placemat',table_runner:'table-runner',patchwork_patch:'patchwork',cardholder:'cardholder'
+  };
+  function referencePhoto(product){
+    const photo=referencePhotos[product.id];
+    if(!photo)return null;
+    const image=document.createElement('img');
+    image.className='idea-reference';image.src=`assets/upcycling/${photo}.jpg`;
+    image.alt=`${product.name} reference photograph`;image.loading='lazy';
+    return image;
+  }
+
+  function showHistoricalFinish(product){
+    byId('finish-product').textContent=product?.name||'Completed project';
+    byId('finish-mockup').closest('section').hidden=true;
+    byId('finish-cutting-pdf').hidden=true;
+    byId('stitching-section').hidden=true;
+    byId('btn-complete-upcycle').disabled=true;
+    byId('idea-completion-status').textContent='Recorded in Green Meter.';
+    openScreen(byId('project-finish-screen'));
+    loadProjectName(activeId);
+  }
+
+  const projectName = byId('finish-project-name');
+  const projectHeading = byId('finish-product-heading');
+  const projectTitle = byId('finish-product');
+  const nameForm = byId('project-name-form');
+  const projectNameStatus = byId('project-name-status');
+  const saveProjectName = byId('save-project-name');
+  const editProjectName = byId('edit-project-name');
+  const cancelProjectName = byId('cancel-project-name');
+  let nameVersion = 0;
+  function closeNameEditor(){
+    nameForm.hidden=true;
+    projectHeading.hidden=false;
+  }
+  editProjectName.addEventListener('click',()=>{
+    projectName.value=projectName.defaultValue||projectTitle.textContent;
+    projectNameStatus.textContent='';
+    projectHeading.hidden=true;
+    nameForm.hidden=false;
+    projectName.focus();
+    projectName.select();
+  });
+  cancelProjectName.addEventListener('click',()=>{
+    projectNameStatus.textContent='';
+    closeNameEditor();
+    editProjectName.focus();
+  });
+  async function loadProjectName(id){
+    const ticket=++nameVersion;
+    closeNameEditor();
+    projectName.defaultValue=projectName.value='';projectNameStatus.textContent='';
+    editProjectName.disabled=saveProjectName.disabled=projectName.disabled=true;
     try{
-      const reserve=Number(byId('fabric-reserve').value);
+      const project=await request(`/local/garments/${id}`);
+      if(ticket===nameVersion&&id===activeId&&project.project_name){
+        projectName.defaultValue=projectName.value=project.project_name;
+        projectTitle.textContent=project.project_name;
+      }
+    }catch(error){if(ticket===nameVersion&&id===activeId)projectNameStatus.textContent=error.message;}
+    finally{if(ticket===nameVersion&&id===activeId)editProjectName.disabled=saveProjectName.disabled=projectName.disabled=false;}
+  }
+  nameForm.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const id=activeId,ticket=nameVersion,name=projectName.value.trim();
+    if(!name){projectNameStatus.textContent='Enter a project name.';return;}
+    saveProjectName.disabled=projectName.disabled=cancelProjectName.disabled=true;
+    projectNameStatus.textContent='';
+    try{
+      const result=await request(`/local/garments/${id}/name`,'PUT',{name});
+      if(ticket===nameVersion&&id===activeId){
+        projectName.defaultValue=projectName.value=result.project_name;
+        projectTitle.textContent=result.project_name;
+        closeNameEditor();
+        editProjectName.focus();
+      }
+    }catch(error){if(ticket===nameVersion&&id===activeId)projectNameStatus.textContent=error.message;}
+    finally{if(ticket===nameVersion&&id===activeId)saveProjectName.disabled=projectName.disabled=cancelProjectName.disabled=false;}
+  });
+
+  document.addEventListener('eco:finish-project',event=>{
+    const id=event.detail.garmentId;
+    if(id!==activeId||!selected||!window.EcoCutting.isConfirmed(id)||!byId('product-preview-screen').classList.contains('active-screen'))return;
+    byId('finish-mockup').closest('section').hidden=false;
+    byId('finish-cutting-pdf').hidden=false;
+    byId('finish-mockup').src=byId('cutting-mockup').src;
+    openScreen(byId('project-finish-screen'));
+    loadProjectName(id);
+
+  });
+
+  async function loadIdeas(destination=null){
+    const version=++requestVersion,id=activeId;
+    byId('ideas-maxi-update').hidden=true;
+    byId('ideas-error').textContent='';byId('ideas-products').textContent='Checking area and template layouts…';byId('selected-idea').hidden=true;
+    try{
       const data=await request(`/local/garments/${id}/recommendations?loss_percent=${reserve}`);
       if(version!==requestVersion)return;
-      if(initial&&data.selected_product&&data.selected_product.loss_percent!==reserve){const saved=String(data.selected_product.loss_percent),select=byId('fabric-reserve');if(!Array.from(select.options).some(option=>option.value===saved))select.add(new Option(saved+'%',saved));select.value=saved;return await loadIdeas(false);}
       ideas=data;
-      const area=byId('ideas-area');area.replaceChildren();const amount=document.createElement('strong');amount.textContent=`${number(data.available_area_cm2)} cm²`;const text=document.createElement('div');text.textContent=`Available after ${reserve}% reserve • ${number(data.source_area_cm2)} cm² estimated source area`;area.append(amount,text);
+      if(data.source_type==='maxi_dress'&&!data.completed){
+        request(`/garments/${id}/measurements`).then(value=>{
+          const calibration=value.confirmed?.measurements.calibration;
+          if(version===requestVersion&&id===activeId&&calibration?.template_garment_type==='maxi_dress'&&calibration.template_scope!=='full_dress'){
+            byId('ideas-maxi-update').hidden=false;
+          }
+        }).catch(()=>{});
+      }
       const list=byId('ideas-products');list.replaceChildren();
-      const current=data.selected_product&&data.selected_product.loss_percent===reserve&&data.selected_product.source_fingerprint===data.source_fingerprint?data.selected_product:null;
-      for(const [rank,product] of data.candidates.entries()){
-        const card=document.createElement('article');card.className='idea-card'+(current?.id===product.id?' selected':'');
-        const top=document.createElement('div');top.className='idea-card-top';const icon=document.createElement('div');icon.className='idea-icon';icon.append(productIcon(product));
-        const heading=document.createElement('div');const category=document.createElement('div');category.className='idea-category';category.textContent=(rank===0?`Best fabric use • ${product.category}`:product.category)+' · '+product.size_label;const title=document.createElement('h2');title.textContent=product.name;heading.append(category,title);top.append(icon,heading);
-        const description=document.createElement('p');description.textContent=product.description+' · '+product.difficulty+' difficulty';
-        const fit=document.createElement('span');fit.className='idea-fit';fit.textContent=product.prototype?'Prototype · geometry fit only':'Geometry fits · check fabric condition';
-        const stats=document.createElement('div');stats.className='idea-stats';const required=document.createElement('span');required.textContent=`${number(product.required_area_cm2)} cm² needed`;const use=document.createElement('strong');use.textContent=`${product.utilization_percent}% use`;stats.append(required,use);
-        const choose=document.createElement('button');choose.type='button';choose.className='idea-choose';choose.textContent=current?.id===product.id?'Selected ✓':'Choose '+product.name;choose.disabled=data.completed;
-        choose.addEventListener('click',async()=>{choose.disabled=true;try{const choice=await request(`/local/garments/${id}/selection`,'POST',{product_id:product.id,loss_percent:reserve});if(activeId===id&&version===requestVersion){ideas.selected_product=choice;await loadIdeas();byId('selected-idea').scrollIntoView({behavior:'smooth',block:'start'});}}catch(error){byId('ideas-error').textContent=error.message;}finally{choose.disabled=Boolean(ideas?.completed);}});
-        const explanation=document.createElement('p');explanation.textContent=product.fit_explanation;
-        const material=document.createElement('p');material.textContent=product.material_note;
-        card.append(top,description,fit,explanation,material,stats,choose);list.append(card);
+      const current=data.selected_product&&data.selected_product.source_fingerprint===data.source_fingerprint?data.selected_product:null;
+      const candidates=data.candidates.filter(product=>!product.preview_only);
+      for(const product of candidates){
+        const card=document.createElement('article');card.className='idea-card';
+        const photo=referencePhoto(product);
+        if(photo)card.append(photo);
+        const title=document.createElement('h2');title.textContent=product.name;
+        const size=document.createElement('p');
+        size.textContent=product.size_label+(Number.isFinite(product.utilization_percent)?` · ${product.utilization_percent}% estimated use`:'');
+        const choose=document.createElement('button');choose.type='button';choose.className='idea-choose';
+        choose.textContent=current?.id===product.id?'Open preview':'Select';choose.disabled=data.completed&&current?.id!==product.id;
+        choose.addEventListener('click',async()=>{
+          choose.disabled=true;
+          try{
+            if(current?.id!==product.id){
+              const choice=await request(`/local/garments/${id}/selection`,'POST',{product_id:product.id,loss_percent:reserve});
+              if(activeId!==id||version!==requestVersion)return;
+              ideas.selected_product=choice;
+            }
+            if(screen.classList.contains('active-screen'))await showSelected(current?.id===product.id?current:product,Boolean(data.completed));
+          }catch(error){byId('ideas-error').textContent=error.message;}
+          finally{choose.disabled=data.completed&&current?.id!==product.id;}
+        });
+        card.append(title,size);
+        card.append(choose);list.append(card);
       }
-      if(!data.candidates.length)list.textContent='No supported product passes the current fabric, area and geometric-fit checks. See the reasons below. A smaller reserve cannot fix damage or a piece that is too narrow.';
+      if(!candidates.length&&!data.back_options?.length)list.textContent='No product fits the current fabric. Check the fit details below.';
+      for(const product of data.back_options||[]){
+          const row=document.createElement('article');row.className='idea-card';
+          const photo=referencePhoto(product);
+          if(photo)row.append(photo);
+          const title=document.createElement('h2');title.textContent=product.name;
+          const details=document.createElement('p');
+          details.textContent=`${product.size_label} · Includes estimated back fabric`;
+          row.append(title,details);list.append(row);
+          row.title=product.material_note;
+      }
       const excluded=byId('ideas-excluded');excluded.replaceChildren();
-      if(data.excluded.length){
-        const details=document.createElement('details'),title=document.createElement('summary');title.textContent=`Why ${data.excluded.length} other products weren't suggested`;details.append(title);
-        const reasons={insufficient_area:'Not enough confirmed usable fabric after reserve.',no_layout_found:'The conservative search could not fit every required piece without crossing boundaries or damage; this is not proof that no layout exists.',garment_compatibility:'Not recommended for this garment category.',fabric_suitability:'The confirmed fabric appearance is not supported by this product template.'};
-        data.excluded.forEach(item=>{const row=document.createElement('p');row.textContent=`${item.name}: ${reasons[item.reason]||item.reason}`;details.append(row);});excluded.append(details);
+      const backIds=new Set(data.back_options?.map(product=>product.id));
+      const rejected=data.excluded.filter(item=>referencePhotos[item.id]&&!backIds.has(item.id));
+      if(rejected.length){
+        const details=document.createElement('details'),title=document.createElement('summary');title.textContent=`Why ${rejected.length} other products weren't suggested`;details.append(title);
+        const reasons={insufficient_area:'Needs more usable fabric.',no_layout_found:'The pieces did not fit the available panels.',garment_compatibility:'Unsuitable garment category.',fabric_suitability:'Needs a different fabric.'};
+        rejected.forEach(item=>{const row=document.createElement('p');row.textContent=`${item.name}: ${reasons[item.reason]||item.reason}`;details.append(row);});excluded.append(details);
       }
-      const freshCurrent=current ? data.candidates.find(p=>p.id===current.id) : null;
-      showSelected(freshCurrent);
-    }catch(error){if(version===requestVersion){byId('ideas-products').replaceChildren();byId('ideas-error').textContent=error.message;byId('ideas-area').textContent='Could not load recommendations. Press Update to retry.';}}
-    finally{if(version===requestVersion)byId('btn-refresh-ideas').disabled=false;}
+      const saved=current&&!current.preview_only?current:null;
+      if(destination&&screen.classList.contains('active-screen')){
+        if(saved)await showSelected(saved,destination==='finish');
+        else if(destination==='finish'&&data.completed)showHistoricalFinish(data.selected_product);
+      }
+    }catch(error){if(version===requestVersion){byId('ideas-products').replaceChildren();byId('ideas-error').textContent=error.message;}}
   }
 
-  document.addEventListener('eco:show-recommendations',event=>{
-    activeId=event.detail.garmentId;selected=null;ideas=null;byId('fabric-reserve').value=String(window.EcoAuth?.user?.preferences?.fabric_reserve??10);
-    document.querySelectorAll('.screen').forEach(node=>node.classList.remove('active-screen'));screen.classList.add('active-screen');screen.querySelector('.screen-content').scrollTop=0;loadIdeas(true);
-  });
-  byId('btn-product-pdf').addEventListener('click',async()=>{
-    if(!selected)return;
-    const button=byId('btn-product-pdf'),id=activeId,productId=selected.id,paper=byId('product-paper').value;
-    button.disabled=true;byId('ideas-error').textContent='';
+  function openRecommendations({garmentId,destination,historical}){
+    activeId=garmentId;selected=null;ideas=null;
+    window.EcoCutting?.close();
+    if(destination==='finish'&&historical){
+      showHistoricalFinish(historical.selected_product);
+      return;
+    }
+    openScreen(screen);
+    return loadIdeas(destination);
+  }
+  window.EcoRecommendations={open:openRecommendations};
+  document.addEventListener('eco:show-recommendations',event=>openRecommendations(event.detail));
+  byId('ideas-review-measurements').addEventListener('click',async()=>{
+    const id=activeId;
     try{
-      const response=await fetch(`${api}/local/garments/${id}/product-pattern.pdf?paper=${paper}`,{signal:AbortSignal.timeout(30000)});
-      if(!response.ok){const error=await response.json();throw new Error(error.detail||'Could not export the product panels.');}
-      const blob=await response.blob(),url=URL.createObjectURL(blob),link=document.createElement('a');
-      link.href=url;link.download=`ecostitch-${productId}-${paper}.pdf`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+      const project=await request(`/local/garments/${id}`);
+      if(id===activeId&&screen.classList.contains('active-screen'))window.EcoWorkflowProject.open(2,project);
     }catch(error){byId('ideas-error').textContent=error.message;}
-    finally{button.disabled=false;}
   });
-  byId('btn-ideas-back').addEventListener('click',()=>{++requestVersion;screen.classList.remove('active-screen');byId('panels-screen').classList.add('active-screen');});
-  byId('btn-refresh-ideas').addEventListener('click',()=>loadIdeas());
   byId('btn-complete-upcycle').addEventListener('click',async()=>{
-    if(!selected||ideas.completed)return;
+    if(!selected||selected.preview_only||ideas.completed||!window.EcoCutting.isConfirmed(activeId))return;
     byId('completion-weight').value='';byId('completion-error').textContent='';
     if(!summary)try{await refreshGreen();}catch(_){}
     const button=byId('btn-complete-upcycle');button.disabled=true;
@@ -203,7 +336,7 @@ document.addEventListener('eco:authenticated', () => {
       const garment=await request(`/local/garments/${activeId}`);
       byId('completion-weight-help').textContent=`Leave blank to use the project estimate (${summary?.weights_kg[garment.garment_type]??'default'} kg), or enter your garment’s weight.`;
       if(!completeDialog.open)completeDialog.showModal();
-    }catch(error){byId('ideas-error').textContent=error.message;}
+    }catch(error){byId('idea-completion-status').textContent=error.message;}
     finally{button.disabled=Boolean(ideas?.completed);}
 
   });
@@ -211,7 +344,11 @@ document.addEventListener('eco:authenticated', () => {
     const input=byId('completion-weight'),weight=input.value===''?null:Number(input.value),id=activeId;
     if(!input.validity.valid||(weight!==null&&(!Number.isFinite(weight)||weight<=0||weight>20))){byId('completion-error').textContent='Enter a weight above 0 and at most 20 kg, or leave it blank.';return;}
     const button=byId('btn-confirm-completion');button.disabled=true;
-    try{await request(`/local/garments/${id}/completion`,'PUT',{weight_kg:weight});completeDialog.close();await refreshGreen();document.dispatchEvent(new Event('eco:impact-changed'));if(activeId===id)await loadIdeas();}
+    try{const event=await request(`/local/garments/${id}/completion`,'PUT',{weight_kg:weight});completeDialog.close();
+      if(activeId===id){
+        byId('completion-saved-weight').textContent=`You saved ${number(event.weight_kg)} kg of ${event.weight_basis==='seeded_estimate'?'estimated ':''}clothing waste.`;
+        byId('completion-success').showModal();
+      }document.dispatchEvent(new Event('eco:impact-changed'));if(activeId===id){ideas.completed=true;byId('btn-complete-upcycle').disabled=true;byId('idea-completion-status').textContent='Recorded in Green Meter.';}}
     catch(error){byId('completion-error').textContent=error.message;}
     finally{button.disabled=false;}
   });

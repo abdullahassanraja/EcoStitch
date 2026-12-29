@@ -31,7 +31,7 @@ class ProductCatalogueTests(unittest.TestCase):
             if p['status']=='planned':
                 self.assertFalse(p['recommendation_enabled']);self.assertTrue(activation_errors(p));self.assertTrue(p['planning_reason'])
     def test_every_active_entry_has_complete_reviewed_geometry(self):
-        self.assertEqual(len(CATALOGUE),12)
+        self.assertEqual(len(CATALOGUE),13)
         for p in CATALOGUE:
             self.assertEqual(activation_errors(p),[],p['id'])
             self.assertFalse(p.get('prototype',False))

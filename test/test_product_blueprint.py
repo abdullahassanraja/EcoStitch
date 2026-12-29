@@ -76,8 +76,12 @@ class ProductBlueprintTests(unittest.TestCase):
         self.select()
         self.assertEqual(self.client.get(self.base+'/product-pattern.pdf?paper=A0').status_code,422)
 
-    def test_planned_clothing_is_rejected_for_new_and_legacy_selections(self):
-        self.assertEqual(self.client.post(self.base+'/selection',json={'product_id':'simple_vest'}).status_code,409)
+    def test_planned_clothing_can_be_selected_but_not_cut(self):
+        response=self.client.post(self.base+'/selection',json={'product_id':'simple_vest'})
+        self.assertEqual(response.status_code,200,response.text)
+        self.assertTrue(response.json()['preview_only'])
+        self.assertEqual(self.client.get(self.base+'/product-blueprint').status_code,409)
+        self.assertEqual(self.client.put(self.base+'/completion',json={}).status_code,409)
         from app.services.recommendations import fingerprint
         source=local_store.get_garment_by_id(self.garment['id'])
         local_store.update_garment_status(self.garment['id'],{'selected_product':dict(id='simple_vest',loss_percent=10,

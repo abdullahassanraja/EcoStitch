@@ -5,7 +5,7 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const path=require('node:path');
 const code=fs.readFileSync(path.join(__dirname,'../web/impact.js'),'utf8');
-const render=code.match(/  function renderProductPanels\(product\)\{[\s\S]*?\n  function showSelected/)[0].replace(/\n  function showSelected$/,'');
+const render=code.match(/  function renderProductPanels\(product\)\{[\s\S]*?\n  async function showSelected/)[0].replace(/\n  async function showSelected$/,'');
 const trace=code.match(/  function tracePattern[\s\S]*?\n  function drawLayout/)[0].replace(/\n  function drawLayout$/,'');
 const overlay=code.match(/  function drawLayout[\s\S]*?\n  function renderProductPanels/)[0].replace(/\n  function renderProductPanels$/,'');
 const products=JSON.parse(fs.readFileSync(path.join(__dirname,'../config/product_panels.json'),'utf8')).products.filter(p=>p.status==='active');

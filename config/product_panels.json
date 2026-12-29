@@ -5166,39 +5166,39 @@
     },
     {
       "id": "cardholder",
-      "name": "Cardholder",
+      "name": "Card wallet",
       "family": "cardholder",
       "category": "Scrap products",
-      "size_label": "Card-specific",
-      "difficulty": "medium",
-      "version": 4,
-      "description": "Planned template; not available for recommendations.",
+      "size_label": "12 × 9 cm",
+      "difficulty": "easy",
+      "version": 5,
+      "description": "Slim two-pocket fabric wallet for cards.",
       "pieces": [
         {
-          "name": "Outer",
-          "label": "Outer",
+          "name": "Wallet body",
+          "label": "Wallet body",
           "shape": "rectangle",
           "quantity": 2,
-          "width_cm": null,
-          "height_cm": null,
-          "finished_width_cm": null,
-          "finished_height_cm": null,
-          "seam_allowance_cm": null,
-          "seam_allowance_edges": "pending_validation",
-          "allow_rotate": false
+          "width_cm": 14,
+          "height_cm": 11,
+          "finished_width_cm": 12,
+          "finished_height_cm": 9,
+          "seam_allowance_cm": 1,
+          "seam_allowance_edges": "all_edges",
+          "allow_rotate": true
         },
         {
-          "name": "Pocket",
-          "label": "Pocket",
+          "name": "Card pocket",
+          "label": "Card pocket",
           "shape": "rectangle",
           "quantity": 2,
-          "width_cm": null,
-          "height_cm": null,
-          "finished_width_cm": null,
-          "finished_height_cm": null,
-          "seam_allowance_cm": null,
-          "seam_allowance_edges": "pending_validation",
-          "allow_rotate": false
+          "width_cm": 14,
+          "height_cm": 8,
+          "finished_width_cm": 12,
+          "finished_height_cm": 6,
+          "seam_allowance_cm": 1,
+          "seam_allowance_edges": "all_edges",
+          "allow_rotate": true
         }
       ],
       "extras": [
@@ -5211,11 +5211,11 @@
           "denim",
           "polyester"
         ],
-        "construction": "Material, construction and fit requirements need validation.",
-        "unknown_policy": "not_recommendable"
+        "construction": "Use stable, thin woven fabric. Test the layered seams and check card clearance before final stitching.",
+        "unknown_policy": "conditional_manual_check"
       },
-      "status": "planned",
-      "recommendation_enabled": false,
+      "status": "active",
+      "recommendation_enabled": true,
       "stretch_requirements": {
         "mode": "not_required",
         "minimum_percent": null,
@@ -5226,19 +5226,23 @@
         "Interfacing"
       ],
       "validation": {
-        "level": "planned",
+        "level": "geometry_specification_checked",
         "physical_sample_tested": false,
         "production_fit_verified": false,
-        "checks": [],
-        "pending": [
-          "Pattern drafting, seam/closure matching and physical prototype validation"
+        "checks": [
+          "complete_panel_dimensions",
+          "edge_allowances",
+          "quantities",
+          "white_panel_renderer",
+          "conservative_damage_aware_fit"
         ],
-        "note": "No invented dimensions for unfinished templates."
+        "pending": [
+          "Physical sewing and card-fit check"
+        ]
       },
-      "planning_reason": "Unvalidated construction/fit or dimensions. Excluded from recommendations and selection.",
       "mockup": {
-        "template_id": null,
-        "status": "planned",
+        "template_id": "cardholder",
+        "status": "ready",
         "engine": "opencv_perspective_v1"
       }
     },

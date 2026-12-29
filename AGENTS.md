@@ -1,9 +1,9 @@
 # EcoStitch AI V1
 
 - Work only in this AI V1 worktree on `ai-v1/*`. Preserve the original sibling app.
-- Current authorization: Sprint 7 local Qwen3-1.7B/Ollama stitching guides, reviewed stored English recipes, strict validation, on-request caching/fallback and laptop evaluation. Preserve original app and completed pipeline; no training, paid APIs or later modules.
+- Current authorization: Sprint 10 independent virtual try-on using the official FASHN VTON 1.5 Hugging Face Space. Inspect/test actual hosted inference before integration; stop and report if unavailable or quota-limited. No personal-photo transmission without clear consent, local weights, training, paid services or unrelated changes. Keep new large files and test environments on E:.
 - Sprint 0 prepares isolation. Obtain explicit Sprint 0 approval before Sprint 1.
-- Sprint 6 is approved. Sprint 7 is explicitly authorized. Stop after Sprint 7 without new authorization.
+- Sprint 10 is directly authorized. Preserve completed work and stop after Sprint 10; do not infer authorization for unrelated sprints.
 - Reuse existing code and tests. Keep changes small, readable and scoped.
 - Keep secrets, databases, uploads, generated files and weights out of Git.
 - AI V1 uses API 8001, web 8081, `.venv/`, `.env` and `data/` inside this worktree.

@@ -17,6 +17,7 @@ class Review(BaseModel):
     prediction_id: str = Field(min_length=1,max_length=64)
     points: list[Point] = Field(min_length=1,max_length=16)
     mode: Literal['quick','accurate','manual']='quick'
+    size_label: str | None=Field(default=None, min_length=1, max_length=8)
     manual: dict[str,float] | None=None
     plane_confirmed: bool=False
     expected_confirmation_id: str | None=Field(default=None,max_length=64)

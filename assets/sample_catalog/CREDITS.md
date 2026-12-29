@@ -13,4 +13,19 @@ Listing prices and stock are illustrative and intended for local order testing.
 Cardigan is a source-provided 960px preview. Marketplace copies are resized,
 converted to JPEG and stripped of EXIF. The tote photograph and its resized
 copies remain licensed CC BY-SA 4.0. Licenses apply to the respective images,
-not the application code. Credits are also included in each listing description.
+not the application code. Photo credits are kept in this file.
+
+## Marketplace product photos
+
+Product descriptions use product copy. Image credits are recorded here. Marketplace copies are resized, converted to JPEG where needed, and stripped of EXIF.
+
+| Listing | Photograph | Creator | License |
+|---|---|---|---|
+| Pocket tote | [Upcycled Tote Bag](https://www.flickr.com/photos/142938205@N05/28748428697) | DeltaNewsHub | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Mini zip pouch | [Little zipper bag](https://www.flickr.com/photos/8536261@N07/6082495019) | storebukkebruse | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Cushion cover | [Almofada para Beth](https://www.flickr.com/photos/88226234@N00/8075453929) | artempano56 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Fabric coaster | [Fabric coasters – Detail](https://www.flickr.com/photos/morshmelo/3562649500/) | Mor Shvartzberg (Morshmelo) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Fabric bookmark | [Bedouin bookmark](https://commons.wikimedia.org/wiki/File:Bedouin_bookmark.jpg) | PMATAS | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Fabric scarf and Marketplace hero | [Fabulous woven scarf](https://www.flickr.com/photos/57903762@N00/51436499988) | lns1122 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+
+The Marketplace hero displays a crop of the scarf photograph with a dark overlay.

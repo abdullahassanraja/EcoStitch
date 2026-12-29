@@ -21,3 +21,5 @@ class CuttingPDFTests(unittest.TestCase):
             self.assertEqual(pages(estimated),2)
             self.assertGreater(pages(calibrated),pages(estimated))
             self.assertTrue(estimated.startswith(b'%PDF'))
+            self.assertEqual(calibrated.count(b'/XObject <<'),pages(calibrated))
+            self.assertEqual(estimated.count(b'/XObject <<'),pages(estimated))

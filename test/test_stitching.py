@@ -23,8 +23,8 @@ class GuideTests(unittest.TestCase):
         self.choice=guides.stored_choice(self.recipe,self.tips)
 
     def test_all_active_sizes_preserve_locked_facts_and_complete_steps(self):
-        self.assertEqual(len(CATALOGUE),12)
-        self.assertEqual(len({p['family'] for p in CATALOGUE}),10)
+        self.assertEqual(len(CATALOGUE),13)
+        self.assertEqual(len({p['family'] for p in CATALOGUE}),11)
         for product in CATALOGUE:
             with self.subTest(product=product['id']):
                 recipe=guides.recipe_for(product);tips=guides.tips_for(product['family'],'unknown')
@@ -129,6 +129,14 @@ class StitchingAPITests(unittest.TestCase):
 
     def test_stored_cache_ownership_and_invalidation(self):
         with patch.object(llm,'generate') as infer:
+            name_url=f'/local/garments/{self.id}/name'
+            self.assertEqual(self.client.put(name_url,json={'name':'  Weekend wallet  '}).json(),
+                             {'project_name':'Weekend wallet'})
+            self.assertEqual(self.client.get(f'/local/garments/{self.id}').json()['project_name'],'Weekend wallet')
+            self.assertEqual(self.client.put(name_url,json={'name':'   '}).status_code,422)
+            stored=self.client.get(self.base+'/stored')
+            self.assertEqual(stored.status_code,200,stored.text)
+            self.assertTrue(stored.json()['steps'])
             self.assertTrue(self.client.get(self.base).json()['requires_request'])
             value=self.client.post(self.base,json={});self.assertEqual(value.status_code,200,value.text)
             self.assertEqual(value.json()['guide']['method'],'stored')
@@ -136,9 +144,12 @@ class StitchingAPITests(unittest.TestCase):
             self.assertEqual(self.client.get(self.base).json()['guide']['id'],value.json()['guide']['id'])
             infer.assert_not_called()
         with patch('app.services.auth_service.session_user',return_value={'id':'other','profile_complete':True}):
+            self.assertEqual(self.client.put(name_url,json={'name':'Other'}).status_code,404)
+            self.assertEqual(self.client.get(self.base+'/stored').status_code,404)
             self.assertEqual(self.client.get(self.base).status_code,404)
             self.assertEqual(self.client.post(self.base,json={}).status_code,404)
         local_store.update_garment_status(self.id,{'cutting_confirmed_id':None})
+        self.assertEqual(self.client.get(self.base+'/stored').status_code,409)
         self.assertEqual(self.client.get(self.base).status_code,409)
 
     def test_personalization_validation_cache_and_fallback(self):

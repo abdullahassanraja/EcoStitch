@@ -13,7 +13,7 @@ from app.services import auth_service, local_store
 class TryOnTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix='ecostitch-try-on-')
-        self.env = patch.dict(os.environ, {'ECOSTITCH_DATA_DIR': self.temp.name})
+        self.env = patch.dict(os.environ, {'ECOSTITCH_DATA_DIR': self.temp.name,'ECOSTITCH_TRY_ON_DIR':self.temp.name+'/private'})
         self.env.start()
         self.a, self.b = TestClient(app), TestClient(app)
         for identifier, client in [('a', self.a), ('b', self.b)]:
@@ -39,7 +39,8 @@ class TryOnTests(unittest.TestCase):
             self.assertEqual(anonymous.post('/try-on/inputs', json=self.payload).status_code, 401)
         finally:
             anonymous.close()
-        info = self.a.get('/try-on/capabilities').json()
+        with patch('app.services.try_on_jobs.available',return_value=False):
+            info = self.a.get('/try-on/capabilities').json()
         self.assertFalse(info['generation_available'])
         self.assertEqual(info['avatars'], [])
 
@@ -49,6 +50,7 @@ class TryOnTests(unittest.TestCase):
         item = response.json()
         for key in ('person_url', 'product_url'):
             self.assertEqual(self.a.get(item[key]).status_code, 200)
+            self.assertIn('no-store',self.a.get(item[key]).headers['cache-control'])
             self.assertEqual(self.b.get(item[key]).status_code, 404)
         url = '/try-on/inputs/'+item['id']
         self.assertEqual(self.b.delete(url).status_code, 404)

@@ -420,8 +420,45 @@ Full AI regression: 248 passed / 806.341 s. Original: 95 / 113.375 s, clean sibl
 ### Sprint 7 publication
 Implementation ad06cf10b6b241beb1f14517e0072cc335da6203 published and verified on origin/ai-v1/hybrid-panels and tag ai-v1-sprint7-review. Sprint 7 software and automated/evaluated acceptance complete; 19/20 = 95%, with user desktop/mobile verification deliberately outstanding. AI API release startup and new route verified; original API and both frontends return HTTP 200. No subsequent sprint started. Final report: docs/SPRINT7_REPORT.md.
 
+## Sprint 10 — independent hosted virtual try-on
+Directly authorized by the user. Gate: successful real inference on the official fashn-ai/fashn-vton-1.5 Space is required before integration. Existing try-on service currently stores private owner-scoped preparation images and truthfully reports generation unavailable. No core pipeline modifications are authorized.
+
+Current checklist: 3/20 = 15%.
+- [x] Audit AGENTS/PROGRESS and existing try-on service/router/tests
+- [x] Inspect official Space source/runtime and Gradio API contract
+- [x] Prepare isolated E: client and official paired demo images; submit one real test
+- [ ] Receive and visually inspect a real generated output
+- [ ] Record working endpoint, configuration, latency and availability
+- [ ] Implement modular hosted adapter after successful gate
+- [ ] Implement explicit external-photo consent
+- [ ] Reuse upload/select/category inputs
+- [ ] Add responsive before/after generation interface
+- [ ] Implement nonblocking queued/processing/completed/failed states
+- [ ] Handle image/category validation
+- [ ] Handle quota/timeout/unavailable/invalid responses with limited retries
+- [ ] Persist results and support save/download
+- [ ] Enforce owner/project access
+- [ ] Test hosted adapter and failure paths
+- [ ] Pass relevant integration/UI tests
+- [ ] Verify desktop/mobile workflow
+- [ ] Pass full regression and original preservation checks
+- [ ] Finalize report and genuine evidence
+- [ ] Commit/push and verify references
+
+Official runtime reports RUNNING, zero-a10g; Space revision a5c2a51f8f982b641a339cf228999de01db0dcaa. Endpoint /try_on accepts category tops/bottoms/one-pieces, garment_photo_type model/flat-lay, num_timesteps, guidance_scale, seed and segmentation_free. Server fixes num_samples=1. Probe uses paired example 3 supplied by the official demo, tops/flat-lay, 20 steps, guidance 1.5, seed 42, segmentation-free true. No private user photographs or credentials supplied. gradio_client 2.7.2 installed only in E:\EcoStitch-local\sprint10-env; application environments unchanged. Raw metadata/source/API/probe files and demo assets are under E:\EcoStitch-local\sprint10. No application integration before the gate passes.
+
 ## Dashboard and Green Meter redesign
 
 Replaced the floating navigation with a desktop sidebar and mobile menu. The dashboard shows three saved-project and impact figures, real garment thumbnails, readable statuses and direct project actions. Green Meter shows stored contribution totals, dates and weight provenance. Completion and impact calculations remain in the existing API.
 
 Verified in Edge on the signed-in workspace: dashboard thumbnails and totals, My Projects, continuing a saved garment into mask review, Green Meter history and theme switching. Captured desktop before and after views locally. The before image shows the lower dashboard. The requested exact-width matrix is pending because the shared browser switched to another active tab during viewport setup. Local regression results: 24 JavaScript and 8 Python tests passed. The sidebar discovers the locally integrated Sprint 10 try-on entry when present in the checkout.
+
+## AI V1 upcycling workflow redesign
+
+Nine compact stages now use a saved-project timeline. Actual-fabric review stays mandatory, with a reversible flag for the previous Cutting View. Products, Preview and Finish use the existing verified recommendations, cutting, sewing and completion services. Active inference and preview requests show task-specific loading feedback and rotating tips. The panel review tracks the initiating garment and revision, so a previous project's response cannot advance the current one.
+
+Regression results: 24 JavaScript UI tests, 263 AI V1 backend tests and 95 V0 backend tests passed. A short Windows temporary path resolved the initial fixture path-length failure. Isolated Edge verified all five categories through recommendations and the short-sleeve path through completion and saved-project recovery. Captures cover both themes at 1366 × 768, 1920 × 1080 and 390 × 844. See [the workflow report](docs/UPCYCLING_UX_REPORT.md) for Edge evidence, limits and the Git checkpoint `refs/checkpoints/before-upcycling-ux`.
+
+### Compact upcycling follow-up
+
+The collapsible sidebar contains account, theme and sign-out controls. Upload shows Continue and in-image Retry after selection. Review copy and dialogs were simplified, recommendations use a 1% reserve, and cutting prefers lower, left-aligned placements when geometry permits. Preview offers a revision-checked photo overlay. Completion shows the saved Green Meter weight. AI V1 runs at web 8081 and API 8001, including the default Google callback.

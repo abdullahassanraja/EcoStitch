@@ -53,7 +53,7 @@ async def authentication_boundary(request, call_next):
     from app.services import auth_service
     if request.method=='OPTIONS':return await call_next(request)
     origin=request.headers.get('origin')
-    allowed={auth.frontend(),'http://localhost:8080','http://127.0.0.1:8080','http://localhost:8000','http://127.0.0.1:8000'}
+    allowed={auth.frontend(),'http://localhost:8081','http://127.0.0.1:8081','http://localhost:8001','http://127.0.0.1:8001'}
     if request.method not in ('GET','HEAD','OPTIONS') and origin and origin not in allowed:
         return JSONResponse({'detail':'Request origin is not allowed'},status_code=403)
     protected=request.url.path.startswith(('/local/','/garments/','/marketplace/','/try-on/')) or request.url.path in ('/generate-panels','/generate-ai-mockup','/export-pdf')
@@ -114,7 +114,7 @@ async def authentication_boundary(request, call_next):
 # Enable CORS for frontend applications (Flutter web, local dev, mobile emulators)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[auth.frontend(), "http://127.0.0.1:8080", "http://localhost:8080"],
+    allow_origins=[auth.frontend(), "http://127.0.0.1:8081", "http://localhost:8081"],
     allow_origin_regex=r"^http://(localhost|127\.0\.0\.1):[0-9]+$",
     allow_credentials=True,
     allow_methods=["*"],

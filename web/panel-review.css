@@ -18,7 +18,7 @@
 .hybrid-controls label { display:grid;gap:6px;font-size:.8rem; }
 .hybrid-controls :is(input,select) { box-sizing:border-box;min-width:0;width:100%;padding:10px;border:1px dashed #829184;border-radius:12px;background:var(--surface-gray,#f2f4ef);color:var(--text-primary,#17261f);font:inherit; }
 .hybrid-controls button { width:100%;min-height:42px;padding:10px 14px;font:inherit;font-size:.8rem; }
-#panels-screen #panel-confirm { background:#ceff00;color:#101313;font-weight:700; }
+#panels-screen #panel-confirm { background:#ceff00;color:var(--on-lime);font-weight:700; }
 #panel-provenance { font-size:.7rem;letter-spacing:.05em;font-weight:700; }
 #panel-review-message,#panel-metrics { font-size:.78rem;line-height:1.55;margin:0;overflow-wrap:anywhere; }
 #panel-save-status { margin:0;font-size:.72rem; }

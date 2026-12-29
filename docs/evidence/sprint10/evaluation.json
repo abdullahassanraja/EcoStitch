@@ -1,0 +1,100 @@
+{
+  "space": "fashn-ai/fashn-vton-1.5",
+  "tested_revision": "a5c2a51f8f982b641a339cf228999de01db0dcaa",
+  "client_version": "2.7.2",
+  "endpoint": "/try_on",
+  "provenance": "Official paired demo example 3 for successful automated tests; example 5 for the denied bottoms attempt. No private user photos used by automation.",
+  "configuration": {
+    "category": "tops",
+    "garment_photo_type": "flat-lay",
+    "num_timesteps": 20,
+    "guidance_scale": 1.5,
+    "seed": 42,
+    "segmentation_free": true,
+    "num_samples": 1
+  },
+  "standalone": {
+    "success": true,
+    "wall_seconds": 41.688,
+    "output": {
+      "width": 576,
+      "height": 823,
+      "format": "WEBP",
+      "sha256": "0902c0a75ed9528fe3cbdcd086cd3beecb98c7f2977fce49ca1ddc8fd8845791"
+    }
+  },
+  "app": {
+    "status": "completed",
+    "worker_seconds": 24.965,
+    "submit_seconds": 0.177,
+    "wall_seconds_including_poll_save_download": 25.814,
+    "states": [
+      "queued",
+      "processing",
+      "completed"
+    ],
+    "concurrent_api_latency_seconds": [
+      0.073,
+      0.043,
+      0.061,
+      0.047,
+      0.048,
+      0.055,
+      0.066,
+      0.073
+    ],
+    "saved": true,
+    "download_verified": true,
+    "output": {
+      "width": 576,
+      "height": 823,
+      "format": "JPEG",
+      "sha256": "9cb38f3a4986a1325ac963f69597cfaeacfc94818b52a89fd6731b650a5be3c5"
+    }
+  },
+  "additional_category": {
+    "category": "bottoms",
+    "status": "failed",
+    "error_code": "quota",
+    "wall_seconds": 15.716,
+    "result_returned": false,
+    "automatic_resubmissions": 0
+  },
+  "one_pieces": {
+    "attempted": false,
+    "reason": "Stopped further hosted calls after free GPU quota was exhausted"
+  },
+  "browser": {
+    "desktop": "Verified at 1280x720",
+    "mobile": "iPhone SE emulation 375x667; not a physical phone test",
+    "observed_user_preview_worker_seconds": 44.602,
+    "private_photo_screenshots": "Local only: E:/EcoStitch-local/sprint10; not committed",
+    "privacy_safe_form_screenshots": [
+      "desktop-form.png",
+      "mobile-form.png"
+    ]
+  },
+  "tests": {
+    "initial_full": {
+      "tests": 259,
+      "failures": 1,
+      "seconds": 912.719,
+      "reason": "New test compared POST upload response against GET stored-document presentation; corrected to compare GET before/after. No project mutation."
+    },
+    "final_full": "Pending two disjoint partitions of 121 and 138 tests",
+    "original": {
+      "passed": 95,
+      "seconds": 156.001
+    },
+    "node_ui": {
+      "passed": 18,
+      "milliseconds": 377.4086
+    }
+  },
+  "limitations": [
+    "Third-party public free GPU service; quota currently exhausted",
+    "Actual successful inference verified for tops only",
+    "Bottoms quality unverified; one-pieces not attempted",
+    "Illustrative synthesis, not fit, identity, texture or physical-size validation"
+  ]
+}

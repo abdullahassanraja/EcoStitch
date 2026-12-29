@@ -2,6 +2,7 @@
 (() => {
   const el=id=>document.getElementById(id), screen=el('measurements-screen');
   const canvas=el('landmark-editor'),ctx=canvas.getContext('2d'),mode=el('measurement-mode');
+  const size=el('measurement-size');
   const status=el('measurement-message'),confirm=el('measurement-confirm'),selection=el('landmark-selection');
   let state=null,points=[],photo=null,result=null,selected=0,dragging=false,busy=false,version=0,timer;
   let previewValid=false,confirmed=false;
@@ -21,7 +22,7 @@
   function controls(){
     screen.querySelectorAll('button,input,select').forEach(control=>control.disabled=busy);
     confirm.disabled=busy||!previewValid;
-    el('measurement-confirm-label').textContent=busy?'Saving…':confirmed?'Continue':'Confirm measurements';
+    el('measurement-confirm-label').textContent=busy&&state?'Working…':'Continue';
   }
   function coordinates(){
     selection.value=String(selected);
@@ -42,15 +43,16 @@
     result=value;
     const container=el('measurement-results');container.replaceChildren();
     const basis=document.createElement('p');basis.className='measurement-basis';
-    basis.textContent=mode.value==='quick'?'Approximate · standard-size template':mode.value==='manual'?'Manual scale · region geometry estimated':'Calibrated planar estimate · physical accuracy unverified';container.append(basis);
+    basis.textContent=mode.value==='quick'?`Approximate · size ${value.calibration.template_size} template`:mode.value==='manual'?'Manual scale · region geometry estimated':'Calibrated planar estimate · physical accuracy unverified';container.append(basis);
     const list=document.createElement('dl');
     for(const [key,number] of Object.entries(value.dimensions_cm)){
       const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key.replace(/_cm$/,'').replaceAll('_',' ');dd.textContent=number.toFixed(1)+' cm';list.append(dt,dd);
     }
-    const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent='Visible fabric area';dd.textContent=value.visible_area_cm2.toFixed(1)+' cm²';list.append(dt,dd);container.append(list);draw();
+    const dt=document.createElement('dt'),dd=document.createElement('dd');dt.className=dd.className='measurement-total';dt.textContent='Visible fabric area';dd.textContent=value.visible_area_cm2.toFixed(1)+' cm²';list.append(dt,dd);container.append(list);draw();
   }
   function payload(){
     return {prediction_id:state.prediction.id,points:points.map(({name,x,y})=>({name,x,y})),mode:mode.value,
+      size_label:mode.value==='quick'?size.value:null,
       manual:mode.value==='manual'?{width_cm:Number(el('measurement-width').value),height_cm:Number(el('measurement-height').value)}:null,
       plane_confirmed:el('measurement-plane').checked,expected_confirmation_id:state.confirmed?.id||null};
   }
@@ -84,18 +86,22 @@
       const scale=Math.min(1,1000/Math.max(image.naturalWidth,image.naturalHeight));canvas.width=Math.round(image.naturalWidth*scale);canvas.height=Math.round(image.naturalHeight*scale);
       points.forEach((p,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=`${i+1}. ${p.name.replaceAll('_',' ')}${p.source==='geometric'?' · estimated':''}`;selection.append(option);});
       mode.value=value.confirmed?.measurements.mode||'quick';
+      size.replaceChildren(...value.available_sizes.map(label => new Option(label, label)));
+      size.value=value.size_label;
       const manual=value.confirmed?.measurements.calibration.manual_dimensions;
       el('measurement-width').value=manual?.width_cm||'';el('measurement-height').value=manual?.height_cm||'';
       el('measurement-plane').checked=Boolean(value.confirmed?.measurements.calibration.plane_confirmed);
       modeFields();coordinates();draw();
-      if(value.confirmed){confirmed=true;previewValid=true;showResults(value.confirmed.measurements);status.textContent='Saved confirmation. Continue or correct the anchors.';}
+      const calibration=value.confirmed?.measurements.calibration;
+      const needsMaxiUpdate=calibration?.template_garment_type==='maxi_dress'&&calibration.template_scope!=='full_dress';
+      if(value.confirmed&&!needsMaxiUpdate){confirmed=true;previewValid=true;showResults(value.confirmed.measurements);status.textContent='Saved confirmation. Continue or correct the anchors.';}
       else await preview(ticket);
     }catch(error){if(ticket===version)status.textContent=error.message;}
     finally{if(ticket===version){busy=false;controls();}}
   }
-  function modeFields(){el('measurement-manual').hidden=mode.value!=='manual';el('measurement-calibration').hidden=mode.value!=='accurate';}
+  function modeFields(){el('measurement-quick').hidden=mode.value!=='quick';el('measurement-manual').hidden=mode.value!=='manual';el('measurement-calibration').hidden=mode.value!=='accurate';}
   mode.addEventListener('change',()=>{modeFields();changed();});
-  for(const id of ['measurement-width','measurement-height','measurement-plane'])el(id).addEventListener('change',changed);
+  for(const id of ['measurement-size','measurement-width','measurement-height','measurement-plane'])el(id).addEventListener('change',changed);
   selection.addEventListener('change',()=>{selected=Number(selection.value);coordinates();draw();});
   for(const [id,key] of [['landmark-x','x'],['landmark-y','y']])el(id).addEventListener('change',()=>{if(points[selected]){points[selected][key]=Number(el(id).value);coordinates();changed();}});
   el('measurement-reset').addEventListener('click',()=>{if(state){points=structuredClone(state.prediction.points);coordinates();changed();}});
@@ -108,14 +114,17 @@
   });
   canvas.addEventListener('pointermove',event=>{if(!dragging||busy)return;const p=position(event);points[selected].x=Math.max(0,Math.min(photo.naturalWidth-1,p.x));points[selected].y=Math.max(0,Math.min(photo.naturalHeight-1,p.y));coordinates();changed();});
   for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,()=>{dragging=false;});
+  function continueToDamage(){
+    document.dispatchEvent(new CustomEvent('eco:measurements-confirmed', {detail:{garmentId:state.garment_id,sizeLabel:state.size_label}}));
+  }
   confirm.addEventListener('click',async()=>{
     if(busy||!previewValid)return;
-    if(confirmed){document.dispatchEvent(new CustomEvent('eco:measurements-confirmed'));return;}
+    if(confirmed){continueToDamage();return;}
     const ticket=++version;busy=true;controls();let advance=false;
     try{const value=await request(endpoint('confirm'),payload());if(ticket===version){state=value;confirmed=true;advance=true;status.textContent='Measurements saved.';}}
     catch(error){if(ticket===version){previewValid=false;status.textContent=error.message;}}
     finally{if(ticket===version){busy=false;controls();}}
-    if(advance&&ticket===version)document.dispatchEvent(new CustomEvent('eco:measurements-confirmed'));
+    if(advance&&ticket===version)continueToDamage();
   });
   document.addEventListener('eco:segmentation-changed',event=>{if(state?.garment_id===event.detail.garment_id&&state.segmentation_confirmation_id!==event.detail.confirmed?.id){++version;clearTimeout(timer);confirmed=false;previewValid=false;state=null;}});
   window.EcoMeasurements={open,isConfirmed:id=>Boolean(state?.garment_id===id&&confirmed&&!busy&&previewValid)};

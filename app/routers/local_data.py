@@ -50,6 +50,22 @@ def project(garment_id: str):
     return garment
 
 
+class ProjectName(BaseModel):
+    name: str = Field(max_length=80)
+
+
+@router.put('/garments/{garment_id}/name')
+def rename_project(garment_id: str, payload: ProjectName):
+    name = payload.name.strip()
+    if not name:
+        raise HTTPException(status_code=422, detail='Enter a project name.')
+    try:
+        local_store.update_garment_status(garment_id, {'project_name': name})
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail='Garment not found') from exc
+    return {'project_name': name}
+
+
 @router.get('/sizes/{garment_type}')
 def sizes(garment_type: str):
     try:

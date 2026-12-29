@@ -1,6 +1,135 @@
 {
   "version": 1,
   "products": {
+    "cardholder": {
+      "version": 1,
+      "canvas": [
+        780,
+        480
+      ],
+      "components": [
+        {
+          "name": "Front body",
+          "patch": "1:1",
+          "uv": [
+            0.07,
+            0.1,
+            0.93,
+            0.9
+          ],
+          "quad": [
+            [
+              42,
+              115
+            ],
+            [
+              362,
+              105
+            ],
+            [
+              370,
+              355
+            ],
+            [
+              50,
+              365
+            ]
+          ],
+          "shading": 0.1,
+          "stitching": true
+        },
+        {
+          "name": "Front pocket",
+          "patch": "2:1",
+          "uv": [
+            0.07,
+            0.1,
+            0.93,
+            0.9
+          ],
+          "quad": [
+            [
+              46,
+              195
+            ],
+            [
+              366,
+              185
+            ],
+            [
+              374,
+              355
+            ],
+            [
+              54,
+              365
+            ]
+          ],
+          "shading": 0.1,
+          "stitching": true
+        },
+        {
+          "name": "Back body",
+          "patch": "1:2",
+          "uv": [
+            0.07,
+            0.1,
+            0.93,
+            0.9
+          ],
+          "quad": [
+            [
+              405,
+              115
+            ],
+            [
+              725,
+              105
+            ],
+            [
+              733,
+              355
+            ],
+            [
+              413,
+              365
+            ]
+          ],
+          "shading": 0.1,
+          "stitching": true
+        },
+        {
+          "name": "Back pocket",
+          "patch": "2:2",
+          "uv": [
+            0.07,
+            0.1,
+            0.93,
+            0.9
+          ],
+          "quad": [
+            [
+              409,
+              195
+            ],
+            [
+              729,
+              185
+            ],
+            [
+              737,
+              355
+            ],
+            [
+              417,
+              365
+            ]
+          ],
+          "shading": 0.1,
+          "stitching": true
+        }
+      ]
+    },
     "everyday_tote": {
       "version": 1,
       "canvas": [

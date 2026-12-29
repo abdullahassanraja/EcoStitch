@@ -14,6 +14,9 @@
   function show(panel){
     selected=panel.id;const text=description(panel);tooltip.hidden=true;if(info.textContent!==text)info.textContent=text;
     svg.querySelectorAll('[data-pattern]').forEach(n=>n.classList.toggle('selected',n.dataset.pattern===panel.id));
+    for(const chip of el('pattern-piece-list').children){
+      chip.setAttribute('aria-pressed',String(chip.dataset.pattern===selected));
+    }
   }
   function draw(){
     if(!value)return;svg.replaceChildren();
@@ -49,24 +52,29 @@
   function renderList(){
     const list=el('pattern-piece-list');list.replaceChildren();
     value.panels.forEach(p=>{const button=document.createElement('button');button.type='button';button.className='pattern-piece-chip';
+      button.setAttribute('data-pattern',p.id);button.setAttribute('aria-pressed',String(selected===p.id));
       button.textContent=p.id+' · '+p.name;button.addEventListener('click',()=>{const target=svg.querySelector(`[data-pattern="${p.id}"] polygon`);target.focus();info.textContent=description(p);});list.append(button);});
-    if(selected){const p=value.panels.find(p=>p.id===selected);if(p)info.textContent=description(p);}
+    if(selected){const p=value.panels.find(p=>p.id===selected);if(p)show(p);}
   }
   async function open(id){
     const ticket=++version;value=null;selected=null;tooltip.hidden=true;svg.replaceChildren();info.textContent='Loading illustrative patterns…';el('pattern-piece-list').replaceChildren();
     setZoom(1);
-    el('pattern-warning').textContent='Illustrative templates only. Recommendations use confirmed Cutting View geometry.';
+    el('pattern-retry').hidden=true;
+    el('pattern-warning').textContent='Illustrative patterns. Available fabric is verified separately.';
     try{
       const data=await window.EcoSegmentation.request(`/garments/${id}/panels/patterns`);
       if(ticket!==version)return;
       value=data;
-      draw();el('pattern-warning').textContent=data.notice;
-      info.textContent='Hover, tap or focus a panel to inspect its ID, name, dimensions and illustrative area.';
-    }catch(error){if(ticket===version)info.textContent=error.message+' Cutting View remains available.';}
+      draw();el('pattern-warning').textContent='Illustrative patterns. Front and back templates add no available fabric.';
+      info.textContent='';
+    }catch(error){if(ticket===version){
+      info.textContent=error.message+(window.ECOSTITCH_LEGACY_CUTTING_VIEW===true?' Cutting View remains available.':' Available fabric review remains available.');
+      el('pattern-retry').hidden=false;
+    }}
   }
   el('pattern-retry').addEventListener('click',()=>{const id=el('pattern-view-panel').dataset.garmentId;if(id)open(id);});
   function setZoom(next){
-    zoom=Math.max(1,Math.min(3,next));svg.style.width=zoom*100+'%';svg.style.maxHeight=zoom===1?'480px':'none';
+    zoom=Math.max(1,Math.min(3,next));svg.style.width=zoom*100+'%';svg.setAttribute('data-fit',String(zoom===1));
     el('pattern-fit').textContent=zoom===1?'Fit entire sheet':Math.round(zoom*100)+'% · Fit sheet';
     el('pattern-zoom-out').disabled=zoom===1;el('pattern-zoom-in').disabled=zoom===3;
     if(zoom===1)el('pattern-stage').scrollTo?.({left:0,top:0});tooltip.hidden=true;

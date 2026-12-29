@@ -1,7 +1,7 @@
 """Completion events, not uploads, contribute to the local Green Meter."""
 import json
 from app.services import local_store
-from app.services.recommendations import fingerprint
+from app.services.recommendations import fingerprint, PLANNING_IDS
 
 # Editable project defaults, not measured garment weights or lifecycle factors.
 # Jeans=2 kg follows the supplied SRS BR-11 example. Users can report their own weight.
@@ -30,6 +30,8 @@ def complete(garment_id,weight_kg=None):
         if not row or not visible(json.loads(row['document'])):raise LookupError('Garment not found')
         garment=json.loads(row['document'])
         selected=garment.get('selected_product')
+        if selected and (selected.get('preview_only') or selected.get('id') in PLANNING_IDS):
+            raise ValueError('Prototype plans require pattern and fit review before completion')
         if not selected:raise ValueError('Choose a recommended product before completing the upcycle')
         if selected['source_fingerprint']!=fingerprint(garment['computed_panels']):
             raise ValueError('Source panels changed; choose a product again')

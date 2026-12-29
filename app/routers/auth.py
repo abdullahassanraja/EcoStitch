@@ -14,8 +14,8 @@ from app.services import auth_service as auth, local_store
 router=APIRouter(prefix='/auth',tags=['Authentication'])
 
 
-def frontend():return os.getenv('FRONTEND_URL','http://127.0.0.1:8080').rstrip('/')
-def callback():return os.getenv('GOOGLE_REDIRECT_URI','http://127.0.0.1:8000/auth/google/callback')
+def frontend():return os.getenv('FRONTEND_URL','http://127.0.0.1:8081').rstrip('/')
+def callback():return os.getenv('GOOGLE_REDIRECT_URI','http://127.0.0.1:8001/auth/google/callback')
 def configured():return bool(os.getenv('GOOGLE_CLIENT_ID','').strip() and os.getenv('GOOGLE_CLIENT_SECRET','').strip())
 def token_of(request):return request.headers.get('authorization','').removeprefix('Bearer ') if request.headers.get('authorization','').startswith('Bearer ') else request.cookies.get(auth.COOKIE)
 

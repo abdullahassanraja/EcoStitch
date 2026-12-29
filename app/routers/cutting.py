@@ -49,6 +49,12 @@ def confirm(garment_id:str,payload:Confirm):
     return run(cutting_store.confirm,garment_id,payload.preview_id)
 
 
+@router.get('/cutting-photo-overlay.png')
+def photo_overlay(garment_id: str, preview_id: str = Query(min_length=1, max_length=64)):
+    raw = run(cutting_store.photo_overlay, garment_id, preview_id)
+    return Response(raw, media_type='image/png', headers={'Cache-Control': 'private, no-store'})
+
+
 @router.get('/cutting-pattern.pdf')
 def pdf(garment_id:str,paper:str=Query(default='A4',pattern='^(A4|Letter)$')):
     raw=run(cutting_store.pdf,garment_id,paper)

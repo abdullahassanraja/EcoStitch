@@ -57,6 +57,7 @@ test('hover reveals ID, name, dimensions, illustrative area and per-dimension fa
 test('tap, focus, arrow keys and Escape expose the same panel details',async()=>{
   const f=fixture();await f.window.EcoPatternView.open('p');const hits=f.elements.get('pattern-preview').querySelectorAll('polygon[tabindex]');
   hits[0].focus();assert.match(f.elements.get('pattern-selection').textContent,/A1/);
+  assert.equal(f.elements.get('pattern-piece-list').children[0].attrs['aria-pressed'],'true');
   hits[0].fire('keydown',{key:'ArrowRight'});assert.equal(f.document.activeElement,hits[1]);assert.match(f.elements.get('pattern-selection').textContent,/B1 · Sleeve A/);
   hits[1].fire('click',{clientX:30,clientY:30});assert.equal(f.elements.get('pattern-tooltip').hidden,true);
   hits[1].fire('keydown',{key:'Escape'});assert.equal(f.elements.get('pattern-tooltip').hidden,true);
@@ -71,11 +72,11 @@ test('unit conversion changes displayed lengths while retaining cm² template ar
 test('fit-sheet and zoom controls change only the presentation scale',async()=>{
   const f=fixture();await f.window.EcoPatternView.open('p');const svg=f.elements.get('pattern-preview');
   assert.equal(svg.style.width,'100%');f.elements.get('pattern-zoom-in').fire('click');assert.equal(svg.style.width,'125%');
-  f.elements.get('pattern-fit').fire('click');assert.equal(svg.style.width,'100%');assert.equal(svg.style.maxHeight,'480px');
+  f.elements.get('pattern-fit').fire('click');assert.equal(svg.style.width,'100%');assert.equal(svg.attrs['data-fit'],'true');
   assert.deepEqual(f.requests,['/garments/p/panels/patterns']);
 });
 
-test('illustration failure leaves an explicit Cutting View fallback; plain reload needs no texture assets',async()=>{
-  const failed=fixture(true);await failed.window.EcoPatternView.open('p');assert.match(failed.elements.get('pattern-selection').textContent,/Cutting View remains available/);
+test('illustration failure leaves an explicit available-fabric fallback; plain reload needs no texture assets',async()=>{
+  const failed=fixture(true);await failed.window.EcoPatternView.open('p');assert.match(failed.elements.get('pattern-selection').textContent,/Available fabric review remains available/);
   const f=fixture();await f.window.EcoPatternView.open('p');await f.window.EcoPatternView.open('p');assert.equal(f.revoked.length,0);assert.equal(f.elements.get('pattern-preview').querySelectorAll('*').some(n=>n.tag==='image'),false);
 });

@@ -22,19 +22,17 @@
       return data;
     }
     function showMode(next){
-      mode=next;byId('auth-form').reset();byId('auth-error').textContent='';byId('auth-notice').textContent='';byId('auth-password').type='password';byId('auth-show-password').textContent='Show';
+      mode=next;dialog.dataset.mode=next;byId('auth-form').reset();byId('auth-error').textContent='';byId('auth-notice').textContent='';byId('auth-password').type='password';byId('auth-show-password').textContent='Show';
       const signup=mode==='register',forgot=mode==='forgot',reset=mode==='reset';
-      byId('auth-title').textContent=signup?'A fresh beginning.':forgot?'Let’s get you back.':reset?'A fresh password.':'Welcome back.';
-      byId('auth-description').textContent=signup?'Create your personal workspace. Make less waste and more possibilities.':forgot?'Enter your account email. We’ll send a one-use reset link.':reset?'Choose a new password for your account.':'Sign in to your own little corner of circular fashion.';
+      byId('auth-title').textContent=signup?'Create an account':forgot?'Reset password':reset?'Choose a new password':'Sign in';
       byId('auth-name-label').hidden=!signup;byId('auth-password-help').hidden=!(signup||reset);
       byId('auth-password-label').hidden=forgot;byId('auth-password').required=!forgot;
       byId('auth-email-label').hidden=reset;byId('auth-email').required=!reset;
       byId('btn-google-auth').hidden=forgot||reset;dialog.querySelector('.auth-divider').hidden=forgot||reset;
       byId('auth-forgot').hidden=mode!=='login';
       byId('auth-password').minLength=(signup||reset)?10:1;byId('auth-password').autocomplete=(signup||reset)?'new-password':'current-password';
-      byId('auth-submit').replaceChildren(document.createTextNode(signup?'Create my account':forgot?'Send reset link':reset?'Save new password':'Sign in'));
-      const arrow=document.createElement('span');arrow.textContent='↗';byId('auth-submit').append(arrow);
-      byId('auth-switch-label').textContent=(forgot||reset)?'Remember your password?':signup?'Already part of the change?':'New to EcoStitch?';
+      byId('auth-submit').textContent=signup?'Create account':forgot?'Send reset link':reset?'Save new password':'Sign in';
+      byId('auth-switch-label').textContent=(forgot||reset)?'Remember your password?':signup?'Already have an account?':'New to EcoStitch?';
       byId('auth-switch').textContent=(signup||forgot||reset)?'Sign in':'Create an account';
     }
     document.querySelectorAll('[data-auth]').forEach(button=>button.addEventListener('click',()=>{showMode(button.dataset.auth);dialog.showModal();}));
@@ -71,12 +69,9 @@
     async function openProfile(){
       try{
         const data=await request('/auth/me');window.EcoAuth.user=data.user;
-        byId('account-email').textContent=data.user.email;
-        byId('profile-full-name').value=data.user.name;
-        byId('profile-units').value=data.user.preferences.units;byId('profile-reserve').value=String(data.user.preferences.fabric_reserve);
-        byId('account-verification-status').textContent=data.user.email_verified?'✓ Email verified':'Email address not verified yet';
-        byId('account-verify').hidden=data.user.email_verified;
-        byId('password-settings').hidden=!data.user.has_password;byId('google-password-note').hidden=data.user.has_password;
+        byId('profile-full-name').value = data.user.name;
+        byId('password-settings').hidden = !data.user.has_password;
+        byId('password-change-form').reset();
         byId('profile-result').textContent='';byId('password-result').textContent='';
         if(!byId('account-dialog').open)byId('account-dialog').showModal();
       }catch(error){alert(error.message);}
@@ -86,19 +81,20 @@
     byId('account-close').onclick=()=>byId('account-dialog').close();
     byId('account-profile-form').addEventListener('submit',async event=>{
       event.preventDefault();const button=event.submitter;button.disabled=true;byId('profile-result').textContent='';
-      try{const result=await request('/auth/profile',{name:byId('profile-full-name').value.trim(),preferences:{units:byId('profile-units').value,fabric_reserve:Number(byId('profile-reserve').value)}},'PUT');window.EcoAuth.user=result.user;document.dispatchEvent(new CustomEvent('eco:preferences-changed',{detail:result.user.preferences}));byId('account-name').textContent=result.user.name;byId('profile-result').textContent='Saved. Your preferences will apply to the next panel view and recommendations.';}
+      try {
+        const {user} = await request('/auth/profile', {name: byId('profile-full-name').value.trim()}, 'PUT');
+        window.EcoAuth.user = user;
+        byId('account-name').textContent = user.name;
+        byId('profile-full-name').value = user.name;
+        byId('profile-result').textContent = 'Name updated.';
+      }
       catch(error){byId('profile-result').textContent=error.message;}finally{button.disabled=false;}
     });
-    byId('account-verify').onclick=async()=>{
-      byId('account-verify').disabled=true;
-      try{const result=await request('/auth/send-verification',{});byId('profile-result').textContent=result.message;}
-      catch(error){byId('profile-result').textContent=error.message;}finally{byId('account-verify').disabled=false;}
-    };
     byId('password-change-form').addEventListener('submit',async event=>{
       event.preventDefault();byId('password-result').textContent='';
       if(byId('password-new').value!==byId('password-confirm').value){byId('password-result').textContent='New passwords do not match.';return;}
       const button=event.submitter;button.disabled=true;
-      try{await request('/auth/change-password',{current_password:byId('password-current').value,new_password:byId('password-new').value});byId('password-change-form').reset();byId('password-result').textContent='Password updated. Your other sessions have been signed out.';}
+      try{await request('/auth/change-password',{current_password:byId('password-current').value,new_password:byId('password-new').value});byId('password-change-form').reset();byId('password-result').textContent='Password updated.';}
       catch(error){byId('password-result').textContent=error.message;}finally{button.disabled=false;}
     });
     const fragment=new URLSearchParams(location.hash.slice(1));

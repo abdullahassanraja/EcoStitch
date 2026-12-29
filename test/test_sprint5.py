@@ -49,16 +49,30 @@ class Sprint5Tests(unittest.TestCase):
         before=json.dumps(panels,sort_keys=True)
         self.assertIsNone(rec.pack(panels,[rec.piece('Pouch body',20,14,2)]))
         self.assertEqual(json.dumps(panels,sort_keys=True),before)
+    def test_dress_back_estimate_is_separate_from_cutting_candidates(self):
+        panels = [
+            {**stock(25,18),'name':'Bodice'},
+            {**stock(10,12),'id':'V2','name':'Skirt'},
+        ]
+        result = rec.recommend({**self.garment('wool',panels),'garment_type':'maxi_dress'},1)
+        self.assertEqual(result['source_area_cm2'],570)
+        self.assertEqual(result['estimated_front_back_area_cm2'],1140)
+        self.assertIn('coaster',{p['id'] for p in result['candidates']})
+        self.assertNotIn('zip_pouch',{p['id'] for p in result['candidates']})
+        self.assertIn('zip_pouch',{p['id'] for p in result['back_options']})
+        self.assertTrue(all(not row['id'].startswith('back-')
+                            for product in result['candidates'] for row in product['layout']))
     def test_no_fit_explains_area_or_geometry_for_all_products(self):
         result=rec.recommend(self.garment(panels=[stock(3,500)]))
         self.assertEqual(result['candidates'],[])
-        self.assertEqual(len(result['excluded']),len(rec.CATALOGUE))
+        self.assertEqual(len(result['excluded']),len(rec.CATALOGUE)+len(rec.planning_products())-1)
         self.assertTrue(all(p['reason'] in ('insufficient_area','no_layout_found','fabric_suitability') for p in result['excluded']))
     def test_small_sizes_fit_narrow_leg_stock_without_forcing_regular_sizes(self):
         panels=[stock(18,64),{**stock(19,64),'id':'V2'}]
         result=rec.recommend(self.garment(panels=panels))
         ids={p['id'] for p in result['candidates']}
-        self.assertTrue({'small_pouch','pocket_tote'}<=ids)
+        self.assertTrue({'small_pouch','cardholder'}<=ids)
+        self.assertNotIn('pocket_tote',ids)
         self.assertNotIn('zip_pouch',ids)
     def test_recommendation_does_not_mutate_reviewed_source(self):
         garment=self.garment();before=json.dumps(garment,sort_keys=True)

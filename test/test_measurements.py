@@ -23,6 +23,18 @@ def scene():
 
 
 class CalibrationTests(unittest.TestCase):
+    def test_quick_maxi_uses_full_dress_length(self):
+        image,mask=scene()
+        anchors=[('upper_L',250,220),('upper_R',549,220),('neck_center',400,220),
+                 ('hem_L',250,619),('hem_R',549,619),('hem_center',400,619)]
+        points=[dict(name=name,x=x,y=y) for name,x,y in anchors]
+        chart=[{'size_label':'M','dimensions':{'panel_width_cm':48,'panel_height_cm':40}}]
+        with patch.object(measurements.local_store,'size_chart',return_value=chart):
+            result=measurements.calculate(image,mask,points,'sleeveless_dress','maxi_dress','M')
+        self.assertEqual(result['dimensions_cm']['length_cm'],128.)
+        self.assertEqual(result['calibration']['template_scope'],'full_dress')
+        self.assertTrue(result['approximate'])
+
     def test_printable_marker_has_physical_size_and_instructions(self):
         svg=calibration.printable_svg()
         for text in ('210mm','297mm','5 cm','100%','same plane'):self.assertIn(text,svg)

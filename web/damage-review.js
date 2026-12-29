@@ -6,7 +6,7 @@
   let state=null,photo=null,alpha=null,layers={},busy=false,valid=false,confirmed=false,version=0,drawing=false,previous=null,timer;
   function layer(){const value=document.createElement('canvas');value.width=photo.naturalWidth;value.height=photo.naturalHeight;return value;}
   const endpoint=action=>`/garments/${state.garment_id}/damage${action?'/'+action:''}`;
-  function controls(){screen.querySelectorAll('button,input,select').forEach(v=>v.disabled=busy);button.disabled=busy||!valid||!ack.checked||Boolean(confirmed&&state?.confirmed?.usable.visible_usable_area_cm2===0);el('damage-confirm-label').textContent=busy?'Saving…':confirmed?(state?.confirmed?.usable.visible_usable_area_cm2===0?'Inspection saved · no usable fabric':'Continue'):'Confirm inspection';}
+  function controls(){screen.querySelectorAll('button,input,select').forEach(v=>v.disabled=busy);button.disabled=busy||!valid||!ack.checked||Boolean(confirmed&&state?.confirmed?.usable.visible_usable_area_cm2===0);el('damage-confirm-label').textContent=busy&&valid?'Working…':confirmed?(state?.confirmed?.usable.visible_usable_area_cm2===0?'Inspection saved · no usable fabric':'Confirm & continue'):'Confirm & continue';}
   async function image(url){const r=await fetch(new URL(url,window.ECOSTITCH_API_BASE).href,{cache:'no-store'});if(!r.ok)throw new Error('Could not load inspection image');const object=URL.createObjectURL(await r.blob());try{const i=new Image();i.src=object;await i.decode();return i;}finally{URL.revokeObjectURL(object);}}
   function draw(){
     if(!photo)return;ctx.clearRect(0,0,editor.width,editor.height);ctx.drawImage(photo,0,0,editor.width,editor.height);
@@ -16,7 +16,7 @@
     context.putImageData(pixels,0,0);ctx.drawImage(combined,0,0,editor.width,editor.height);
   }
   function payload(){return {prediction_id:state.prediction.id,masks:Object.fromEntries(Object.entries(layers).map(([name,c])=>[name,c.toDataURL('image/png')])),clearance_cm:Number(el('damage-clearance').value),review_acknowledged:ack.checked,expected_confirmation_id:state.confirmed?.id||null};}
-  function result(value){el('damage-results').textContent=`Visible usable fabric: ${value.visible_usable_area_cm2.toFixed(1)} cm² · Excluded with clearance: ${value.excluded_with_clearance_cm2.toFixed(1)} cm². ${value.measurement_mode==='quick'?'Approximate size-template scale.':'Uses the confirmed measurement scale.'}`;}
+  function result(value){el('damage-results').textContent=value.visible_usable_area_cm2>0?'':'No usable fabric remains.';}
   async function preview(ticket){try{const value=await request(endpoint('preview'),payload());if(ticket!==version)return;valid=true;result(value);}catch(error){if(ticket===version){valid=false;message.textContent=error.message;}}finally{if(ticket===version)controls();}}
   function changed(){confirmed=false;valid=false;ack.checked=false;const ticket=++version;clearTimeout(timer);controls();el('damage-results').textContent='Recalculating usable fabric…';timer=setTimeout(()=>preview(ticket),300);}
   async function display(value,ticket){
@@ -28,7 +28,7 @@
     const scale=Math.min(1,1000/Math.max(photo.naturalWidth,photo.naturalHeight));editor.width=Math.round(photo.naturalWidth*scale);editor.height=Math.round(photo.naturalHeight*scale);
     category.replaceChildren();value.classes.forEach(name=>{const option=document.createElement('option');option.value=name;option.textContent=name.replaceAll('_',' ');category.append(option);});
     category.value=Object.keys(selected.mask_urls)[0]||value.classes[0];el('damage-clearance').value=value.confirmed?.usable.clearance_cm??.5;ack.checked=Boolean(value.confirmed);confirmed=Boolean(value.confirmed);
-    message.textContent=value.prediction.available?`${value.prediction.detections.length} AI suspicions. Inspect the whole garment; a clean result is not a guarantee.`:'AI inspection unavailable. Add damage manually and explicitly confirm your review.';
+    message.textContent=value.prediction.available?`${value.prediction.detections.length} suspected regions`:'AI inspection unavailable. Check the garment manually.';
     draw();valid=false;if(value.confirmed){valid=true;result(value.confirmed.usable);}else await preview(ticket);
   }
   async function open(id,regenerate=false){const ticket=++version;clearTimeout(timer);busy=true;valid=false;confirmed=false;controls();message.textContent='Inspecting visible fabric…';try{let value=await request(`/garments/${id}/damage`);if(!value.prediction||regenerate)value=await request(`/garments/${id}/damage/predict`,{});if(ticket===version)await display(value,ticket);}catch(error){if(ticket===version)message.textContent=error.message;}finally{if(ticket===version){busy=false;controls();}}}

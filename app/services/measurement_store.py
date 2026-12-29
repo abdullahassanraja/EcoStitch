@@ -3,6 +3,7 @@ import base64
 import json
 from uuid import uuid4
 from app.services import landmarks, local_store, measurements, segmentation, segmentation_store
+from app.services.panel_generator import SIZE_SCALE_FACTORS
 
 
 def schema(db):
@@ -30,6 +31,7 @@ def state(garment_id):
     if prediction and prediction['segmentation_confirmation_id']!=seg_id:prediction=confirmed=None
     if confirmed and (confirmed['segmentation_confirmation_id']!=seg_id or not prediction or confirmed['prediction_id']!=prediction['id']):confirmed=None
     return dict(garment_id=garment_id,segmentation_confirmation_id=seg_id,prediction=prediction,confirmed=confirmed,
+        size_label=garment['size_label'], available_sizes=list(SIZE_SCALE_FACTORS),
         original_image_url=local_store.create_signed_url(garment['image_url']),
         requires_confirmation=confirmed is None)
 
@@ -51,16 +53,17 @@ def predict(garment_id):
     return state(garment_id)
 
 
-def calculate(garment_id,prediction_id,points,mode='quick',manual=None,plane_confirmed=False,**_):
+def calculate(garment_id,prediction_id,points,mode='quick',manual=None,plane_confirmed=False,size_label=None,**_):
     garment,seg,photo,mask=context(garment_id);current=state(garment_id);prediction=current['prediction']
     if not prediction or prediction['id']!=prediction_id:raise ValueError('Landmark prediction changed; reload')
     points=landmarks.validate_points(points,prediction['points'],mask)
-    result=measurements.calculate(photo,mask,points,seg['category'],garment['garment_type'],garment['size_label'],mode,manual,plane_confirmed)
+    size = (size_label.strip().upper() if size_label is not None else garment['size_label']) if mode == 'quick' else garment['size_label']
+    result=measurements.calculate(photo,mask,points,seg['category'],garment['garment_type'],size,mode,manual,plane_confirmed)
     return dict(points=points,measurements=result)
 
 
-def confirm(garment_id,prediction_id,points,mode='quick',manual=None,plane_confirmed=False,expected_confirmation_id=None):
-    result=calculate(garment_id,prediction_id,points,mode,manual,plane_confirmed)
+def confirm(garment_id,prediction_id,points,mode='quick',manual=None,plane_confirmed=False,expected_confirmation_id=None,size_label=None):
+    result=calculate(garment_id,prediction_id,points,mode,manual,plane_confirmed,size_label=size_label)
     before=state(garment_id);identifier=str(uuid4())
     document=dict(**result,id=identifier,garment_id=garment_id,prediction_id=prediction_id,
         segmentation_confirmation_id=before['segmentation_confirmation_id'],confirmed_at=local_store.now())
@@ -71,6 +74,8 @@ def confirm(garment_id,prediction_id,points,mode='quick',manual=None,plane_confi
             raise ValueError('Measurements or segmentation changed; reload before confirming')
         db.execute('INSERT INTO measurement_confirmations VALUES (?,?,?)',(identifier,garment_id,json.dumps(document,allow_nan=False)))
         current.update(measurement_confirmation_id=identifier,damage_prediction_id=None,damage_confirmation_id=None,computed_panels=None,area_summary=None,selected_product=None,ai_mockup_path=None)
+        if mode == 'quick':
+            current['size_label'] = result['measurements']['calibration']['template_size']
         segmentation_store.update_document(db,current)
     return state(garment_id)
 

@@ -32,6 +32,12 @@ class CuttingAPITests(unittest.TestCase):
         self.assertFalse(value['confirmed']);self.assertEqual(len(record['patches']),2)
         for key in ('overlay_url','patch_sheet_url','mockup_url','blank_mockup_url'):
             response=self.client.get(record['assets'][key]);self.assertEqual(response.status_code,200);self.assertTrue(response.content.startswith(b'\x89PNG'))
+        overlay = f'/garments/{self.id}/cutting-photo-overlay.png?preview_id={record["id"]}'
+        response = self.client.get(overlay)
+        self.assertEqual(response.status_code, 200, response.text if not response.is_success else '')
+        with Image.open(io.BytesIO(response.content)) as rendered:
+            self.assertEqual(rendered.size, (300, 400))
+        self.assertEqual(self.client.get(overlay.replace(record['id'], 'stale')).status_code, 409)
         self.assertEqual(self.client.get(self.base).json(),value)
         self.assertEqual(self.client.get(f'/garments/{self.id}/cutting-pattern.pdf').status_code,409)
         self.assertEqual(self.client.post(self.base+'/confirm',json={'preview_id':record['id']}).status_code,422)
@@ -78,6 +84,7 @@ class CuttingAPITests(unittest.TestCase):
             self.assertEqual(self.client.get(self.base).status_code,404)
             self.assertEqual(self.client.post(self.base,json={}).status_code,404)
             self.assertEqual(self.client.get(record['assets']['mockup_url']).status_code,404)
+            self.assertEqual(self.client.get(f'/garments/{self.id}/cutting-photo-overlay.png?preview_id={record["id"]}').status_code,404)
     def test_export_rejects_a_source_revision_race(self):
         record=self.generate()['preview']
         self.client.post(self.base+'/confirm',json={'preview_id':record['id'],'review_acknowledged':True})

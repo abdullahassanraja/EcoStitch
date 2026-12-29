@@ -81,6 +81,18 @@ def generate(garment_id,placements=None,alternate=False,expected_preview_id=None
     return state(garment_id)
 
 
+def photo_overlay(garment_id, preview_id):
+    garment = segmentation_store.project(garment_id)
+    review = state(garment_id)['preview']
+    if not review or review['id'] != preview_id:
+        raise ValueError('Cutting preview changed; reopen the current layout')
+    from PIL import Image
+    from io import BytesIO
+    original = local_store.download_garment_image(garment['image_url'])
+    with Image.open(BytesIO(original)) as photo:
+        return segmentation.png(cutting_geometry.photo_map(photo, review['patches']))
+
+
 def confirm(garment_id,identifier):
     value=state(garment_id);record=value['preview']
     if not record or record['id']!=identifier:raise ValueError('Generate and review the current cutting preview first')
@@ -94,12 +106,24 @@ def confirm(garment_id,identifier):
 
 
 def pdf(garment_id,paper):
+    from app.services import stitching_store
     garment=segmentation_store.project(garment_id);value=state(garment_id);record=value['preview']
     if not record or garment.get('cutting_confirmed_id')!=record['id']:raise ValueError('Review and confirm the cutting preview before exporting')
     data=product_blueprint.blueprint(garment);data['layout']=record['layout']
+    seg=segmentation_store.require_confirmation(garment_id)
+    panels=panel_store.require_confirmation(garment_id)
+    download=local_store.download_garment_image
     data.update(measurement_note=record['scale_note'],measurement_mode=record['measurement_mode'],
-        full_size_patterns=record['full_size_patterns'],
-        cutting_overlay=local_store.download_garment_image(record['assets']['overlay_url']))
+        full_size_patterns=record['full_size_patterns'], project_report={
+            'name':garment.get('project_name') or data['name']+' project',
+            'original':download(garment['image_url']),
+            'segmentation':download(seg['cutout_url']),
+            'source_panels':[(panel,download(panel['texture_url'])) for panel in panels['panels']],
+            'target_pieces':[(patch,download(patch['image_url'])) for patch in record['patches']],
+            'mapping':photo_overlay(garment_id,record['id']),
+            'mockup':download(record['assets']['mockup_url']),
+            'guide':stitching_store.stored(garment_id),
+        })
     raw=product_blueprint.pattern_pdf(data,paper)
     current=segmentation_store.project(garment_id)
     if signature(current)!=record['signature'] or current.get('cutting_confirmed_id')!=record['id'] or current.get('cutting_preview_id')!=record['id']:

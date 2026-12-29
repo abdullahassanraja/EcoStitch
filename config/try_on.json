@@ -1,0 +1,15 @@
+{
+  "space": "fashn-ai/fashn-vton-1.5",
+  "api_name": "/try_on",
+  "tested_revision": "a5c2a51f8f982b641a339cf228999de01db0dcaa",
+  "num_timesteps": 20,
+  "guidance_scale": 1.5,
+  "seed": 42,
+  "segmentation_free": true,
+  "num_samples": 1,
+  "inference_timeout_seconds": 180,
+  "worker_timeout_seconds": 240,
+  "maximum_pending": 3,
+  "automatic_resubmissions": 0,
+  "client_version_tested": "2.7.2"
+}

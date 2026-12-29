@@ -2,7 +2,7 @@
 document.addEventListener('eco:authenticated',()=>{
   const byId=id=>document.getElementById(id),api=window.EcoAuth.api;
   const screen=byId('marketplace-screen'),editor=byId('listing-editor'),detail=byId('listing-detail');
-  let mine=false,page=1,seller=null,editing=null,files=[],previewUrls=[],loading=false,serial=0,detailSerial=0,saving=false;
+  let mine=false,page=1,editing=null,files=[],previewUrls=[],loading=false,serial=0,detailSerial=0,saving=false;
   const money=value=>new Intl.NumberFormat('en-PK',{style:'currency',currency:'PKR',minimumFractionDigits:2,maximumFractionDigits:2}).format(value/100);
   const node=(tag,text,className)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;};
   async function request(path,method='GET',body){
@@ -11,14 +11,13 @@ document.addEventListener('eco:authenticated',()=>{
     return response.json();
   }
   function image(photo,alt){const img=document.createElement('img');img.src=api+photo.url;img.alt=alt;img.loading='lazy';return img;}
-  function controls(){byId('market-browse-tab').classList.toggle('active',!mine);byId('market-mine-tab').classList.toggle('active',mine);byId('market-status-filter').hidden=!mine;byId('market-seller-filter').hidden=!seller;}
+  function controls(){byId('market-browse-tab').classList.toggle('active',!mine);byId('market-mine-tab').classList.toggle('active',mine);byId('market-status-filter').hidden=!mine;}
   async function load(){
     const current=++serial;loading=true;controls();refreshOrderSummary();byId('market-error').textContent='';byId('market-count').textContent='Finding pieces with a second story…';byId('market-grid').replaceChildren();
     byId('market-prev').disabled=byId('market-next').disabled=true;
     const query=new URLSearchParams({query:byId('market-query').value.trim(),sort:byId('market-sort').value,page:String(page),mine:String(mine)});
     if(byId('market-category').value)query.set('category',byId('market-category').value);
     if(mine&&byId('market-status').value)query.set('status',byId('market-status').value);
-    if(seller)query.set('seller',seller.id);
     try{
       const result=await request('/listings?'+query);if(current!==serial)return;
       byId('market-count').textContent=`${result.total} ${mine?'listing':'piece'}${result.total===1?'':'s'} ${mine?'in your collection':'to discover'}`;
@@ -26,7 +25,7 @@ document.addEventListener('eco:authenticated',()=>{
       for(const listing of result.items){
         const card=node('article',undefined,'market-card'),open=node('button',undefined,'market-card-open');open.type='button';open.setAttribute('aria-label','View '+listing.title);
         const art=node('div',undefined,'market-card-image');if(listing.photos.length)art.append(image(listing.photos[0],listing.title));else art.append(node('span','✳','market-no-photo'));
-        const meta=node('div',undefined,'market-card-meta');meta.append(node('small',listing.category),node('h2',listing.title),node('strong',money(listing.price_minor)),node('p',listing.available_stock>0?listing.available_stock+' available':'Sold out'),node('p','Made by '+listing.seller.name));open.append(art,meta);open.onclick=()=>showDetail(listing.id);card.append(open);
+        const meta=node('div',undefined,'market-card-meta');meta.append(node('small',listing.category),node('h2',listing.title),node('strong',money(listing.price_minor)),node('p',listing.available_stock>0?listing.available_stock+' available':'Sold out'));open.append(art,meta);open.onclick=()=>showDetail(listing.id);card.append(open);
         if(mine){const row=node('div',undefined,'market-owner-actions');row.append(node('span',listing.moderation_hidden?'Hidden by admin':listing.status,'market-status '+listing.status));if(listing.moderation_hidden)card.append(node('p','Review reason: '+listing.moderation_reason,'market-note'));
           const edit=node('button','Edit','account-text-button');edit.type='button';edit.disabled=listing.status==='archived';edit.onclick=()=>openEditor(listing);row.append(edit);
           const state=node('button',listing.status==='archived'?'Restore draft':'Archive','account-text-button');state.type='button';state.onclick=async()=>{state.disabled=true;try{await request('/listings/'+listing.id+'/status','POST',{status:listing.status==='archived'?'draft':'archived',version:listing.version});await load();}catch(error){byId('market-error').textContent=error.message;}finally{state.disabled=false;}};row.append(state);card.append(row);
@@ -39,11 +38,10 @@ document.addEventListener('eco:authenticated',()=>{
   function show(){document.dispatchEvent(new Event('eco:marketplace-open'));document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active-screen'));screen.classList.add('active-screen');screen.querySelector('.screen-content').scrollTop=0;page=1;load();}
   byId('btn-open-marketplace').onclick=show;
   byId('market-back').onclick=()=>{++serial;screen.classList.remove('active-screen');document.dispatchEvent(new Event('eco:marketplace-close'));};
-  byId('market-browse-tab').onclick=()=>{mine=false;seller=null;page=1;load();};byId('market-mine-tab').onclick=()=>{mine=true;seller=null;page=1;load();};
+  byId('market-browse-tab').onclick=()=>{mine=false;page=1;load();};byId('market-mine-tab').onclick=()=>{mine=true;page=1;load();};
   byId('market-search-form').onsubmit=event=>{event.preventDefault();page=1;load();};
   for(const name of ['market-category','market-sort','market-status'])byId(name).onchange=()=>{page=1;load();};
   byId('market-prev').onclick=()=>{if(!loading&&page>1){page--;load();}};byId('market-next').onclick=()=>{if(!loading){page++;load();}};
-  byId('market-clear-seller').onclick=()=>{seller=null;page=1;load();};
   function clearPreviews(){previewUrls.forEach(URL.revokeObjectURL);previewUrls=[];byId('listing-image-previews').replaceChildren();}
   function openEditor(listing){
     if(saving)return;
@@ -67,24 +65,22 @@ document.addEventListener('eco:authenticated',()=>{
     saving=true;const snapshot=editing;
     byId('listing-editor-close').disabled=true;byId('listing-save-draft').disabled=byId('listing-publish').disabled=true;
     try{const payload={title:byId('listing-title').value.trim(),description:byId('listing-description').value.trim(),category:byId('listing-category').value,price_minor:price,available_stock:Number(byId('listing-stock').value),delivery_fee_minor:Math.round(Number(byId('listing-delivery').value)*100),status,images:await Promise.all(files.map(readFile))};if(snapshot)payload.version=snapshot.version;
-      await request('/listings'+(snapshot?'/'+snapshot.id:''),snapshot?'PUT':'POST',payload);editor.close();mine=true;seller=null;byId('market-status').value='';page=1;await load();
+      await request('/listings'+(snapshot?'/'+snapshot.id:''),snapshot?'PUT':'POST',payload);editor.close();mine=true;byId('market-status').value='';page=1;await load();
     }catch(error){byId('listing-form-error').textContent=error.message;}finally{saving=false;byId('listing-editor-close').disabled=false;byId('listing-save-draft').disabled=byId('listing-publish').disabled=false;}
   };
   async function showDetail(identifier){
-    const detailRequest=++detailSerial;const content=byId('listing-detail-content');content.replaceChildren(node('p','Opening this piece…'));if(!detail.open)detail.showModal();
+    const detailRequest=++detailSerial;const content=byId('listing-detail-content');content.replaceChildren(node('p','Loading…'));if(!detail.open)detail.showModal();
     try{const listing=await request('/listings/'+identifier);if(!detail.open||detailRequest!==detailSerial)return;content.replaceChildren();
       const gallery=node('div',undefined,'market-detail-gallery');listing.photos.forEach(photo=>gallery.append(image(photo,listing.title)));if(!listing.photos.length)gallery.append(node('span','✳','market-no-photo'));
       const info=node('div',undefined,'market-detail-info');info.append(node('small',listing.category),node('h2',listing.title),node('strong',money(listing.price_minor),'market-detail-price'),node('p',listing.description,'market-description'));
-      const sellerButton=node('button','Made by '+listing.seller.name+' ↗','market-seller-button');sellerButton.type='button';sellerButton.onclick=async()=>{try{const profile=await request('/sellers/'+listing.seller.id);seller=profile;mine=false;page=1;byId('market-seller-label').textContent=profile.name+' · '+profile.published_listings+' published piece'+(profile.published_listings===1?'':'s');detail.close();await load();}catch(error){info.append(node('p',error.message));}};
-      if(listing.status==='published')info.append(sellerButton);else info.append(node('p','Private '+listing.status+' · only you can view this listing.','market-note'));
+      if(listing.status!=='published')info.append(node('p',listing.status==='draft'?'Private draft':'Archived','market-note'));
       info.append(node('p',listing.available_stock>0?listing.available_stock+' available':'Sold out','market-note'));
       info.append(node('p','Delivery: '+money(listing.delivery_fee_minor)+' per order','market-note'));
       if(!listing.is_owner&&listing.status==='published'){
         const buy=node('button',listing.available_stock>0?'Order · Cash on delivery':'Sold out','market-button');buy.type='button';buy.disabled=listing.available_stock<1;buy.onclick=()=>{detail.close();openCheckout(listing);};info.append(buy);
       }
       if(listing.moderation_hidden)info.append(node('p','Hidden by admin: '+listing.moderation_reason+'. You can save edits as a draft; only an admin can restore this listing.','market-note'));
-      if(listing.is_owner&&listing.status!=='archived'){const edit=node('button','Edit this listing','market-button');edit.type='button';edit.onclick=()=>{detail.close();openEditor(listing);};info.append(edit);}
-      if(!listing.is_owner&&listing.status==='published'){const report=node('button','Report listing','account-text-button');report.type='button';report.onclick=()=>openReport(listing);info.append(report);}
+      if(listing.is_owner&&listing.status!=='archived'){const edit=node('button','Edit','market-button');edit.type='button';edit.onclick=()=>{detail.close();openEditor(listing);};info.append(edit);}
       content.append(gallery,info);
     }catch(error){if(detailRequest===detailSerial)content.replaceChildren(node('p',error.message));}
   }
@@ -156,16 +152,6 @@ byId('orders-close').onclick=()=>ordersDialog.close();
   function modal(title){
     const d=node('dialog',undefined,'market-dialog report-dialog'),header=node('header',undefined,'report-dialog-header'),close=node('button','×','report-close'),heading=node('h2',title);
     heading.id='report-heading-'+crypto.randomUUID();d.setAttribute('aria-labelledby',heading.id);close.type='button';close.setAttribute('aria-label','Close reports');close.onclick=()=>d.close();header.append(node('span','MARKETPLACE CARE','report-eyebrow'),close,heading);d.append(header);d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal();return d;
-  }
-  function openReport(listing){
-    const d=modal('Report a listing'),form=node('form',undefined,'report-form');d.append(node('p','Help us keep this space thoughtful, honest and safe.','report-intro'),node('div',listing.title,'report-product'));
-    const reasons=node('fieldset',undefined,'report-reasons');reasons.append(node('legend','What’s the concern?'));let selected='misleading';
-    [['misleading','Misleading listing','Photos or description don’t match the product.'],['prohibited','Prohibited content','The item or content should not be offered here.'],['harassment','Harassment','Abusive, offensive or threatening content.'],['other','Something else','Another concern our team should review.']].forEach(([value,title,description],index)=>{
-      const label=node('label',undefined,'report-reason'),input=node('input'),text=node('span');input.type='radio';input.name='report-reason';input.value=value;input.checked=index===0;input.onchange=()=>{selected=value;};text.append(node('strong',title),node('small',description));label.append(input,text);reasons.append(label);
-    });
-    const detailLabel=node('label','Anything else we should know?','report-field'),details=node('textarea'),counter=node('small','Optional · 0 / 1,000','report-counter');details.maxLength=1000;details.rows=4;details.placeholder='Tell us what you noticed…';details.oninput=()=>counter.textContent='Optional · '+details.value.length+' / 1,000';detailLabel.append(details,counter);
-    const message=node('p',undefined,'report-error');message.setAttribute('role','alert');const send=node('button','Send report ↗','market-button report-submit');send.type='submit';form.append(reasons,detailLabel,node('p','Your report is shared with our review team. Reporting does not automatically remove a listing.','report-privacy'),message,send);d.append(form);
-    form.onsubmit=async e=>{e.preventDefault();send.disabled=true;send.textContent='Sending report…';try{const result=await request('/listings/'+listing.id+'/reports','POST',{reason:selected,details:details.value});const success=node('section',undefined,'report-success');success.setAttribute('role','status');success.append(node('span','✓','report-success-icon'),node('h3','Thanks for looking out.'),node('p',result.message));const done=node('button','Done','market-button report-submit');done.type='button';done.onclick=()=>d.close();success.append(done);form.replaceChildren(success);}catch(error){message.textContent=error.message;send.disabled=false;send.textContent='Send report ↗';}};
   }
   async function openReviewQueue(){
     const d=modal('Listing reports');d.classList.add('report-review-dialog');d.append(node('p','Review concerns, record a decision and keep the community informed.','report-intro'));const filter=node('select'),list=node('div'),message=node('p'),nav=node('div'),prev=node('button','Previous','market-button secondary'),next=node('button','Next','market-button secondary');let reportPage=1;

@@ -7,9 +7,33 @@
   let state, record, photo, usable, excluded, masks = {}, textures = {}, busy = false, dirty = false;
   let editing = false, drawing = false, previous = null, version = 0;
   let representation='pattern',project=null;
+  const legacy = window.ECOSTITCH_LEGACY_CUTTING_VIEW === true;
+  const dialog = el('panel-fabric-dialog');
+  if (!legacy) {
+    screen.querySelector('.panel-view-tabs').hidden = true;
+    el('panel-fabric-body').append(el('cutting-view-panel'), el('cutting-controls'));
+    el('panel-close-review').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      setView('pattern');
+      if(dirty&&state&&!busy)open(state.garment_id);
+    });
+  }
+  const sheetDialog=el('pattern-sheet-dialog'),sheetStage=el('pattern-stage');
+  const sheetHome=sheetStage.parentElement;
+  el('pattern-fit').addEventListener('click',()=>{
+    el('pattern-sheet-body').append(sheetStage);
+    sheetDialog.showModal();
+  });
+  sheetDialog.addEventListener('close',()=>sheetHome.insertBefore(sheetStage,el('pattern-warning')));
+  function openFabric() {
+    if (!state || busy) return;
+    if (!dialog.open) dialog.showModal();
+    setView('cutting');
+    el('panel-dialog-status').textContent = '';
+  }
   function setView(next){
     representation=next;
-    el('pattern-view-panel').hidden=el('pattern-controls').hidden=next!=='pattern';
+    el('pattern-view-panel').hidden=el('pattern-controls').hidden=legacy&&next!=='pattern';
     el('cutting-view-panel').hidden=el('cutting-controls').hidden=next!=='cutting';
     el('show-pattern-view').setAttribute('aria-pressed',String(next==='pattern'));
     el('show-cutting-view').setAttribute('aria-pressed',String(next==='cutting'));
@@ -44,9 +68,10 @@
   function controls() {
     el('cutting-controls').querySelectorAll('button,input,select').forEach(v => v.disabled=busy || !state);
     const confirmed = Boolean(state?.confirmed && !dirty && !busy);
-    el('panel-save-status').textContent=dirty?'Unsaved changes · confirm to recalculate':confirmed?'Review saved':'Review the suggested boundaries';
+    el('panel-save-status').textContent=screen.dataset.panelsLoading?'Preparing panels…':dirty?'Unsaved changes':'';
     el('btn-find-products').disabled = el('btn-export-pdf').disabled = !confirmed;
-    el('panel-confirm').textContent = busy ? 'Saving…' : confirmed ? 'View product recommendations →' : representation==='pattern' ? 'Review Cutting View →' : 'Confirm & see products →';
+    el('panel-dialog-confirm').disabled = busy || !state;
+    el('panel-confirm').textContent = !legacy ? 'Explore products' : busy ? 'Saving…' : confirmed ? 'View product recommendations →' : representation==='pattern' ? 'Review Cutting View →' : 'Confirm & see products →';
     el('panel-confirm').disabled = busy || !state;
     el('panel-edit').textContent = editing ? 'Show fabric panels' : 'Adjust boundaries';
     view.style.cursor = editing ? 'crosshair' : 'default';
@@ -55,8 +80,56 @@
   function changed() {
     dirty=true; message.textContent='Unsaved corrections. Confirm to recalculate dimensions, area and recommendations.'; controls();
   }
+  function fabricBounds(usable, excluded) {
+    const {width,height}=usable;
+    const alpha=usable.getContext('2d').getImageData(0,0,width,height).data;
+    const damage=excluded.getContext('2d').getImageData(0,0,width,height).data;
+    let left=width,top=height,right=-1,bottom=-1;
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+      const offset=(y*width+x)*4+3;
+      if(!alpha[offset]&&!damage[offset])continue;
+      left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
+    }
+    if(right<left)return {left:0,top:0,width,height};
+    return {left,top,width:right-left+1,height:bottom-top+1};
+  }
+
+  let reviewBounds;
+  function drawFabricReview() {
+    const {left,top,width,height}=reviewBounds;
+    const padding=12;
+    view.width=width+2*padding;
+    view.height=height+2*padding;
+    fitPreview();
+    const tint=canvas(width,height), layer=tint.getContext('2d');
+    const crop=(context,image)=>context.drawImage(image,left,top,width,height,0,0,width,height);
+    ctx.save();
+    ctx.translate(padding,padding);
+    for(const p of record.panels){
+      layer.clearRect(0,0,width,height);
+      crop(layer,masks[p.id]);
+      layer.globalCompositeOperation='source-in';
+      crop(layer,photo);
+      layer.globalCompositeOperation='source-atop';
+      layer.fillStyle=p.color || '#ceff00';
+      layer.globalAlpha=p.id===select.value ? .48 : .12;
+      layer.fillRect(0,0,width,height);
+      layer.globalAlpha=1;
+      layer.globalCompositeOperation='source-over';
+      ctx.drawImage(tint,0,0);
+    }
+    layer.clearRect(0,0,width,height);
+    crop(layer,excluded);
+    layer.globalCompositeOperation='source-in';
+    layer.fillStyle='#e72f58';
+    layer.fillRect(0,0,width,height);
+    ctx.drawImage(tint,0,0);
+    ctx.restore();
+  }
+
   function draw() {
     if (!record || !photo) return;
+    if (!legacy && representation==='cutting') { drawFabricReview(); return; }
     const legend=el('hybrid-panel-legend');legend.replaceChildren();
     const showInches=el('unit-in-btn').classList.contains('active');
     for(const p of record.panels){const item=document.createElement('div'),name=document.createElement('strong'),dimensions=document.createElement('span');name.textContent=record.labels[p.id];dimensions.textContent=`${(p.dimensions_cm.width/(showInches?2.54:1)).toFixed(1)} × ${(p.dimensions_cm.height/(showInches?2.54:1)).toFixed(1)} ${showInches?'in':'cm'} · ${p.area_cm2.toLocaleString()} cm²`;item.append(name,dimensions);legend.append(item);}
@@ -96,17 +169,33 @@
       exportCtx.font='18px sans-serif';exportCtx.fillText(`${p.dimensions_cm.width.toFixed(1)} × ${p.dimensions_cm.height.toFixed(1)} cm · ${p.area_cm2.toLocaleString()} cm²`,x+w/2,view.height+57,w);
       x+=w+gap;
     }
-    el('panel-view-caption').textContent='Same scale for every piece · Original photograph texture · Gaps and holes remain excluded · Visible side only';
+    el('panel-view-caption').textContent='Visible side only. Damage and clearance are excluded.';
   }
   function details() {
     const part=record?.panels.find(p=>p.id===select.value);
-    el('panel-metrics').textContent=part?`${part.dimensions_cm.width.toFixed(1)} × ${part.dimensions_cm.height.toFixed(1)} cm · ${part.area_cm2.toLocaleString()} cm² usable`:'No visible usable fabric in this part. No hidden fabric is added.';
+    const inches=el('unit-in-btn').classList.contains('active');
+    const unit=inches?'in':'cm', divisor=inches?2.54:1;
+    el('panel-metrics').textContent=part?`Width ${(part.dimensions_cm.width/divisor).toFixed(1)} ${unit}\nLength ${(part.dimensions_cm.height/divisor).toFixed(1)} ${unit}\nUsable area ${part.area_cm2.toLocaleString()} cm²`:'No usable fabric in this panel.';
     label.value=record?.labels[select.value]||'';
     draw();
   }
+  function prepare(id) {
+    ++version;
+    const switched=project!==id;
+    project=id;busy=true;state=null;record=null;dirty=false;editing=false;
+    screen.dataset.panelsLoading='true';
+    if(switched){
+      if(dialog.open)dialog.close();
+      setView('pattern');
+    }
+    controls();
+  }
+  const current=(id,ticket)=>ticket===version&&project===id&&(!window.EcoWorkflowProject||window.EcoWorkflowProject.id()===id);
   async function open(id) {
-    const ticket=++version;busy=true;state=null;controls();screen.classList.add('hybrid-active');message.textContent='Loading garment parts…';
-    if(project!==id){project=id;setView('pattern');}
+    prepare(id);
+    const ticket=version;
+    screen.classList.add('hybrid-active');
+    message.textContent='Loading garment parts…';
     el('pattern-view-panel').dataset.garmentId=id;
     window.EcoPatternView?.open(id);
     try {
@@ -115,14 +204,15 @@
       const keys=Object.keys(saved.labels);
       const [original,u,e,partMasks,images]=await Promise.all([load(saved.original_image_url),maskCanvas(saved.usable_url),maskCanvas(saved.excluded_url),
         Promise.all(keys.map(key=>maskCanvas(saved.mask_urls[key]))),Promise.all(saved.panels.map(p=>load(p.texture_url)))]);
-      if(ticket!==version)return;
+      if(!current(id,ticket))return;
       state=value;record=structuredClone(saved);photo=original;usable=u;excluded=e;masks=Object.fromEntries(keys.map((key,i)=>[key,partMasks[i]]));textures=Object.fromEntries(saved.panels.map((p,i)=>[p.id,images[i]]));dirty=false;editing=false;
+      if(!legacy)reviewBounds=fabricBounds(usable,excluded);
       select.replaceChildren();keys.forEach(key=>{const option=document.createElement('option');option.value=key;option.textContent=saved.labels[key];select.append(option);});
       const mode=saved.panels[0]?.measurement_mode;el('panel-provenance').textContent=({quick:'Estimated · standard size',accurate:'Calibrated · planar estimate',manual:'Manual · supplied dimensions'})[mode]||'Estimated';
       message.textContent=saved.metadata.boundary_note+(saved.metadata.geometric_fallback?' Geometric fallback used.':'')+(saved.metadata.dress_waist_estimated?' Waist division is estimated.':'')+' Verify folds, seams and grain before cutting.';
       details();
-    } catch(error) { if(ticket===version){message.textContent=error.message;message.closest('details').open=true;} }
-    finally { if(ticket===version){busy=false;controls();} }
+    } catch(error) { if(current(id,ticket)){message.textContent=error.message;message.closest('details').open=true;} }
+    finally { if(current(id,ticket)){busy=false;delete screen.dataset.panelsLoading;controls();} }
   }
   const position=e=>{const r=view.getBoundingClientRect();return [(e.clientX-r.left)*view.width/r.width,(e.clientY-r.top)*view.height/r.height];};
   function paint(e) {
@@ -140,20 +230,46 @@
   select.addEventListener('change',details);
   label.addEventListener('input',()=>{if(!record)return;record.labels[select.value]=label.value;select.selectedOptions[0].textContent=label.value;changed();draw();});
   el('panel-edit').addEventListener('click',()=>{editing=!editing;controls();draw();});
-  el('panel-reset').addEventListener('click',async()=>{if(!state||busy)return;busy=true;controls();try{await request(`/garments/${state.garment_id}/panels/predict`,{});await open(state.garment_id);}catch(error){message.textContent=error.message;}finally{busy=false;controls();}});
-  el('panel-confirm').addEventListener('click',async()=>{
+  el('panel-reset').addEventListener('click',async()=>{
     if(!state||busy)return;
-    if(state.confirmed&&!dirty){document.dispatchEvent(new CustomEvent('eco:show-recommendations',{detail:{garmentId:state.garment_id}}));return;}
+    const id=state.garment_id,ticket=version;
     busy=true;controls();
-    if(representation==='pattern'){busy=false;setView('cutting');return;}
+    try{
+      await request(`/garments/${id}/panels/predict`,{});
+      if(current(id,ticket))await open(id);
+    }catch(error){if(current(id,ticket))message.textContent=error.message;}
+    finally{if(current(id,ticket)){busy=false;controls();}}
+  });
+  async function confirmPanels(){
+    if(!state||busy||!current(state.garment_id,version))return;
+    const id=state.garment_id,ticket=version;
+    const advance=()=>{
+      if(screen.classList.contains('active-screen'))document.dispatchEvent(new CustomEvent('eco:show-recommendations',{detail:{garmentId:id}}));
+    };
+    if(!legacy&&representation==='pattern'){openFabric();return;}
+    if(state.confirmed&&!dirty){
+      if(dialog.open)dialog.close();
+      advance();
+      return;
+    }
+    if(representation==='pattern'){if(legacy)setView('cutting');else openFabric();return;}
+    busy=true;controls();
     try {
       const encoded={};Object.entries(masks).forEach(([id,c])=>{const binary=canvas(c.width,c.height),x=binary.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);x.drawImage(c,0,0);encoded[id]=binary.toDataURL('image/png');});
-      await request(`/garments/${state.garment_id}/panels/confirm`,{prediction_id:state.prediction.id,masks:encoded,labels:record.labels,expected_confirmation_id:state.confirmed?.id||null,review_acknowledged:true});
-      const id=state.garment_id;await open(id);
+      const value=await request(`/garments/${id}/panels/confirm`,{prediction_id:state.prediction.id,masks:encoded,labels:record.labels,expected_confirmation_id:state.confirmed?.id||null,review_acknowledged:true});
+      if(!current(id,ticket))return;
+      state=value;record=value.confirmed;dirty=false;
+      if(dialog.open)dialog.close();
       document.dispatchEvent(new CustomEvent('eco:panels-confirmed',{detail:{panels:record.panels}}));
-      document.dispatchEvent(new CustomEvent('eco:show-recommendations',{detail:{garmentId:id}}));
-    }catch(error){message.textContent=error.message;message.closest('details').open=true;}finally{busy=false;controls();}
-  });
-  ['unit-cm-btn','unit-in-btn'].forEach(id=>el(id).addEventListener('click',()=>{if(screen.classList.contains('hybrid-active'))draw();}));
-  window.EcoPanels={open,isConfirmed:id=>Boolean(state?.garment_id===id&&state.confirmed&&!dirty&&!busy)};
+      advance();
+    }catch(error){
+      if(current(id,ticket)){message.textContent=error.message;el('panel-dialog-status').textContent=error.message;message.closest('details').open=true;}
+    }finally{
+      if(current(id,ticket)){busy=false;controls();}
+    }
+  }
+  el('panel-confirm').addEventListener('click',confirmPanels);
+  el('panel-dialog-confirm').addEventListener('click',confirmPanels);
+  ['unit-cm-btn','unit-in-btn'].forEach(id=>el(id).addEventListener('click',()=>{if(screen.classList.contains('hybrid-active'))details();}));
+  window.EcoPanels={open,prepare,isConfirmed:id=>Boolean(state?.garment_id===id&&state.confirmed&&!dirty&&!busy)};
 })();

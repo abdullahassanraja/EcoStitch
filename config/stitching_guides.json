@@ -3,6 +3,76 @@
   "language": "en",
   "physical_sewing_validated": false,
   "recipes": {
+    "cardholder": {
+      "version": 1,
+      "review_status": "engineering_content_review_no_sewn_sample",
+      "review_checks": [
+        "ordered_complete_assembly",
+        "panel_ids_and_quantities",
+        "edge_allowance_consistency",
+        "no_extra_pattern_measurements"
+      ],
+      "tools": [
+        "Fabric scissors",
+        "Ruler and removable fabric marker",
+        "Pins or clips",
+        "Sewing needle or machine",
+        "Fabric-appropriate pressing equipment"
+      ],
+      "preparation": [
+        "Verify all labelled cut pieces against the locked panel list before sewing.",
+        "Check fabric care, stability, fraying and condition; test the stitch and pressing settings on scrap.",
+        "If washing, pressing or corrections change dimensions, return to measurement and cutting review before sewing."
+      ],
+      "steps": [
+        {
+          "id": "S1",
+          "title": "Prepare the body",
+          "panels": [
+            "P1"
+          ],
+          "variants": {
+            "standard": "Apply thin interfacing to one body panel if needed. Sew the two body pieces right sides together at the listed allowance, leaving a turning gap. Trim the corners, turn, press and close the gap.",
+            "beginner": "Apply thin interfacing to one body panel if needed. Sew the two body pieces right sides together at the listed allowance, leaving a turning gap. Trim the corners, turn, press and close the gap."
+          }
+        },
+        {
+          "id": "S2",
+          "title": "Finish the pocket edges",
+          "panels": [
+            "P2"
+          ],
+          "variants": {
+            "standard": "Press each pocket edge in at the listed allowance. Topstitch the upper edge of each pocket before placing it on the wallet.",
+            "beginner": "Press each pocket edge in at the listed allowance. Topstitch the upper edge of each pocket before placing it on the wallet."
+          }
+        },
+        {
+          "id": "S3",
+          "title": "Attach both pockets",
+          "panels": [
+            "P1",
+            "P2"
+          ],
+          "variants": {
+            "standard": "Place one pocket on each side of the body with the lower edges aligned. Clip in place and check that a card fits between the side stitch lines. Stitch both sides and the bottom, leaving the top edges open.",
+            "beginner": "Place one pocket on each side of the body with the lower edges aligned. Clip in place and check that a card fits between the side stitch lines. Stitch both sides and the bottom, leaving the top edges open."
+          }
+        },
+        {
+          "id": "S4",
+          "title": "Check the openings",
+          "panels": [
+            "P1",
+            "P2"
+          ],
+          "variants": {
+            "standard": "Secure the ends of the seams, trim threads and check that a card slides in and out of both pockets.",
+            "beginner": "Secure the ends of the seams, trim threads and check that a card slides in and out of both pockets."
+          }
+        }
+      ]
+    },
     "tote": {
       "version": 1,
       "review_status": "engineering_content_review_no_sewn_sample",

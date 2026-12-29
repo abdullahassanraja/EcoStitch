@@ -24,6 +24,11 @@ def schema(db):
     db.execute('CREATE TABLE IF NOT EXISTS stitching_guides (id TEXT PRIMARY KEY, garment_id TEXT NOT NULL REFERENCES garments(id), signature TEXT NOT NULL, document TEXT NOT NULL)')
 
 
+def stored(garment_id):
+    _,cutting,recipe,locked,tips,_=context(garment_id)
+    return guides.render(locked,recipe,tips,guides.stored_choice(recipe,tips),cutting['scale_note'])
+
+
 def state(garment_id):
     garment,cutting,recipe,locked,tips,signature=context(garment_id)
     with local_store.connection() as db:
